@@ -10,7 +10,7 @@ This directory contains documentation for NeoEssentials - a comprehensive server
 - [Storage](https://github.com/ZeroG-Network/NeoEssentials/wiki/Storage-System) - Storage system configuration and information
 
 ### Server Information
-- [Server Deployment Guide](SERVER_DEPLOYMENT_GUIDE.md) - Guide for deploying NeoEssentials on a server
+- [Server Deployment Guide](https://github.com/ZeroG-Network/NeoEssentials/wiki/Server-Deployment-Guide) - Guide for deploying NeoEssentials on a server
 - [Server-Side Implementation](SERVER_SIDE_IMPLEMENTATION.md) - Technical details on server-side compatibility
 - [Client Compatibility](CLIENT_COMPATIBILITY.md) - Information on client compatibility
 
