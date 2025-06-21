@@ -5,7 +5,7 @@ This directory contains documentation for NeoEssentials - a comprehensive server
 ## User Documentation
 
 ### Core Documentation
-- [Commands](COMMANDS_FULL.md) - Complete command reference with syntax and permissions
+- [Commands](https://github.com/ZeroG-Network/NeoEssentials/wiki/NeoEssentials-Commands) - Complete command reference with syntax and permissions
 - [Permissions](PERMISSIONS.md) - Detailed permissions system documentation
 - [Storage](STORAGE.md) - Storage system configuration and information
 
