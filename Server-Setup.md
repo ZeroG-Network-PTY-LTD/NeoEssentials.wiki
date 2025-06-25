@@ -1,319 +1,105 @@
-# Server Deployment Guide
+# Server Setup Guide
 
-## Overview
+This guide will help you set up a NeoForge Minecraft server with NeoEssentials.
 
-This guide provides detailed instructions for deploying and managing NeoEssentials on your Minecraft server. It covers installation, configuration, optimization, and maintenance procedures to ensure smooth operation.
+## Prerequisites
 
-## Installation
+- Java 17 or newer
+- At least 4GB of RAM allocated to the server
+- NeoForge 1.21.1 or newer
 
-### Prerequisites
+## Step-by-Step Installation
 
-* A Minecraft server running NeoForge 52.1.1+ (for Minecraft 1.21.1+)
-* Java 17 or higher
-* At least 4GB RAM allocated to your server
-* Server admin/operator privileges
+### 1. Download and Install NeoForge
 
-### Basic Installation
+1. Download the latest NeoForge installer for your Minecraft version from [NeoForged](https://neoforged.net/)
+2. Run the installer and follow the instructions to create a server
+3. Start the server once to generate all necessary files and folders
+4. Stop the server by typing `stop` in the console
 
-1. Download the latest NeoEssentials JAR file from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/neoessentials) or [Modrinth](https://modrinth.com/mod/neoessentials)
-2. Place the JAR file in your server's `mods` folder
-3. Start or restart your server
-4. Verify installation by checking server logs for the NeoEssentials initialization message
-5. Use `/ne version` to confirm the mod is loaded correctly
+### 2. Install NeoEssentials
 
-### Recommended Dependencies
+1. Download the latest version of NeoEssentials from [GitHub Releases](https://github.com/ZeroG-Network/NeoEssentials/releases)
+2. Place the NeoEssentials JAR file in the `mods` folder of your server
+3. Restart the server
 
-For the best experience, consider installing these complementary mods:
+### 3. Initial Configuration
 
-* A permissions manager (LuckPerms or FTB Ranks)
-* A placeholder API mod (if not using a built-in one)
+After starting the server with NeoEssentials installed:
 
-## Configuration Setup
+1. The mod will generate default configuration files in the `config/neoessentials` directory
+2. Stop the server again by typing `stop` in the console
+3. Edit the configuration files according to your needs (see the [Configuration Guide](Configuration-Guide) for details)
 
-After installation, NeoEssentials will generate default configurations in these directories:
+### 4. Additional Setup
 
-* `config/neoessentials/` - TOML configuration files
-* `neoessentials/` - JSON templates and data files
+#### Memory Allocation
 
-### Basic Configuration Steps
+For optimal performance, allocate enough memory to your server:
 
-1. First, configure essential settings in `config/neoessentials/general.toml`
-2. Review and adjust system-specific settings:
-   * `config/neoessentials/tablist.toml` - Tablist system settings
-   * `config/neoessentials/economy.toml` - Economy system settings
-   * `config/neoessentials/homes.toml` - Home system settings
-   * `config/neoessentials/warps.toml` - Warp system settings
-   * `config/neoessentials/kits.toml` - Kit system settings
-
-3. Customize templates and animations in JSON files:
-   * `neoessentials/templates.json` - Headers, footers, and boss bars
-   * `neoessentials/animations.json` - Custom animations
-
-### Permissions Configuration
-
-Set up permissions using your preferred permission manager:
-
-1. Define your permission groups
-2. Assign appropriate NeoEssentials permissions
-3. Configure group-specific settings in the appropriate config files
-
-See the [Permissions Documentation](PERMISSIONS.md) for a complete list of permission nodes.
-
-## Optimization
-
-### Performance Settings
-
-For optimal server performance:
-
-```toml
-# In general.toml
-[performance]
-# Reduce update frequency for non-critical systems
-tablistUpdateInterval = 2000
-economyUpdateInterval = 6000
-animationTickRate = 5
-
-# Use asynchronous operations where possible
-useAsyncSaving = true
-useAsyncLoading = true
-
-# Cache settings
-cacheTimeout = 300
-cacheSize = 1000
+```bash
+java -Xmx4G -Xms2G -jar forge-server.jar nogui
 ```
 
-### Memory Management
+Adjust the `-Xmx` and `-Xms` values according to your available RAM.
 
-NeoEssentials is designed to be memory-efficient, but for large servers:
+#### Using a Startup Script
 
-1. Increase server heap size appropriate to player count and enabled features
-2. Enable periodic cache clearing
-3. Use SQL storage for large datasets
+Create a startup script to simplify server management:
 
-### Network Optimization
-
-For busy servers or networks with multiple instances:
-
-```toml
-# In general.toml
-[network]
-# Batch tablist updates to reduce packets
-batchTablistUpdates = true
-batchSize = 10
-
-# Prioritize packets for visible elements
-prioritizeVisible = true
-
-# Compression for large data payloads
-usePacketCompression = true
-compressionThreshold = 1024
+**Windows (start.bat):**
+```batch
+@echo off
+java -Xmx4G -Xms2G -jar forge-server.jar nogui
+pause
 ```
 
-## Maintenance
-
-### Backup Procedures
-
-Set up regular backups of your NeoEssentials data:
-
-```toml
-# In general.toml
-[storage]
-# Enable automatic backups
-enableBackups = true
-
-# Backup every 24 hours
-backupInterval = 1440
-
-# Keep 7 days of backups
-backupRetention = 7
-
-# Custom backup location
-backupDirectory = "neoessentials/backups"
+**Linux/macOS (start.sh):**
+```bash
+#!/bin/bash
+java -Xmx4G -Xms2G -jar forge-server.jar nogui
 ```
 
-### Update Procedures
+Make the script executable on Linux/macOS: `chmod +x start.sh`
 
-When updating NeoEssentials:
+## Server Properties Configuration
 
-1. Back up all configuration and data files
-2. Stop your server
-3. Replace the NeoEssentials JAR with the new version
-4. Start your server
-5. Check logs for any migration or update messages
-6. Verify functionality of all systems
+Edit the `server.properties` file to configure basic server settings:
 
-### Troubleshooting
+- `server-port=25565` - The port your server will run on
+- `max-players=20` - Maximum number of concurrent players
+- `difficulty=normal` - Game difficulty
+- `pvp=true` - Enable or disable player versus player combat
+- `view-distance=10` - Render distance in chunks
+- `online-mode=true` - Verify player identities with Minecraft account servers
+- `motd=A Minecraft Server with NeoEssentials` - Server description in the server list
 
-Common issues and solutions:
+## Setting Up Permissions
 
-1. **Config not applying**: Use `/ne reload` to reload configs
-2. **Permission errors**: Check permission node syntax and assignments
-3. **Economy issues**: Verify economy storage files are not corrupted
-4. **Tablist not showing**: Check if the feature is enabled and templates exist
+NeoEssentials works best with a permissions system:
 
-## Multi-Server Deployment
+1. Install [LuckPerms](https://luckperms.net/) in your `mods` folder
+2. Configure LuckPerms according to their documentation
+3. Set up permission groups and assign permissions for NeoEssentials commands
+4. See our [LuckPerms Integration](LuckPerms-Integration) guide for details
 
-### Shared Configuration
+## Next Steps
 
-For server networks using multiple instances:
+Once your server is set up:
 
-1. Set up a shared configuration repository
-2. Create server-specific config overrides
-3. Use a deployment script to distribute configurations
+1. Configure [economy](Economy-System), [homes](Home-System), and other systems
+2. Set up [custom tablist templates](Tablist-System) for a professional server appearance
+3. Create [warps](Warp-System) and [kits](Kit-System) for your players
 
-### Synchronized Data
+## Troubleshooting
 
-To keep player data synchronized across servers:
+If you encounter issues during setup:
 
-1. Configure a central database:
+- Check the server logs for errors
+- Verify that you're using a compatible version of NeoForge and NeoEssentials
+- Visit our [Troubleshooting](Troubleshooting) page for common issues and solutions
+- Join our [Discord server](https://discord.gg/dUGAQF2Mga) for support
 
-```toml
-# In general.toml
-[storage]
-# Use SQL storage
-provider = "sql"
+## Performance Tips
 
-[storage.sql]
-# Connection settings for shared database
-type = "mysql"
-host = "database.example.com"
-port = 3306
-database = "neoessentials"
-username = "minecraft"
-password = "secure_password"
-```
-
-2. Set appropriate synchronization intervals
-3. Configure proper locking mechanisms to prevent data corruption
-
-## Security Considerations
-
-### Permission Security
-
-1. Use the principle of least privilege when assigning permissions
-2. Regularly audit permission assignments
-3. Use permission timeouts for temporary staff members
-
-### Economy Security
-
-1. Enable transaction logging
-2. Set sensible limits on transaction amounts
-3. Use notifications for large transactions
-
-### Admin Commands
-
-1. Restrict high-level commands to trusted staff only
-2. Enable command logging
-3. Use temporary permissions for sensitive operations
-
-## Environment-Specific Deployment
-
-### Development Environment
-
-For testing and development:
-
-```toml
-# In general.toml
-[development]
-# Enable development features
-devMode = true
-
-# More verbose logging
-logLevel = "DEBUG"
-
-# Reload configs on change
-autoReload = true
-
-# Skip data validation for quicker testing
-skipValidation = true
-```
-
-### Production Environment
-
-For live servers:
-
-```toml
-# In general.toml
-[development]
-# Disable development features
-devMode = false
-
-# Normal logging level
-logLevel = "INFO"
-
-# Strict data validation
-skipValidation = false
-
-# Performance optimizations
-enableCaching = true
-optimizeMemory = true
-```
-
-## Monitoring and Logging
-
-### Log Configuration
-
-Set up proper logging:
-
-```toml
-# In general.toml
-[logging]
-# Log level (OFF, ERROR, WARN, INFO, DEBUG, TRACE)
-level = "INFO"
-
-# Log files
-logFile = "logs/neoessentials.log"
-logRotation = true
-logRetention = 7
-
-# Log command usage
-logCommands = true
-
-# Log economy transactions
-logTransactions = true
-
-# Log errors for player actions
-logPlayerErrors = true
-```
-
-### Performance Monitoring
-
-Monitor server performance:
-
-1. Use `/ne stats` to view performance metrics
-2. Set up JMX monitoring for advanced metrics
-3. Configure alert thresholds for performance issues
-
-## Conclusion
-
-Following these deployment guidelines will help ensure your NeoEssentials installation runs smoothly and efficiently. For further assistance, refer to the [Wiki](https://github.com/zerog-project/neoessentials/wiki) or join our [Discord](https://discord.gg/zerogproject) server.
-
-## Appendix: Quick Reference
-
-### Essential Commands
-
-```
-/ne reload - Reload all configurations
-/ne status - Check system status
-/ne version - Check mod version
-/ne backup - Create a manual backup
-/ne repair - Repair data files
-```
-
-### Default Port Usage
-
-```
-Economy Web Interface: 8080
-API Endpoint: 8081
-Metrics: 9100
-```
-
-### File Locations
-
-```
-Configurations: config/neoessentials/
-Templates: neoessentials/
-Data Files: neoessentials/
-Backups: neoessentials/backups/
-Logs: logs/neoessentials/
-```
+For server performance recommendations, see our [Performance Optimization](Performance-Optimization) guide.
