@@ -1,166 +1,146 @@
-# Permissions System
+# Commands Reference
 
-## Overview
+This page provides a comprehensive list of all commands available in NeoEssentials.
 
-NeoEssentials uses a flexible permission system that integrates with popular permission mods like LuckPerms and FTB Ranks. All features in NeoEssentials are permission-controlled, allowing precise control over what players can access.
+## Command Format
+
+Commands follow this format in the documentation:
+
+```
+/commandname <required> [optional] - Description
+```
+
+- `/commandname` - The base command
+- `<required>` - Required parameters
+- `[optional]` - Optional parameters
 
 ## Permission Structure
 
-Permissions in NeoEssentials follow a hierarchical structure:
+All NeoEssentials permissions follow this format:
 
 ```
-neoessentials.<category>.<feature>[.<subfeature>]
+neoessentials.command.commandname
 ```
 
-Examples:
-- `neoessentials.home.set` - Permission to set a home
-- `neoessentials.teleport.warp` - Permission to use warps
-- `neoessentials.admin.reload` - Permission to reload the mod configuration
+For detailed information about permissions, see the [Permissions Guide](Permissions-Guide).
 
-## Default Operator Permissions
+## Core Commands
 
-Server operators (level 2+) automatically have access to all NeoEssentials commands and features. This can be configured in the general config file.
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/neoessentials` | Shows mod information | neoessentials.command.base |
+| `/neoessentials help` | Shows help information | neoessentials.command.help |
+| `/neoessentials version` | Shows version information | neoessentials.command.version |
+| `/neoessentials reload` | Reloads configuration | neoessentials.command.reload |
 
-## Permission Categories
+## Player Commands
 
-### General
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/afk` | Toggles AFK status | neoessentials.command.afk |
+| `/back` | Returns to previous location | neoessentials.command.back |
+| `/balance` or `/bal` | Shows economy balance | neoessentials.command.balance |
+| `/fly` | Toggles flight mode | neoessentials.command.fly |
+| `/gamemode` or `/gm` | Changes game mode | neoessentials.command.gamemode |
+| `/home` | Teleports to home | neoessentials.command.home |
+| `/msg` | Sends private message | neoessentials.command.msg |
+| `/nickname` or `/nick` | Sets nickname | neoessentials.command.nickname |
+| `/pay` | Transfers money | neoessentials.command.pay |
+| `/ping` | Shows server ping | neoessentials.command.ping |
+| `/spawn` | Teleports to spawn | neoessentials.command.spawn |
+| `/speed` | Changes movement speed | neoessentials.command.speed |
+| `/suicide` | Kills player | neoessentials.command.suicide |
+| `/time` | Shows server time | neoessentials.command.time |
+| `/tpa` | Requests teleport | neoessentials.command.tpa |
+| `/tpaccept` | Accepts teleport request | neoessentials.command.tpaccept |
+| `/tpadeny` | Denies teleport request | neoessentials.command.tpadeny |
+| `/warp` | Teleports to warp | neoessentials.command.warp |
+| `/weather` | Changes weather | neoessentials.command.weather |
 
-| Permission | Description | Default Level |
-|------------|-------------|---------------|
-| `neoessentials.use` | Base permission for using the mod | All players |
-| `neoessentials.reload` | Reload the mod configuration | Operators |
-| `neoessentials.help` | Access to help commands | All players |
-| `neoessentials.version` | Check the mod version | All players |
+## Admin Commands
 
-### Tablist
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/ban` | Bans player | neoessentials.command.ban |
+| `/broadcast` or `/bc` | Broadcasts message | neoessentials.command.broadcast |
+| `/clearinventory` or `/ci` | Clears inventory | neoessentials.command.clearinventory |
+| `/delhome` | Deletes home | neoessentials.command.delhome |
+| `/delwarp` | Deletes warp | neoessentials.command.delwarp |
+| `/eco` | Economy management | neoessentials.command.eco |
+| `/heal` | Heals player | neoessentials.command.heal |
+| `/kick` | Kicks player | neoessentials.command.kick |
+| `/kit` | Gives kit | neoessentials.command.kit |
+| `/mute` | Mutes player | neoessentials.command.mute |
+| `/sethome` | Sets home | neoessentials.command.sethome |
+| `/setspawn` | Sets spawn | neoessentials.command.setspawn |
+| `/setwarp` | Sets warp | neoessentials.command.setwarp |
+| `/tempban` | Temporarily bans player | neoessentials.command.tempban |
+| `/tp` | Teleports player | neoessentials.command.tp |
+| `/tphere` | Teleports player to you | neoessentials.command.tphere |
+| `/unban` | Unbans player | neoessentials.command.unban |
+| `/vanish` or `/v` | Toggles vanish mode | neoessentials.command.vanish |
 
-| Permission | Description | Default Level |
-|------------|-------------|---------------|
-| `neoessentials.tablist.view` | See the custom tablist | All players |
-| `neoessentials.tablist.admin` | Manage tablist settings | Operators |
-| `neoessentials.tablist.group.<groupname>` | Access to group-specific tablist templates | Varies |
-| `neoessentials.tablist.colors` | Use color codes in chat (if enabled) | All players |
-| `neoessentials.tablist.rgb` | Use RGB colors in chat (if enabled) | Operators |
+## Economy Commands
 
-### Homes
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/balance` or `/bal` | Shows balance | neoessentials.command.balance |
+| `/balancetop` or `/baltop` | Shows top balances | neoessentials.command.balancetop |
+| `/eco give` | Gives money | neoessentials.command.eco.give |
+| `/eco take` | Takes money | neoessentials.command.eco.take |
+| `/eco set` | Sets balance | neoessentials.command.eco.set |
+| `/eco reset` | Resets balance | neoessentials.command.eco.reset |
+| `/pay` | Pays player | neoessentials.command.pay |
 
-| Permission | Description | Default Level |
-|------------|-------------|---------------|
-| `neoessentials.home.set` | Set a home | All players |
-| `neoessentials.home.delete` | Delete a home | All players |
-| `neoessentials.home.teleport` | Teleport to a home | All players |
-| `neoessentials.home.list` | List all homes | All players |
-| `neoessentials.home.limit.<number>` | Set the maximum number of homes | None |
-| `neoessentials.home.others` | Manage other players' homes | Operators |
+## Home Commands
 
-### Warps
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/home` | Teleports to home | neoessentials.command.home |
+| `/home [name]` | Teleports to named home | neoessentials.command.home |
+| `/homes` | Lists all homes | neoessentials.command.homes |
+| `/sethome [name]` | Sets a new home | neoessentials.command.sethome |
+| `/delhome [name]` | Deletes a home | neoessentials.command.delhome |
 
-| Permission | Description | Default Level |
-|------------|-------------|---------------|
-| `neoessentials.warp.use` | Use existing warps | All players |
-| `neoessentials.warp.set` | Create new warps | Operators |
-| `neoessentials.warp.delete` | Delete warps | Operators |
-| `neoessentials.warp.list` | List all warps | All players |
+## Warp Commands
 
-### Economy
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/warp [name]` | Teleports to warp | neoessentials.command.warp |
+| `/warps` | Lists all warps | neoessentials.command.warps |
+| `/setwarp [name]` | Sets a new warp | neoessentials.command.setwarp |
+| `/delwarp [name]` | Deletes a warp | neoessentials.command.delwarp |
 
-| Permission | Description | Default Level |
-|------------|-------------|---------------|
-| `neoessentials.economy.balance` | Check own balance | All players |
-| `neoessentials.economy.pay` | Pay other players | All players |
-| `neoessentials.economy.baltop` | See top balances | All players |
-| `neoessentials.economy.admin` | Manage the economy (give/take/set) | Operators |
+## Kit Commands
 
-### Kits
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/kit [name]` | Claims a kit | neoessentials.command.kit |
+| `/kits` | Lists all available kits | neoessentials.command.kits |
+| `/createkit [name]` | Creates a new kit | neoessentials.command.createkit |
+| `/deletekit [name]` | Deletes a kit | neoessentials.command.deletekit |
 
-| Permission | Description | Default Level |
-|------------|-------------|---------------|
-| `neoessentials.kit.use` | Use kits | All players |
-| `neoessentials.kit.list` | List available kits | All players |
-| `neoessentials.kit.<kitname>` | Permission for a specific kit | Varies |
-| `neoessentials.kit.admin` | Manage kits (create/edit/delete) | Operators |
-| `neoessentials.kit.bypass` | Bypass kit cooldowns | Operators |
+## Command Aliases
 
-### Teleportation
+Many commands have shorter aliases for convenience:
 
-| Permission | Description | Default Level |
-|------------|-------------|---------------|
-| `neoessentials.teleport` | Base teleport permission | All players |
-| `neoessentials.teleport.request` | Request teleports to/from players | All players |
-| `neoessentials.teleport.accept` | Accept teleport requests | All players |
-| `neoessentials.teleport.deny` | Deny teleport requests | All players |
-| `neoessentials.teleport.toggle` | Toggle teleport requests | All players |
-| `neoessentials.teleport.force` | Force teleport without request | Operators |
-| `neoessentials.teleport.spawn` | Teleport to spawn | All players |
-| `neoessentials.teleport.back` | Teleport to previous location | All players |
+| Command | Aliases |
+|---------|---------|
+| `/balance` | `/bal`, `/money` |
+| `/broadcast` | `/bc` |
+| `/clearinventory` | `/ci`, `/clean` |
+| `/gamemode` | `/gm` |
+| `/nickname` | `/nick` |
+| `/teleport` | `/tp` |
+| `/teleporthere` | `/tph`, `/tphere` |
+| `/vanish` | `/v` |
 
-### Moderation
+## Command Customization
 
-| Permission | Description | Default Level |
-|------------|-------------|---------------|
-| `neoessentials.mod.kick` | Kick players | Moderators |
-| `neoessentials.mod.ban` | Ban players | Moderators |
-| `neoessentials.mod.mute` | Mute players | Moderators |
-| `neoessentials.mod.jail` | Jail players | Moderators |
-| `neoessentials.mod.vanish` | Become invisible | Moderators |
-| `neoessentials.mod.seen` | Check player information | Moderators |
-| `neoessentials.admin.gamemode` | Change game modes | Operators |
+Commands can be customized in the `config/neoessentials/commands.toml` file:
+- Enable/disable individual commands
+- Change command aliases
+- Modify command cooldowns
+- Configure command costs (economy integration)
 
-### Utility
-
-| Permission | Description | Default Level |
-|------------|-------------|---------------|
-| `neoessentials.util.afk` | Use AFK functions | All players |
-| `neoessentials.util.msg` | Send private messages | All players |
-| `neoessentials.util.time` | Change time | Operators |
-| `neoessentials.util.weather` | Change weather | Operators |
-| `neoessentials.util.fly` | Allow flying | None |
-| `neoessentials.util.heal` | Heal yourself | None |
-| `neoessentials.util.heal.others` | Heal others | Operators |
-
-## Permission Groups
-
-NeoEssentials supports permission groups for tablist templates, kit access, and other features. These are configured in the respective system configuration files and can integrate with your permission system's groups.
-
-## Implementation Details
-
-Permissions are checked via the `PermissionUtil` class, which provides a unified interface for different permission systems.
-
-## Recommended Permission Setup
-
-For LuckPerms, we recommend creating the following groups:
-
-```
-default:
-  - neoessentials.use
-  - neoessentials.home.*
-  - neoessentials.teleport.request
-  - neoessentials.teleport.accept
-  - neoessentials.teleport.deny
-  - neoessentials.kit.use
-  - neoessentials.kit.list
-  - neoessentials.economy.balance
-  - neoessentials.economy.pay
-  - neoessentials.util.afk
-  - neoessentials.util.msg
-
-vip:
-  - (inherit from default)
-  - neoessentials.teleport.back
-  - neoessentials.home.limit.5
-  - neoessentials.tablist.group.vip
-  - neoessentials.kit.vip
-
-moderator:
-  - (inherit from vip)
-  - neoessentials.mod.*
-  - neoessentials.teleport.force
-  - neoessentials.tablist.group.mod
-  - neoessentials.home.others
-
-admin:
-  - (inherit from moderator)
-  - neoessentials.*
-```
-
-These recommended setups can be imported directly into LuckPerms or similar systems.
+For advanced command management, see the [Custom Commands](Custom-Commands) guide.
