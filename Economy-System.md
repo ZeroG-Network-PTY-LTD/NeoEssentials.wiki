@@ -1,247 +1,216 @@
-# Economy System Documentation
+# Economy System
+
+The NeoEssentials economy system provides a comprehensive solution for managing player balances, transactions, and shop integration on your server.
 
 ## Overview
 
-The NeoEssentials Economy System provides a comprehensive solution for managing currency, transactions, balances, and economic activity on your server. This system serves as the foundation for shops, rewards, and other economy-based features.
+The economy system includes:
 
-## Features
+- Player balance management
+- Multiple currency support
+- Transaction history
+- Shop integration
+- API for other mods to interact with
 
-- **Multiple Currency Support**: Configure multiple currencies with custom names and symbols
-- **Player Balances**: Track and manage player balances with precision
-- **Transaction History**: Complete log of all economic activities
-- **Bank Accounts**: Personal and shared bank accounts for players and groups
-- **Shop Integration**: Built-in shop system with buy/sell functionality
-- **API Integration**: Hooks for other mods and plugins to use the economy system
+## Configuration
 
-## Configuration Files
-
-The Economy System uses two configuration files:
-
-1. **Main Settings**: `config/neoessentials/economy.toml`
-2. **Data Storage**: `neoessentials/economy-data.json` (automatically generated)
-
-## Basic Configuration (economy.toml)
+The economy system is configured in `config/neoessentials/economy.toml`:
 
 ```toml
 [economy]
-# Whether the economy system is enabled
+# Enable the economy system
 enabled = true
 
-# The default currency name (singular)
-currencyName = "Coin"
-
-# The default currency name (plural)
-currencyNamePlural = "Coins"
-
-# The currency symbol (optional)
-currencySymbol = "$"
-
-# The default starting balance for new players
+# Default balance for new players
 startingBalance = 100.0
 
-# Whether to show the currency symbol before the amount (true) or after (false)
-symbolBefore = true
+# Maximum balance allowed (set to -1 for unlimited)
+maxBalance = 1000000.0
 
-# Number of decimal places to show for balances
-decimalPlaces = 2
+# Currency name (singular)
+currencyName = "coin"
 
-# Minimum amount that can be transferred/processed
-minimumAmount = 0.01
+# Currency name (plural)
+currencyNamePlural = "coins"
 
-# Maximum balance a player can have
-maximumBalance = 1000000.0
+# Currency symbol
+currencySymbol = "$"
 
-# Whether to log all economy transactions
-logTransactions = true
+# Format for displaying currency
+currencyFormat = "%symbol%%amount%"
 
-# Whether players can pay each other
-allowPlayerPayments = true
+[economy.storage]
+# Storage type: "json", "sqlite", or "mysql"
+type = "json"
 
-# Whether to enable interest on balances
-enableInterest = false
+# Storage location (for JSON)
+location = "data/neoessentials/economy"
 
-# Interest rate (percentage) if enabled
-interestRate = 0.5
-
-# Interest interval in minutes (how often interest is calculated)
-interestInterval = 60
-
-[banks]
-# Whether bank accounts are enabled
-enabled = true
-
-# Fee for creating a bank account
-creationFee = 50.0
-
-# Maximum number of bank accounts a player can create
-maxAccountsPerPlayer = 3
-
-# Interest rate for bank accounts (higher than regular interest)
-interestRate = 1.0
-
-[shops]
-# Whether the shop system is enabled
-enabled = true
-
-# Tax rate for shop transactions (percentage)
-taxRate = 5.0
-
-# Minimum price for items in shops
-minimumPrice = 0.1
-
-# Maximum price for items in shops
-maximumPrice = 100000.0
-
-# Whether to allow selling to admin shops
-allowSelling = true
-
-# Whether to allow buying from admin shops
-allowBuying = true
-
-# Whether players can create their own shops
-allowPlayerShops = true
-
-# Maximum shops a player can create
-maxShopsPerPlayer = 5
+# Database settings (for SQLite/MySQL)
+database = "neoessentials_economy"
+host = "localhost"
+port = 3306
+username = "root"
+password = ""
 ```
 
 ## Commands
 
-### Player Commands
+### Basic Commands
 
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/balance [player]` | Check your or another player's balance | neoessentials.command.balance |
-| `/pay <player> <amount>` | Pay another player | neoessentials.command.pay |
-| `/baltop` | View top balances on the server | neoessentials.command.baltop |
-| `/bank create <name>` | Create a bank account | neoessentials.command.bank.create |
-| `/bank deposit <amount>` | Deposit money into your bank account | neoessentials.command.bank.deposit |
-| `/bank withdraw <amount>` | Withdraw money from your bank account | neoessentials.command.bank.withdraw |
-| `/shop create` | Create a shop | neoessentials.command.shop.create |
-| `/shop list` | List available shops | neoessentials.command.shop.list |
+| `/balance` or `/bal` | Shows your balance | neoessentials.command.balance |
+| `/balance <player>` | Shows another player's balance | neoessentials.command.balance.others |
+| `/baltop` or `/balancetop` | Shows top balances | neoessentials.command.baltop |
+| `/pay <player> <amount>` | Transfers money to another player | neoessentials.command.pay |
 
 ### Admin Commands
 
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/eco give <player> <amount>` | Give money to a player | neoessentials.command.eco.give |
-| `/eco take <player> <amount>` | Take money from a player | neoessentials.command.eco.take |
-| `/eco set <player> <amount>` | Set a player's balance | neoessentials.command.eco.set |
-| `/eco reset <player>` | Reset a player's balance to default | neoessentials.command.eco.reset |
-| `/eco log [player]` | View transaction logs | neoessentials.command.eco.log |
-| `/shop admin create` | Create an admin shop | neoessentials.command.shop.admin |
+| `/eco give <player> <amount>` | Gives money to a player | neoessentials.command.eco.give |
+| `/eco take <player> <amount>` | Takes money from a player | neoessentials.command.eco.take |
+| `/eco set <player> <amount>` | Sets a player's balance | neoessentials.command.eco.set |
+| `/eco reset <player>` | Resets a player's balance | neoessentials.command.eco.reset |
+| `/eco reload` | Reloads economy configuration | neoessentials.command.eco.reload |
 
-## Permission Nodes
+## Permissions
 
-### Basic Permissions
+| Permission | Description |
+|------------|-------------|
+| `neoessentials.economy.use` | Allows using the economy system |
+| `neoessentials.command.balance` | Allows checking own balance |
+| `neoessentials.command.balance.others` | Allows checking others' balances |
+| `neoessentials.command.pay` | Allows paying others |
+| `neoessentials.command.baltop` | Allows viewing top balances |
+| `neoessentials.command.eco.*` | Allows all admin economy commands |
+| `neoessentials.economy.bypass.max` | Bypasses maximum balance limit |
+| `neoessentials.economy.interest` | Receives interest payments |
 
-- `neoessentials.economy.use` - Allow using the economy system
-- `neoessentials.economy.pay` - Allow paying other players
-- `neoessentials.economy.baltop` - Allow viewing top balances
-- `neoessentials.economy.viewother` - Allow viewing others' balances
+## Transaction History
 
-### Bank Permissions
+NeoEssentials keeps a record of all economy transactions. Admins can view transaction history:
 
-- `neoessentials.economy.bank.create` - Allow creating bank accounts
-- `neoessentials.economy.bank.deposit` - Allow bank deposits
-- `neoessentials.economy.bank.withdraw` - Allow bank withdrawals
-- `neoessentials.economy.bank.interest` - Receive bank interest
-- `neoessentials.economy.bank.joint` - Create joint bank accounts
-
-### Shop Permissions
-
-- `neoessentials.economy.shop.create` - Allow creating shops
-- `neoessentials.economy.shop.buy` - Allow buying from shops
-- `neoessentials.economy.shop.sell` - Allow selling to shops
-- `neoessentials.economy.shop.admin` - Admin shop management
-
-### Admin Permissions
-
-- `neoessentials.economy.admin` - All admin economy permissions
-- `neoessentials.economy.admin.give` - Give money to players
-- `neoessentials.economy.admin.take` - Take money from players
-- `neoessentials.economy.admin.set` - Set player balances
-- `neoessentials.economy.admin.reset` - Reset player balances
-- `neoessentials.economy.admin.log` - View transaction logs
-
-## Player Shop Tutorial
-
-1. Hold the item you want to sell in your main hand
-2. Run `/shop create`
-3. Follow the prompts to set the buy/sell prices
-4. Place a chest to store the shop inventory
-5. The shop is now created and will appear in `/shop list`
-
-## Admin Shop Setup
-
-Admin shops have unlimited stock and don't require chest inventory:
-
-1. Hold the item you want to sell in your main hand
-2. Run `/shop admin create`
-3. Set the buy/sell prices
-4. Place a sign at the desired location
-5. The shop is now created with unlimited stock
-
-## Currency Formatting
-
-You can customize how currency is displayed:
-
-- **Symbol Position**: Choose whether the symbol appears before or after the amount
-- **Decimal Places**: Control the precision of displayed amounts
-- **Pluralization**: Automatically handles singular/plural forms
-
-Examples:
-- `$100.00` (symbol before, 2 decimal places)
-- `100.0 Coins` (symbol after, 1 decimal place, plural)
-- `1 Coin` (singular form for exactly 1)
-
-## Economy API for Developers
-
-NeoEssentials provides an API for other mods to integrate with the economy system:
-
-```java
-// Example API usage
-import com.zerog.neoessentials.api.economy.EconomyAPI;
-
-// Get a player's balance
-double balance = EconomyAPI.getBalance(playerUUID);
-
-// Add funds to a player's account
-boolean success = EconomyAPI.addFunds(playerUUID, amount, "Reward for quest completion");
-
-// Remove funds from a player's account
-boolean success = EconomyAPI.removeFunds(playerUUID, amount, "Shop purchase");
-
-// Check if a player can afford an amount
-boolean canAfford = EconomyAPI.hasEnough(playerUUID, amount);
-
-// Transfer between players
-boolean success = EconomyAPI.transfer(fromPlayerUUID, toPlayerUUID, amount, "Player payment");
+```
+/eco history <player> [page]
 ```
 
-For full API documentation, see the [Developer API Guide](Developer-API-Guide).
+This shows a paginated list of recent transactions for the specified player.
+
+## Multiple Currencies
+
+NeoEssentials supports multiple currencies through its advanced currency system:
+
+```toml
+[economy.currencies]
+[economy.currencies.gems]
+name = "gem"
+namePlural = "gems"
+symbol = "G"
+conversionRate = 100.0  # 1 gem = 100 coins
+primaryColor = "#50C878"
+```
+
+Use currency-specific commands:
+
+```
+/bal gems
+/pay <player> 10 gems
+/eco give <player> 5 gems
+```
+
+## Interest System
+
+NeoEssentials can automatically pay interest on player balances:
+
+```toml
+[economy.interest]
+# Enable the interest system
+enabled = true
+
+# Interest rate (percentage)
+rate = 0.5
+
+# Interest interval (in minutes)
+interval = 60
+
+# Minimum balance required to earn interest
+minimumBalance = 100.0
+
+# Maximum interest payment per interval
+maximumInterest = 1000.0
+```
+
+## Shop Integration
+
+The economy system integrates with the shop system:
+
+```
+/shop create <name> <price>
+/shop buy <item>
+/shop sell <item>
+```
+
+See the [Shop System](Shop-System) guide for more information.
+
+## API for Developers
+
+Other mods can interact with the economy system through the NeoEssentials API:
+
+```java
+// Get a player's balance
+double balance = NeoEssentials.getEconomyManager().getBalance(playerUUID);
+
+// Modify a player's balance
+boolean success = NeoEssentials.getEconomyManager().addBalance(playerUUID, amount);
+```
+
+See the [API Documentation](API-Documentation) for more information.
+
+## Economy Events
+
+NeoEssentials fires events for economy actions that other mods can listen to:
+
+- `EconomyBalanceChangeEvent`
+- `EconomyTransactionEvent`
+- `EconomyAccountCreateEvent`
+
+## Storage Options
+
+The economy system supports three storage methods:
+
+1. **JSON** (default): Simple file-based storage, good for small servers
+2. **SQLite**: Local database storage, better performance for medium servers
+3. **MySQL/MariaDB**: Remote database storage, optimal for large or multi-server networks
+
+Configure the storage method in `economy.toml`.
+
+## Migration
+
+To migrate from another economy system:
+
+1. Use `/eco import <source>` to import from supported economy mods
+2. Or use the [Migration Tool](Economy-Migration) for manual data conversion
+
+## Placeholders
+
+The economy system provides these placeholders:
+
+- `%balance%` - Player's balance
+- `%balance_formatted%` - Formatted balance
+- `%currency_symbol%` - Currency symbol
+- `%currency_name%` - Currency name
+- `%baltop_player_1%` - Top player name
+- `%baltop_balance_1%` - Top player balance
 
 ## Troubleshooting
 
-### Common Issues
+If you encounter issues with the economy system:
 
-1. **Balance not updating**
-   - Check if the economy system is enabled
-   - Verify database connectivity if using external storage
+- Check that the economy system is enabled in the configuration
+- Verify storage settings are correct and accessible
+- Ensure players have the proper permissions
+- Check the server logs for any error messages
 
-2. **Transactions failing**
-   - Ensure the player has sufficient funds
-   - Check maximum/minimum amount restrictions
-   - Verify permissions are properly set
-
-3. **Interest not applying**
-   - Confirm interest is enabled in config
-   - Check if the interest interval has passed
-   - Verify player has the required permission
-
-4. **Shops not working**
-   - Ensure shop system is enabled
-   - Check item meta data matches exactly
-   - Verify chest has inventory space (for player shops)
-
-For more help, visit our [Discord server](https://discord.gg/yourserver) or check the [Common Issues](Common-Issues) page.
+For additional help, see the [Troubleshooting](Troubleshooting) guide or join our [Discord server](https://discord.gg/dUGAQF2Mga).
