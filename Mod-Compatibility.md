@@ -22,7 +22,6 @@ NeoEssentials is compatible with most NeoForge mods including:
 |-----|--------------|-------|
 | [LuckPerms](LuckPerms-Integration) | Full Support | Complete integration for permissions, prefixes, and group-based features |
 | ForgePerms | Compatible | Basic permission checking support |
-| PlayerPerms | Compatible | Basic permission checking support |
 
 ### Economy Mods
 
