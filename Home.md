@@ -24,7 +24,7 @@ Welcome to the official NeoEssentials wiki! This comprehensive documentation wil
 | ![Warps](../images/icons/warp.png) **Warp System** | Public teleportation locations for your server | [Warps Guide](Home-System) |
 | ![Kits](../images/icons/kit.png) **Kit System** | Customizable item packages for players | [Kits Guide](Kit-System) |
 | ![Permissions](../images/icons/permissions.png) **Permission System** | Comprehensive permission management | [Permissions Guide](Permission-Guide) |
-| ![Commands](../images/icons/commands.png) **Command System** | Essential server and player commands | [Commands Guide](Command-System) |
+| ![Commands](../images/icons/commands.png) **Command System** | Essential server and player commands | [Commands Guide](Command-Reference) |
 
 ## 🧰 Server Administration
 
