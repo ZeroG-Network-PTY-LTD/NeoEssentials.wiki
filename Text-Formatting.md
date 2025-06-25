@@ -1,312 +1,280 @@
-# Color and Formatting Guide
+# Text Formatting Guide
 
-## Overview
+NeoEssentials supports rich text formatting for all messages, signs, books, and UI elements. This guide will help you understand and use all available formatting options in your server.
 
-NeoEssentials supports rich text formatting in all text elements, including headers, footers, messages, and boss bars. This guide explains how to use color codes, RGB colors, gradients, and special formatting options in your server.
+## Basic Color Codes
 
-## Color Codes
+NeoEssentials supports the traditional Minecraft color codes using the ampersand (&) symbol:
 
-### Legacy Minecraft Color Codes
+| Code | Color | Example |
+|------|-------|---------|
+| &0 | Black | <span style="color:#000000">Black text</span> |
+| &1 | Dark Blue | <span style="color:#0000AA">Dark Blue text</span> |
+| &2 | Dark Green | <span style="color:#00AA00">Dark Green text</span> |
+| &3 | Dark Aqua | <span style="color:#00AAAA">Dark Aqua text</span> |
+| &4 | Dark Red | <span style="color:#AA0000">Dark Red text</span> |
+| &5 | Dark Purple | <span style="color:#AA00AA">Dark Purple text</span> |
+| &6 | Gold | <span style="color:#FFAA00">Gold text</span> |
+| &7 | Gray | <span style="color:#AAAAAA">Gray text</span> |
+| &8 | Dark Gray | <span style="color:#555555">Dark Gray text</span> |
+| &9 | Blue | <span style="color:#5555FF">Blue text</span> |
+| &a | Green | <span style="color:#55FF55">Green text</span> |
+| &b | Aqua | <span style="color:#55FFFF">Aqua text</span> |
+| &c | Red | <span style="color:#FF5555">Red text</span> |
+| &d | Light Purple | <span style="color:#FF55FF">Light Purple text</span> |
+| &e | Yellow | <span style="color:#FFFF55">Yellow text</span> |
+| &f | White | <span style="color:#FFFFFF">White text</span> |
 
-NeoEssentials supports the traditional Minecraft color codes using the `&` symbol:
+## Formatting Codes
 
-| Code | Color/Format | Example | Description |
-|------|-------------|---------|-------------|
-| `&0` | Black | <span style="color:#000000">Text</span> | Black text |
-| `&1` | Dark Blue | <span style="color:#0000AA">Text</span> | Dark blue text |
-| `&2` | Dark Green | <span style="color:#00AA00">Text</span> | Dark green text |
-| `&3` | Dark Aqua | <span style="color:#00AAAA">Text</span> | Dark cyan text |
-| `&4` | Dark Red | <span style="color:#AA0000">Text</span> | Dark red text |
-| `&5` | Dark Purple | <span style="color:#AA00AA">Text</span> | Dark purple text |
-| `&6` | Gold | <span style="color:#FFAA00">Text</span> | Gold text |
-| `&7` | Gray | <span style="color:#AAAAAA">Text</span> | Gray text |
-| `&8` | Dark Gray | <span style="color:#555555">Text</span> | Dark gray text |
-| `&9` | Blue | <span style="color:#5555FF">Text</span> | Blue text |
-| `&a` | Green | <span style="color:#55FF55">Text</span> | Green text |
-| `&b` | Aqua | <span style="color:#55FFFF">Text</span> | Aqua text |
-| `&c` | Red | <span style="color:#FF5555">Text</span> | Red text |
-| `&d` | Light Purple | <span style="color:#FF55FF">Text</span> | Light purple text |
-| `&e` | Yellow | <span style="color:#FFFF55">Text</span> | Yellow text |
-| `&f` | White | <span style="color:#FFFFFF">Text</span> | White text |
+| Code | Format | Example |
+|------|--------|---------|
+| &l | **Bold** | **Bold text** |
+| &m | ~~Strikethrough~~ | ~~Strikethrough text~~ |
+| &n | <u>Underline</u> | <u>Underlined text</u> |
+| &o | *Italic* | *Italic text* |
+| &k | Obfuscated | ⋯⋯⋯⋯⋯⋯⋯ |
+| &r | Reset | Resets all formatting |
 
-### Formatting Codes
+## Advanced Formatting
 
-These codes provide special text formatting:
+### Hex Color Codes
 
-| Code | Format | Description |
-|------|--------|-------------|
-| `&l` | **Bold** | Makes text bold |
-| `&m` | ~~Strikethrough~~ | Adds strikethrough to text |
-| `&n` | <u>Underline</u> | Underlines text |
-| `&o` | *Italic* | Makes text italic |
-| `&k` | Obfuscated | Makes text appear as random characters |
-| `&r` | Reset | Resets all formatting and color |
-
-### RGB Colors (Hex Colors)
-
-NeoEssentials supports full RGB color using hex codes:
+NeoEssentials supports hex color codes for precise color control:
 
 ```
-&#RRGGBB format
+&#RRGGBB
 ```
 
 Examples:
-- `&#FF0000` - Bright red
-- `&#00FF00` - Bright green
-- `&#0000FF` - Bright blue
-- `&#FF00FF` - Pink
-- `&#FFA500` - Orange
+- `&#ff0000` - Pure red
+- `&#00ff00` - Pure green
+- `&#0000ff` - Pure blue
+- `&#ff00ff` - Magenta
+- `&#123456` - Custom shade
 
-Usage:
-```
-&#FF0000This is red text
-```
+### Gradient Text
 
-## Gradients
-
-NeoEssentials supports gradient colors in text using the following formats:
-
-### Simple Gradient
+Create smooth color transitions:
 
 ```
-<gradient:#startColor:#endColor>Text</gradient>
+{gradient:#start_color:#end_color}Your Text Here{/gradient}
 ```
 
 Example:
 ```
-<gradient:#FF0000:#0000FF>This text transitions from red to blue</gradient>
+{gradient:#ff0000:#0000ff}Welcome to the server!{/gradient}
 ```
 
-### Multi-Stop Gradient
+This creates a smooth transition from red to blue across the text.
+
+### Rainbow Text
+
+Create animated rainbow text:
 
 ```
-<gradient:#color1:#color2:#color3>Text</gradient>
+{rainbow:speed}Your Text Here{/rainbow}
+```
+
+The speed parameter is optional (1-10, default is 5).
+
+Example:
+```
+{rainbow:3}Welcome to the server!{/rainbow}
+```
+
+### Animated Text
+
+Create text that changes color over time:
+
+```
+{animate:#color1:#color2:#color3}Your Text Here{/animate}
 ```
 
 Example:
 ```
-<gradient:#FF0000:#00FF00:#0000FF>This text transitions through red, green, and blue</gradient>
+{animate:#ff0000:#00ff00:#0000ff}Welcome to the server!{/animate}
 ```
 
-### Rainbow Gradient
+## Format Templates
 
-```
-<rainbow>Rainbow Text</rainbow>
-```
+NeoEssentials allows you to create reusable format templates in `config/neoessentials/formats.toml`:
 
-### Custom Rainbow
-
-```
-<rainbow:speed>Rainbow Text</rainbow>
-```
-
-Where `speed` is a value between 1-10 (default is 1).
-
-## Animations
-
-NeoEssentials supports various text animations:
-
-### Color Animations
-
-```
-<animate:type:duration>Text</animate>
+```toml
+[formats]
+warning = "&c&l[WARNING] &r&c"
+info = "&b&l[INFO] &r&b"
+success = "&a&l[SUCCESS] &r&a"
+error = "&4&l[ERROR] &r&c"
+staff = "&5&l[STAFF] &r&d"
 ```
 
-Animation types:
-- `pulse` - Color pulses from one shade to another
-- `flash` - Flashes between two colors
-- `fade` - Smoothly fades between colors
-- `rainbow` - Cycles through rainbow colors
-
-Examples:
-```
-<animate:pulse:1000:#FF0000:#0000FF>Pulsing Text</animate>
-<animate:rainbow:2000>Rainbow Text</animate>
-```
-
-### Text Animations
+These can then be used in any message by using:
 
 ```
-<textanimate:type:speed>Text</textanimate>
+{format:warning}This is a warning message!
 ```
 
-Animation types:
-- `type` - Typing animation
-- `scroll` - Scrolling text
-- `wave` - Wave effect through text
-- `bounce` - Bouncing letters
+## Using Formats in Configuration
 
-## Using in JSON Templates
+You can use all formatting options in any NeoEssentials configuration file:
 
-When using these formatting codes in JSON templates, you must properly escape the quotes:
+### In Messages
 
-```json
-{
-  "templates": {
-    "headers": [
-      "&6&l✦ &b&lNeoEssentials Server &6&l✦ \n&eWelcome, &a%player%&e!",
-      "<gradient:#FF0000:#0000FF>Welcome to the server!</gradient>"
-    ]
-  }
-}
+```toml
+[messages]
+welcome = "{gradient:#00aaff:#ff00aa}Welcome to the server, {player}!{/gradient}"
+goodbye = "&cGoodbye, &e{player}&c! We hope to see you again soon!"
 ```
 
-## Multi-Line Text
+### In Tablist Headers/Footers
 
-You can create multi-line text using the `\n` escape sequence:
-
-```json
-{
-  "templates": {
-    "headers": [
-      "&6&l✦ &b&lNeoEssentials Server &6&l✦\n&eWelcome, &a%player%&e!\n&7Online: &f%online%/%max%"
-    ]
-  }
-}
+```toml
+[tablist]
+header = """
+&6&l===== {gradient:#ffaa00:#ff5500}YOUR SERVER NAME{/gradient} &6&l=====
+&eWelcome, &b{player}&e!
+"""
+footer = """
+&7Players online: &a{online_players}&7/&a{max_players}
+&7Website: &b&nwww.yourserver.com
+"""
 ```
 
-## Combining Formats
+## Special Characters
 
-You can combine different formatting options:
+NeoEssentials provides special character codes:
 
-```
-&c&lBold Red Text
-&#FF00FF&nUnderlined Pink Text
-<gradient:#FF0000:#0000FF>&lBold Gradient Text</gradient>
-```
+| Code | Character | Description |
+|------|-----------|-------------|
+| &h | ♥ | Heart symbol |
+| &s | ★ | Star symbol |
+| &p | ✓ | Check mark |
+| &x | ✗ | X mark |
+| &c | © | Copyright symbol |
+| &r | ® | Registered trademark |
+| &a | → | Right arrow |
+| &< | « | Left double arrow |
+| &> | » | Right double arrow |
 
-## Placeholders
+## Text Alignment
 
-NeoEssentials supports placeholders that are dynamically replaced with values:
-
-```
-%player% - Current player name
-%online% - Online player count
-%max% - Maximum player count
-%time% - Current server time
-%date% - Current server date
-%tps% - Server TPS (ticks per second)
-%balance% - Player's economy balance
-```
-
-Example with formatting and placeholders:
-```
-&eWelcome, &a%player%&e! Your balance: &6%balance%
-```
-
-## Text Effects
-
-### Hover Effects
-
-In certain contexts, NeoEssentials supports hover effects:
+Control text alignment in multi-line messages:
 
 ```
-<hover:text:Hover tooltip text>Text to hover over</hover>
+{center}This text will be centered{/center}
+{right}This text will be right-aligned{/right}
+{left}This text will be left-aligned{/left}
 ```
 
-### Click Effects
+## Conditional Formatting
 
-Click actions can be added to text:
+Display different text based on conditions:
 
 ```
-<click:command:/help>Click to run command</click>
-<click:suggest:/msg %player% >Click to message</click>
-<click:url:https://example.com>Visit website</click>
+{if:condition}Text if true{else}Text if false{/if}
 ```
 
-## Permissions
+Available conditions:
+- `{if:permission:neoessentials.vip}VIP Content{else}Regular Content{/if}`
+- `{if:group:admin}Admin Content{else}Regular Content{/if}`
+- `{if:online:playername}Online{else}Offline{/if}`
 
-Some formatting options can be permission-restricted:
+## Hover and Click Events
 
-- RGB colors require `neoessentials.formatting.rgb`
-- Animations require `neoessentials.formatting.animate`
-- Gradients require `neoessentials.formatting.gradient`
+Create interactive text:
+
+```
+{hover:text:Hover text here}Text to hover over{/hover}
+{click:command:/say Hello}Click to run command{/click}
+{click:suggest:/msg }Click to suggest command{/click}
+{click:url:https://example.com}Click to open URL{/click}
+```
+
+You can combine hover and click events:
+
+```
+{hover:text:Click to visit our website}{click:url:https://example.com}Visit our website{/click}{/hover}
+```
+
+## Dynamic Content
+
+Insert dynamic content with placeholders:
+
+```
+You have {balance} coins.
+Server time: {server_time:HH:mm:ss}
+Your coordinates: {x}, {y}, {z}
+```
+
+See the [Placeholders](Placeholders) guide for all available placeholders.
 
 ## Best Practices
 
-1. **Don't overuse formatting** - Too many colors or effects can make text hard to read
-2. **Be consistent** - Use a consistent color scheme across your server
-3. **Test your formatting** - Always test how your formatting looks in-game
-4. **Consider readability** - Ensure text remains readable with your chosen colors
-5. **Use templates for consistency** - Create reusable templates for common elements
+1. **Readability**: Don't overuse formatting; keep text readable
+2. **Consistency**: Maintain consistent formatting across your server
+3. **Color Meaning**: Use colors consistently for specific types of messages
+   - Green for success/confirmation
+   - Red for errors/warnings
+   - Blue/Aqua for information
+   - Gold/Yellow for important notes
+4. **Accessibility**: Ensure text remains readable for all players
+5. **Performance**: Avoid excessive animation in frequently updated text
 
 ## Examples
 
-### Server Header
+### Welcome Message
 
-```json
-"headers": [
-  "&6&l✦ &b&lNeoEssentials Server &6&l✦\n&eWelcome, &a%player%&e!\n&7Online: &f%online%/%max%"
-]
+```
+{gradient:#00aaff:#ff00aa}&l=== Welcome to the Server ==={/gradient}
+&eHello, &b{player}&e! We're glad to have you here!
+
+&7» &aPlayers online: &f{online_players}/{max_players}
+&7» &aServer TPS: &f{tps}
+
+{center}&6Type &f/help &6for a list of commands{/center}
 ```
 
-### Gradient Footer
+### Staff Announcement
 
-```json
-"footers": [
-  "<gradient:#FF5555:#55FFFF>www.yourserver.com</gradient>\n&7Server time: &f%time%"
-]
+```
+{format:staff}&l=== ANNOUNCEMENT ===
+{hover:text:Sent by {staff_member}}{animate:#ff0000:#ff7700:#ffff00}{message}{/animate}{/hover}
+&7» Click to acknowledge: {click:command:/acknowledge}[✓]{/click}
 ```
 
-### Animated Boss Bar
+### Rules Sign
 
-```json
-"bossbars": {
-  "global": [
-    {
-      "title": "<animate:rainbow:2000>Welcome to the server!</animate>",
-      "color": "RED",
-      "style": "NOTCHED_10",
-      "progress": 1.0
-    }
-  ]
-}
 ```
-
-### Formatted Kit Description
-
-```json
-{
-  "name": "starter",
-  "displayName": "&a&lStarter Kit",
-  "description": "&7Basic items to get you started\n&eContains tools and food",
-  "cooldown": 86400
-}
+&l&9Server Rules
+&r&c1. No griefing
+&c2. Be respectful
+&c3. No cheating
+&c4. Have fun!
 ```
 
 ## Troubleshooting
 
 ### Common Issues
 
-1. **Text not showing colors** - Check if the player has permission for that formatting
-2. **JSON errors** - Ensure you're properly escaping special characters in JSON
-3. **Placeholders not working** - Verify placeholder syntax and availability
-4. **Animations not working** - Check if animations are enabled in config
+- **Formatting Not Working**: Ensure you're using the correct syntax and valid color codes
+- **Missing Placeholders**: Check that placeholders are spelled correctly and available
+- **Animations Not Visible**: Confirm client supports animated text (some mods may interfere)
+- **Hex Colors Not Working**: Verify you're using the correct syntax (&#RRGGBB)
 
-### Example Error Fixes
+### Console Commands
 
-#### Invalid JSON Escape
+For server admins, NeoEssentials provides commands to test formatting:
 
-Incorrect:
-```json
-"message": "Welcome to the "best" server!"
+```
+/neoessentials:format test "Your formatted text here"
+/neoessentials:format reload
+/neoessentials:format list
 ```
 
-Correct:
-```json
-"message": "Welcome to the \"best\" server!"
-```
+## Additional Resources
 
-#### Multiple Line Breaks
-
-Incorrect:
-```json
-"message": "Line 1
-
-Line 2"
-```
-
-Correct:
-```json
-"message": "Line 1\n\nLine 2"
-```
+- [NeoEssentials Placeholders](Placeholders)
+- [Custom Templates](Custom-Templates)
+- [Animation System](Animation-System)
+- [NeoEssentials Discord](https://discord.gg/dUGAQF2Mga) for formatting support
