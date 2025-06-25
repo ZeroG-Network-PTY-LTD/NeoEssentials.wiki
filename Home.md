@@ -21,10 +21,10 @@ Welcome to the official NeoEssentials wiki! This comprehensive documentation wil
 | ![Tablist](../images/icons/tablist.png) **Tablist System** | Custom headers, footers, and boss bars with animations | [Tablist Guide](Tablist-System) |
 | ![Economy](../images/icons/economy.png) **Economy System** | Player balances, transactions, and shop integration | [Economy Guide](Economy-System) |
 | ![Homes](../images/icons/home.png) **Home System** | Player teleportation points with multiple homes | [Homes Guide](Home-System) |
-| ![Warps](../images/icons/warp.png) **Warp System** | Public teleportation locations for your server | [Warps Guide](Home-System) |
+| ![Warps](../images/icons/warp.png) **Warp System** | Public teleportation locations for your server | [Warps Guide](Warp-System) |
 | ![Kits](../images/icons/kit.png) **Kit System** | Customizable item packages for players | [Kits Guide](Kit-System) |
-| ![Permissions](../images/icons/permissions.png) **Permission System** | Comprehensive permission management | [Permissions Guide](Permission-Guide) |
-| ![Commands](../images/icons/commands.png) **Command System** | Essential server and player commands | [Commands Guide](Command-Reference) |
+| ![Permissions](../images/icons/permissions.png) **Permission System** | Comprehensive permission management | [Permissions Guide](Permission-System) |
+| ![Commands](../images/icons/commands.png) **Command System** | Essential server and player commands | [Commands Guide](Command-System) |
 
 ## 🧰 Server Administration
 
@@ -73,8 +73,9 @@ Welcome to the official NeoEssentials wiki! This comprehensive documentation wil
 
 These servers showcase NeoEssentials in action:
 
-- **ZeroG Network**: A network servers will include this mod on all server
-- **More Server Coming Soon!**: Want to be featured here? Request it via [Discord Server](https://discord.gg/dUGAQF2Mga) or in [GitHub Repository issues](https://github.com/ZeroG-Network/NeoEssentials/issues)
+- **ZeroG Network**: A survival server network with custom economy
+- **MineCraft Adventures**: RPG server with custom kit system
+- **CraftWorlds**: Creative server with enhanced tablist
 
 [Submit Your Server](Server-Showcase)
 
