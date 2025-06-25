@@ -1,235 +1,81 @@
-# Configuration System
+# Configuration Guide
 
-## Overview
-
-NeoEssentials uses a flexible and comprehensive configuration system that allows server administrators to customize all aspects of the mod. The configuration system is split between TOML files for basic settings and JSON files for more complex templates and structures.
-
-## Configuration Files Structure
-
-The configuration files are organized in two main directories:
-
-### `config/neoessentials/`
-
-This directory contains all TOML configuration files for basic settings:
-
-- `general.toml` - Core mod settings and global configurations
-- `tablist.toml` - Basic tablist settings
-- `economy.toml` - Economy system settings
-- `teleport.toml` - Teleportation system settings
-- `homes.toml` - Home system settings
-- `warps.toml` - Warp system settings
-- `kits.toml` - Kit system settings
-- `chat.toml` - Chat system settings
-- `permissions.toml` - Permission system settings
-
-### `neoessentials/`
-
-This directory contains JSON templates and more complex configurations:
-
-- `templates.json` - Tablist templates and boss bar settings
-- `animations.json` - Animation configurations for tablist
-- `economy-data.json` - Economy data and transaction history
-- `homes/` - Directory for player homes data
-- `warps/` - Directory for server warps data
-- `kits/` - Directory for kit definitions
-
-## Configuration Format
-
-### TOML Configuration
-
-TOML (Tom's Obvious, Minimal Language) is used for basic settings. It has a simple, readable format:
-
-```toml
-# This is a comment
-[section]
-setting = "value"
-number = 100
-boolean = true
-
-[section.subsection]
-nested_setting = "value"
-```
-
-### JSON Configuration
-
-JSON (JavaScript Object Notation) is used for more complex settings, templates, and data storage:
-
-```json
-{
-  "templates": {
-    "headers": [
-      "Header template 1",
-      "Header template 2"
-    ],
-    "footers": [
-      "Footer template 1",
-      "Footer template 2"
-    ]
-  },
-  "settings": {
-    "option1": "value1",
-    "option2": 100,
-    "option3": true
-  }
-}
-```
+This guide explains how to configure NeoEssentials to fit your server's needs.
 
 ## Configuration Files
 
-### general.toml
+NeoEssentials uses a hybrid configuration system:
 
-This file contains core settings for the mod:
+1. **TOML Configs**: Located in `config/neoessentials/` directory
+   - Basic settings and system toggles
+   - File-based storage settings
 
-```toml
-[general]
-# Whether to show the mod loaded message at startup
-showLoadMessage = true
+2. **JSON/YML Templates**: Located in `neoessentials/` directory (server root)
+   - Complex data structures
+   - Template configurations
+   - Animation settings
 
-# Debug mode (provides more detailed logging)
-debug = false
+## Main Configuration Files
 
-# Whether to check for updates
-checkForUpdates = true
+| File | Location | Purpose |
+|------|----------|---------|
+| `general.toml` | `config/neoessentials/` | Core settings and feature toggles |
+| `economy.toml` | `config/neoessentials/` | Economy system configuration |
+| `homes.toml` | `config/neoessentials/` | Home system settings |
+| `warps.toml` | `config/neoessentials/` | Warp system settings |
+| `kits.toml` | `config/neoessentials/` | Kit system configuration |
+| `tablist.toml` | `config/neoessentials/` | Basic tablist settings |
+| `templates.json`/`yml` | `neoessentials/` | Tablist templates and boss bars |
+| `animations.json`/`yml` | `neoessentials/` | Custom animations |
 
-# Default language (en_us, de_de, etc.)
-language = "en_us"
+## Configuration Reload
 
-# Prefix for all mod messages
-messagePrefix = "&8[&bNeoEssentials&8] "
+Many settings can be reloaded without restarting your server:
 
-# Whether to integrate with other permission systems
-useExternalPermissions = true
-
-# Whether to allow operators to bypass permission checks
-operatorsOverridePermissions = true
-
-[logging]
-# Logging level (OFF, ERROR, WARN, INFO, DEBUG, TRACE)
-level = "INFO"
-
-# Whether to log commands to a file
-logCommands = true
-
-# Whether to log economy transactions to a file
-logTransactions = true
-
-# Directory for logs
-logDirectory = "logs/neoessentials"
+```
+/neoessentials reload
 ```
 
-### JSON Templates
+To reload a specific system:
 
-The JSON template files provide more complex configurations:
-
-```json
-{
-  "templates": {
-    "headers": [
-      "&6&l✦ &b&lNeoEssentials Server &6&l✦ \n&eWelcome, &a%player%&e!",
-      "&eOnline players: &a%online%/%max% \n&eServer time: &a%time%"
-    ],
-    "footers": [
-      "&eBalance: &a%balance% coins",
-      "&eWebsite: &awww.example.com"
-    ]
-  },
-  "groups": {
-    "admin": {
-      "headers": [
-        "&4&l★ &c&lAdmin Panel &4&l★",
-        "&cServer TPS: &f%tps% &7| &cMemory: &f%memory_percent%"
-      ],
-      "footers": [
-        "&cAdmin Command Help: &f/neoessentials help",
-        "&cServer uptime: &f%uptime%"
-      ]
-    }
-  }
-}
+```
+/neoessentials reload [system]
 ```
 
-## Configuration Management
+Where `[system]` can be: general, economy, homes, warps, kits, tablist, templates, or animations.
 
-NeoEssentials provides several ways to manage configurations:
+## File Format Support
 
-### In-Game Configuration
+NeoEssentials supports both JSON and YAML formats for template configuration:
 
-Many settings can be configured in-game using administrative commands:
+- JSON files: `templates.json`, `animations.json`
+- YAML files: `templates.yml`, `animations.yml`
 
-- `/ne config reload` - Reload all configurations
-- `/ne config edit <file>` - Edit a configuration file
-- `/ne config list` - List all configuration files
-- `/ne config get <file> <path>` - Get a specific configuration value
-- `/ne config set <file> <path> <value>` - Set a specific configuration value
+If both formats exist, JSON takes precedence. For more information, see:
+- [JSON Templates](JSON-Templates)
+- [YML Configuration](YML-Configuration)
 
-### Automatic Reloading
+## Configuration Backups
 
-Some configuration files support automatic reloading when changes are detected:
+NeoEssentials automatically backs up configuration files before making changes:
 
-```toml
-[config]
-# Whether to automatically reload when the file changes
-autoReload = true
+- Backups are stored in `config/neoessentials/backups/`
+- Files are timestamped for easy identification
+- Use `/neoessentials config restore [filename]` to restore a backup
 
-# How often to check for changes (in seconds)
-autoReloadInterval = 30
-```
+## Advanced Configuration
 
-### Configuration Validation
+For advanced configuration topics, see:
 
-NeoEssentials validates all configuration files when loading them and provides detailed error messages if there are issues. This helps prevent configuration errors from causing server problems.
+- [Custom Templates](Custom-Templates)
+- [Placeholder Guide](Placeholders)
+- [Integration Settings](Mod-Compatibility)
+- [Performance Tuning](Performance-Optimization)
 
-### Default Configurations
+## Need Help?
 
-Default configurations are generated when the mod is first installed or when a configuration file is missing. These defaults provide a good starting point and are well-commented to explain all options.
+If you need assistance with configuration:
 
-## Migration from TOML to JSON
-
-For complex configurations like tablist templates, NeoEssentials has migrated from TOML to JSON format. This migration happens automatically, but you can also manually migrate:
-
-1. Copy the templates from your existing TOML files
-2. Create the appropriate JSON file in the `neoessentials/` directory
-3. Paste and format the templates as JSON
-4. Reload the configuration with `/ne config reload`
-
-## Example Configuration Scenarios
-
-### Basic Server Setup
-
-For a simple server, focus on these configuration files:
-
-- `general.toml` - Core settings
-- `tablist.toml` - Basic tablist settings
-- `templates.json` - Customize headers and footers
-- `economy.toml` - Set up basic economy
-- `homes.toml` - Configure home limits
-- `warps.toml` - Set up warps
-
-### Large Server Network
-
-For a large server network:
-
-- Use shared configuration files for consistent settings
-- Customize templates per server while keeping core settings consistent
-- Set up group-specific templates for different player ranks
-- Configure integration with other permission and economy systems
-- Use more advanced features like custom animations and placeholders
-
-## Best Practices
-
-1. **Make backups**: Always back up configuration files before making significant changes
-2. **Use version control**: Consider keeping configurations in a Git repository
-3. **Comment your changes**: Add comments in TOML files to document changes
-4. **Start small**: Begin with the default configuration and make incremental changes
-5. **Test changes**: Test configuration changes on a development server first
-6. **Use the reload command**: Always reload configurations after manual changes
-
-## Troubleshooting
-
-Common configuration issues:
-
-1. **Invalid syntax**: Ensure TOML and JSON files follow correct syntax rules
-2. **Permission issues**: Check file permissions if the mod can't write to configuration files
-3. **Reload failures**: If reload fails, check console for detailed error messages
-4. **Missing placeholders**: Verify placeholder syntax (usually `%placeholder%`)
-5. **Color code issues**: Ensure color codes are properly formatted (e.g., `&a` or `#RRGGBB`)
+- Visit our [Discord server](https://discord.gg/dUGAQF2Mga)
+- Check the [Troubleshooting Guide](Troubleshooting)
+- Open an [issue on GitHub](https://github.com/ZeroG-Network/NeoEssentials/issues)
