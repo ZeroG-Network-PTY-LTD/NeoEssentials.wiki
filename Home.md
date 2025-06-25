@@ -1,30 +1,71 @@
-# NeoEssentials Documentation
+# NeoEssentials Wiki
 
-This directory contains documentation for NeoEssentials - a comprehensive server-side essentials mod for NeoForge Minecraft servers.
+Welcome to the official NeoEssentials wiki! Here you'll find comprehensive guides and documentation to help you get the most out of NeoEssentials.
 
-## User Documentation
+## Getting Started
 
-### Core Documentation
-- [Commands](https://github.com/ZeroG-Network/NeoEssentials/wiki/NeoEssentials-Commands) - Complete command reference with syntax and permissions
-- [Permissions](https://github.com/ZeroG-Network/NeoEssentials/wiki/Permissions-System) - Detailed permissions system documentation
-- [Storage](https://github.com/ZeroG-Network/NeoEssentials/wiki/Storage-System) - Storage system configuration and information
+* [Installation Guide](Installation-Guide)
+* [Quick Start Guide](Quick-Start-Guide)
+* [Server Setup](Server-Setup)
 
-### Server Information
-- [Server Deployment Guide](https://github.com/ZeroG-Network/NeoEssentials/wiki/Server-Deployment-Guide) - Guide for deploying NeoEssentials on a server
-- [Server-Side Implementation](https://github.com/ZeroG-Network/NeoEssentials/wiki/Server%E2%80%90Only-Implementation) - Technical details on server-side compatibility
-- [Client Compatibility](https://github.com/ZeroG-Network/NeoEssentials/wiki/Client-Compatibility) - Information on client compatibility
+## Core Systems
 
-## Feature Documentation
+* [Tablist System](Tablist-System)
+* [Economy System](Economy-System)
+* [Home & Warp System](Home-and-Warp-System)
+* [Kit System](Kit-System)
+* [Permission System](Permission-System)
+* [Command System](Command-System)
 
-### Core Systems
-- [Home & Warp System](https://github.com/ZeroG-Network/NeoEssentials/wiki/Home-and-Warp-System) - Information on teleportation systems
-- [Kit System](https://github.com/ZeroG-Network/NeoEssentials/wiki/Kit-System) - Information on the kit system
+## Configuration
 
-### Configuration
-- [Configuration System](https://github.com/ZeroG-Network/NeoEssentials/wiki/Configuration-System) - Details on the configuration system
-- [Safe Config Access](SAFE_CONFIG_ACCESS.md) - Information on safely accessing configuration
+* [Configuration Basics](Configuration-Basics)
+* [TOML Configuration Files](TOML-Configuration)
+* [JSON Templates](JSON-Templates)
+* [Placeholders](Placeholders)
+* [Colors & Formatting](Colors-and-Formatting)
 
-## Release Information
+## Commands
 
-- [Changelog](CHANGELOG.md) - Detailed changelog of all versions
-- [Migration Guide](MIGRATION_GUIDE.md) - Guide for migrating from previous versions
+* [Command Basics](Command-Basics)
+* [Administrative Commands](Administrative-Commands)
+* [Economy Commands](Economy-Commands)
+* [Teleportation Commands](Teleportation-Commands)
+* [Utility Commands](Utility-Commands)
+* [Player Commands](Player-Commands)
+
+## Permissions
+
+* [Permission Basics](Permission-Basics)
+* [Group Management](Group-Management)
+* [Permission Nodes Reference](Permission-Nodes)
+* [Default Groups](Default-Groups)
+
+## Advanced Usage
+
+* [Custom Templates](Custom-Templates)
+* [Advanced Animations](Advanced-Animations)
+* [Integration with Other Mods](Mod-Integration)
+* [API Documentation](API-Documentation)
+* [Performance Optimization](Performance-Optimization)
+
+## Troubleshooting
+
+* [Common Issues](Common-Issues)
+* [Configuration Problems](Configuration-Problems)
+* [Console Errors](Console-Errors)
+* [Asking for Help](Asking-for-Help)
+
+## Development
+
+* [Building from Source](Building-from-Source)
+* [Contributing Guidelines](Contributing-Guidelines)
+* [Code Style](Code-Style)
+* [Pull Requests](Pull-Requests)
+
+## Resources
+
+* [Version History](Version-History)
+* [Planned Features](Planned-Features)
+* [Discord Community](https://discord.gg/yourserver)
+* [GitHub Repository](https://github.com/yourusername/neoessentials)
