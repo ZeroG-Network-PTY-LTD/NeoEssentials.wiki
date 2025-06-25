@@ -1,328 +1,223 @@
-# Home & Warp System Documentation
+# Home System
+
+The NeoEssentials home system allows players to set personal teleportation locations on your server.
 
 ## Overview
 
-The NeoEssentials Home & Warp System provides comprehensive teleportation functionality for both players and administrators. The system allows players to set personal home locations and administrators to create server-wide warps for easy navigation across the world.
+The home system provides:
 
-## Features
+- Multiple homes per player (permission-based)
+- Custom home names
+- Teleport cooldowns
+- Cost-based teleportation (optional)
+- Group-specific home limits
 
-- **Multiple Homes**: Players can set multiple home locations with custom names
-- **Server Warps**: Administrators can create public teleportation points
-- **Teleport Requests**: Player-to-player teleportation with request system
-- **Cooldowns & Warmups**: Configurable delays for teleportation
-- **Cross-Dimension Support**: Teleport across different dimensions
-- **Permission Integration**: Control access with granular permissions
-- **Economy Integration**: Optional costs for teleportation
+## Configuration
 
-## Configuration Files
-
-The Home & Warp System uses three configuration files:
-
-1. **Homes Config**: `config/neoessentials/homes.toml`
-2. **Warps Config**: `config/neoessentials/warps.toml`
-3. **Data Storage**: `neoessentials/teleport-data.json` (automatically generated)
-
-## Homes Configuration (homes.toml)
+Configure the home system in `config/neoessentials/homes.toml`:
 
 ```toml
 [homes]
-# Whether the home system is enabled
+# Enable the home system
 enabled = true
 
-# Maximum number of homes for players without special permissions
+# Default maximum homes per player (if no permission)
 defaultMaxHomes = 1
 
-# Whether to charge players for setting homes
-costEnabled = false
+# Home teleport cooldown (in seconds, 0 to disable)
+cooldown = 5
 
-# Cost to set a home (if enabled)
-setCost = 10.0
+# Warmup time before teleport (in seconds, 0 to disable)
+warmup = 3
 
-# Whether to enable cooldowns on home teleportation
-cooldownEnabled = true
+# Cancel warmup if player moves
+cancelWarmupOnMove = true
 
-# Cooldown in seconds before a player can use /home again
-cooldownSeconds = 60
+# Economy integration
+[homes.economy]
+# Enable economy costs for homes
+enableCosts = false
 
-# Whether to enable warmups (delay before teleport completes)
-warmupEnabled = true
+# Cost to set a home
+setHomeCost = 100.0
 
-# Warmup time in seconds
-warmupSeconds = 3
+# Cost to teleport to a home
+teleportCost = 10.0
 
-# Whether movement cancels the warmup
-movementCancels = true
+# Storage settings
+[homes.storage]
+# Storage type: "json", "sqlite", or "mysql"
+type = "json"
 
-# Whether to allow cross-dimension homes
-allowCrossDimension = true
-
-[homes.limits]
-# Home limits by permission group
-# Format: group_name = max_homes
-vip = 3
-premium = 5
-staff = 10
-admin = -1  # -1 means unlimited
-```
-
-## Warps Configuration (warps.toml)
-
-```toml
-[warps]
-# Whether the warp system is enabled
-enabled = true
-
-# Whether to charge for using warps
-costEnabled = true
-
-# Default cost to use a warp
-defaultCost = 5.0
-
-# Whether to enable cooldowns on warp usage
-cooldownEnabled = true
-
-# Cooldown in seconds before a player can use /warp again
-cooldownSeconds = 60
-
-# Whether to enable warmups (delay before teleport completes)
-warmupEnabled = true
-
-# Warmup time in seconds
-warmupSeconds = 3
-
-# Whether movement cancels the warmup
-movementCancels = true
-
-# Whether to allow cross-dimension warps
-allowCrossDimension = true
-
-[warps.costs]
-# Custom costs for specific warps
-# Format: warp_name = cost
-spawn = 0.0
-mining = 10.0
-pvp = 15.0
+# Storage location (for JSON)
+location = "data/neoessentials/homes"
 ```
 
 ## Commands
 
-### Home Commands
-
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/home [name]` | Teleport to a home location | neoessentials.command.home |
-| `/sethome [name]` | Set a home location | neoessentials.command.sethome |
-| `/delhome <name>` | Delete a home location | neoessentials.command.delhome |
-| `/homes` | List your homes | neoessentials.command.homes |
-| `/movehome <name> <new-name>` | Rename a home | neoessentials.command.movehome |
+| `/home` | Teleports to your default home | neoessentials.command.home |
+| `/home <name>` | Teleports to a specific home | neoessentials.command.home |
+| `/homes` | Lists all your homes | neoessentials.command.homes |
+| `/sethome` | Sets your default home | neoessentials.command.sethome |
+| `/sethome <name>` | Sets a named home | neoessentials.command.sethome |
+| `/delhome <name>` | Deletes a home | neoessentials.command.delhome |
+| `/home limit` | Shows your home limit | neoessentials.command.home.limit |
 
-### Warp Commands
+## Permissions
 
-| Command | Description | Permission |
-|---------|-------------|------------|
-| `/warp [name]` | Teleport to a warp location | neoessentials.command.warp |
-| `/warps` | List available warps | neoessentials.command.warps |
-| `/setwarp <name>` | Create a warp location | neoessentials.command.setwarp |
-| `/delwarp <name>` | Delete a warp location | neoessentials.command.delwarp |
-| `/warp info <name>` | Get info about a warp | neoessentials.command.warpinfo |
+### Basic Permissions
+| Permission | Description |
+|------------|-------------|
+| `neoessentials.command.home` | Allows using /home command |
+| `neoessentials.command.homes` | Allows using /homes command |
+| `neoessentials.command.sethome` | Allows using /sethome command |
+| `neoessentials.command.delhome` | Allows using /delhome command |
 
-### Teleport Commands
+### Home Limit Permissions
+| Permission | Description |
+|------------|-------------|
+| `neoessentials.limit.homes.1` | Allows 1 home |
+| `neoessentials.limit.homes.3` | Allows 3 homes |
+| `neoessentials.limit.homes.5` | Allows 5 homes |
+| `neoessentials.limit.homes.10` | Allows 10 homes |
+| `neoessentials.limit.homes.unlimited` | Allows unlimited homes |
 
-| Command | Description | Permission |
-|---------|-------------|------------|
-| `/tpa <player>` | Request to teleport to player | neoessentials.command.tpa |
-| `/tpahere <player>` | Request player teleport to you | neoessentials.command.tpahere |
-| `/tpaccept` | Accept teleport request | neoessentials.command.tpaccept |
-| `/tpdeny` | Deny teleport request | neoessentials.command.tpdeny |
-| `/tpacancel` | Cancel teleport request | neoessentials.command.tpacancel |
-| `/back` | Return to previous location | neoessentials.command.back |
-| `/spawn` | Teleport to server spawn point | neoessentials.command.spawn |
+### Bypass Permissions
+| Permission | Description |
+|------------|-------------|
+| `neoessentials.bypass.cooldown.home` | Bypasses home cooldown |
+| `neoessentials.bypass.warmup.home` | Bypasses home warmup |
+| `neoessentials.bypass.cost.home` | Bypasses home costs |
 
-### Admin Commands
+## Setup Examples
 
-| Command | Description | Permission |
-|---------|-------------|------------|
-| `/tp <player>` | Teleport to a player | neoessentials.command.tp |
-| `/tppos <x> <y> <z> [dim]` | Teleport to coordinates | neoessentials.command.tppos |
-| `/tphere <player>` | Teleport player to you | neoessentials.command.tphere |
-| `/setspawn` | Set the server spawn point | neoessentials.command.setspawn |
-| `/warp setcost <name> <cost>` | Set warp usage cost | neoessentials.command.warp.setcost |
+### Basic Home Setup
 
-## Permission Nodes
+1. Enable the home system in configuration:
+   ```toml
+   [homes]
+   enabled = true
+   defaultMaxHomes = 1
+   ```
 
-### Home Permissions
+2. Set up permissions for different player groups:
+   ```
+   # Default group (1 home)
+   /lp group default permission set neoessentials.command.home true
+   /lp group default permission set neoessentials.command.sethome true
+   /lp group default permission set neoessentials.limit.homes.1 true
+   
+   # VIP group (5 homes)
+   /lp group vip permission set neoessentials.limit.homes.5 true
+   
+   # Admin group (unlimited homes, no cooldowns)
+   /lp group admin permission set neoessentials.limit.homes.unlimited true
+   /lp group admin permission set neoessentials.bypass.cooldown.home true
+   ```
 
-- `neoessentials.command.home` - Use /home command
-- `neoessentials.command.sethome` - Use /sethome command
-- `neoessentials.command.delhome` - Use /delhome command
-- `neoessentials.command.homes` - Use /homes command
-- `neoessentials.command.movehome` - Use /movehome command
-- `neoessentials.homes.<number>` - Allow a player to have up to [number] homes
-- `neoessentials.homes.unlimited` - Allow unlimited homes
-- `neoessentials.homes.bypass.cooldown` - Bypass home teleport cooldowns
-- `neoessentials.homes.bypass.warmup` - Bypass home teleport warmups
-- `neoessentials.homes.bypass.cost` - Bypass costs for setting homes
-- `neoessentials.homes.cross_dimension` - Allow cross-dimension homes
+### Economy Integration
 
-### Warp Permissions
+To enable home costs:
 
-- `neoessentials.command.warp` - Use /warp command
-- `neoessentials.command.warps` - Use /warps command
-- `neoessentials.command.setwarp` - Use /setwarp command
-- `neoessentials.command.delwarp` - Use /delwarp command
-- `neoessentials.command.warpinfo` - Use /warp info command
-- `neoessentials.warp.<warpname>` - Permission to use specific warp
-- `neoessentials.warp.bypass.cooldown` - Bypass warp cooldowns
-- `neoessentials.warp.bypass.warmup` - Bypass warp warmups
-- `neoessentials.warp.bypass.cost` - Bypass warp usage costs
-- `neoessentials.warp.admin` - Manage warps (costs, delete, etc.)
+1. Update the configuration:
+   ```toml
+   [homes.economy]
+   enableCosts = true
+   setHomeCost = 100.0
+   teleportCost = 10.0
+   ```
 
-### Teleport Permissions
-
-- `neoessentials.command.tpa` - Use /tpa command
-- `neoessentials.command.tpahere` - Use /tpahere command
-- `neoessentials.command.tpaccept` - Use /tpaccept command
-- `neoessentials.command.tpdeny` - Use /tpdeny command
-- `neoessentials.command.tpacancel` - Use /tpacancel command
-- `neoessentials.command.back` - Use /back command
-- `neoessentials.command.spawn` - Use /spawn command
-- `neoessentials.teleport.bypass.cooldown` - Bypass teleport cooldowns
-- `neoessentials.teleport.bypass.warmup` - Bypass teleport warmups
-
-## Creating Custom Warps
-
-Creating a warp with custom settings:
-
-1. Stand at the desired location
-2. Run `/setwarp <name>` to create the basic warp
-3. Set a custom cost: `/warp setcost <name> <amount>`
-4. Set a description: `/warp setdesc <name> <description>`
-5. Set required permission: `/warp setperm <name> <permission>`
-
-Example:
-```
-/setwarp mining
-/warp setcost mining 15.0
-/warp setdesc mining "Rich mining area with diamonds"
-/warp setperm mining neoessentials.mining.access
-```
-
-## Warp Categories
-
-Warps can be organized into categories for better management:
-
-```
-/warp create <name> -category=<category>
-```
-
-Example:
-```
-/warp create farm -category=resources
-/warp create mine -category=resources
-/warp create pvp -category=activities
-```
-
-Then players can list warps by category:
-```
-/warps resources
-```
+2. Ensure the economy system is enabled:
+   ```toml
+   # In economy.toml
+   [economy]
+   enabled = true
+   ```
 
 ## Home Management
 
 ### Setting Homes
 
-Players can set homes with custom names:
+Players can set homes using:
 ```
-/sethome [name]
-```
-
-If no name is provided, it defaults to "home". Players are limited by their permissions or the server default.
-
-### Multiple Homes Strategy
-
-For players with multiple homes, it's recommended to use descriptive names:
-```
-/sethome base
-/sethome farm
-/sethome mine
-/sethome nether
+/sethome
+/sethome <name>
 ```
 
-### Viewing Home Information
+The first command sets the default home, while the second creates a named home.
 
-Players can see details about their homes:
+### Teleporting to Homes
+
+To teleport to a home:
+```
+/home
+/home <name>
+```
+
+The first command teleports to the default home, while the second teleports to a named home.
+
+### Listing Homes
+
+Players can view their homes:
 ```
 /homes
 ```
 
-This shows coordinates, dimension, and creation date for each home.
+This shows a list of all their homes with coordinates.
 
-## Teleport Request System
+### Deleting Homes
 
-The teleport request system allows players to request teleportation to each other:
+To delete a home:
+```
+/delhome <name>
+```
 
-1. Player A sends request: `/tpa PlayerB`
-2. Player B gets notification and can accept: `/tpaccept` or deny: `/tpdeny`
-3. If accepted, Player A is teleported to Player B
-4. Requests expire after a configurable time period
+## Advanced Features
 
-For reverse requests (bring someone to you):
-1. Player A sends request: `/tpahere PlayerB`
-2. If accepted, Player B is teleported to Player A
+### Teleport Confirmation
 
-## Back Command
+For safety, teleporting to homes with potential hazards (like lava or void) will require confirmation:
 
-The `/back` command allows players to return to their previous location:
+```
+/home dangerous_home
+[Warning] This location may be dangerous. Type /confirm to teleport anyway.
+```
 
-- After dying (if enabled in config)
-- After teleporting
-- After using warps or homes
-- After being teleported by an admin
+### Home Sharing
 
-This command can have its own cooldown and cost.
+Players can share homes with others:
 
-## Integration with Other Systems
+```
+/home share <name> <player>
+```
 
-### Economy Integration
+This gives another player access to one of your homes.
 
-When enabled, the following costs can be applied:
-- Cost to set homes
-- Cost to use warps
-- Cost to use `/back`
-- Cost to send teleport requests
+### Public Homes
 
-### Permission Integration
+Create homes that anyone can visit:
 
-Access to homes, warps, and teleport commands can be controlled by permissions.
+```
+/home public <name>
+/home private <name>
+```
 
-### Custom Server Rules
+Public homes appear in the server's public home list:
 
-Server owners can create custom rules for teleportation:
-- Disable teleportation in specific worlds
-- Create combat cooldowns
-- Set up safe zones for teleportation
+```
+/homes public
+```
 
-## Troubleshooting
+## Integration with Warps
 
-### Common Issues
+The home system works alongside the [Warp System](Warp-System) for public teleportation points.
 
-1. **Cannot set more homes**
-   - Check if player has reached their home limit
-   - Verify they have the appropriate permission node
+## Need Help?
 
-2. **Cannot use specific warp**
-   - Check if player has permission for that warp
-   - Verify they have sufficient funds if there's a cost
-   - Check if they're on cooldown
+For more information about the home system:
 
-3. **Teleport failing**
-   - Ensure destination is safe (not in lava, solid blocks, etc.)
-   - Check for conflicting mods that might block teleportation
-   - Verify cross-dimension teleportation is enabled if relevant
-
-4. **Teleport requests not working**
-   - Make sure both players are online
-   - Check that request hasn't expired
-   - Verify sending player has permission to send requests
-
-For more help, visit our [Discord server](https://discord.gg/yourserver) or check the [Common Issues](Common-Issues) page.
+- Check the [Commands Reference](Commands-Reference) for detailed command usage
+- See the [Permissions Guide](Permissions-Guide) for permission setup
+- Visit our [Discord server](https://discord.gg/dUGAQF2Mga) for support
