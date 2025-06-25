@@ -73,9 +73,8 @@ Welcome to the official NeoEssentials wiki! This comprehensive documentation wil
 
 These servers showcase NeoEssentials in action:
 
-- **ZeroG Network**: A survival server network with custom economy
-- **MineCraft Adventures**: RPG server with custom kit system
-- **CraftWorlds**: Creative server with enhanced tablist
+- **ZeroG Network**: A network servers will include this mod on all server
+- **More Server Coming Soon!**: Want to be featured here? Request it via [Discord Server](https://discord.gg/dUGAQF2Mga) or in [GitHub Repository issues](https://github.com/ZeroG-Network/NeoEssentials/issues)
 
 [Submit Your Server](Server-Showcase)
 
