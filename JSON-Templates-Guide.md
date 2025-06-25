@@ -1,112 +1,75 @@
-# JSON Templates
+# JSON Templates Guide
 
-NeoEssentials uses JSON files for complex template configuration, particularly for the tablist system. This page explains how to work with these JSON template files.
+This guide explains how to use JSON templates for configuring the tablist system in NeoEssentials.
+
+## Overview
+
+NeoEssentials uses JSON files for tablist templates and animations to provide maximum flexibility and support for complex structures. This guide covers how to create and modify these templates.
 
 ## File Locations
 
-The JSON template files are stored in the main `neoessentials/` directory at your server root:
+The JSON template files are located in the main server directory:
 
-- `neoessentials/templates.json` - Contains tablist templates and boss bar configurations
+- `neoessentials/templates.json` - Contains header/footer templates and boss bar configs
 - `neoessentials/animations.json` - Contains animation definitions
+
+Alternatively, you can use YAML format with the same structure:
+
+- `neoessentials/templates.yml`
+- `neoessentials/animations.yml`
 
 ## Templates.json Structure
 
-The `templates.json` file has the following structure:
+The templates.json file follows this basic structure:
 
 ```json
 {
   "templates": {
-    "headers": [ ... ],
-    "footers": [ ... ]
+    "headers": [
+      "First header line",
+      "Second header line"
+    ],
+    "footers": [
+      "First footer line",
+      "Second footer line"
+    ]
   },
   "groups": {
-    "groupname": {
-      "headers": [ ... ],
-      "footers": [ ... ]
+    "admin": {
+      "headers": [
+        "Admin header line 1",
+        "Admin header line 2"
+      ],
+      "footers": [
+        "Admin footer line 1",
+        "Admin footer line 2"
+      ]
+    },
+    "vip": {
+      "headers": [
+        "VIP header line 1"
+      ],
+      "footers": [
+        "VIP footer line 1"
+      ]
     }
   },
   "bossbars": {
-    "global": [ ... ],
+    "global": [
+      "{color:red}{style:progress}{progress:1.0}Server TPS: %tps%"
+    ],
     "groups": {
-      "groupname": [ ... ]
+      "admin": [
+        "{color:purple}{style:progress}{progress:1.0}Admin Mode"
+      ]
     }
-  },
-  "metadata": {
-    "schemaVersion": "1.0",
-    "description": "NeoEssentials Tablist Templates"
-  }
-}
-```
-
-### Global Templates
-
-The `templates` section defines headers and footers shown to all players:
-
-```json
-"templates": {
-  "headers": [
-    "&6&l✦ &b&lNeoEssentials Server &6&l✦",
-    "&eWelcome, &a%player%&e!",
-    "&eOnline players: &a%online%/%max%"
-  ],
-  "footers": [
-    "&eBalance: &a%balance% coins",
-    "&eWebsite: &awww.example.com",
-    "&eThanks for playing!"
-  ]
-}
-```
-
-### Group-Specific Templates
-
-The `groups` section defines headers and footers for specific permission groups:
-
-```json
-"groups": {
-  "admin": {
-    "headers": [
-      "&4&l★ &c&lAdmin Panel &4&l★",
-      "&cServer TPS: &f%tps%"
-    ],
-    "footers": [
-      "&cAdmin Command Help: &f/neoessentials help"
-    ]
-  },
-  "vip": {
-    "headers": [
-      "&6&l⚜ &e&lVIP Perks Active &6&l⚜"
-    ],
-    "footers": [
-      "&6VIP Balance: &e%balance% coins"
-    ]
-  }
-}
-```
-
-### Boss Bars
-
-The `bossbars` section defines boss bars to display:
-
-```json
-"bossbars": {
-  "global": [
-    "{color:red}{style:progress}{progress:1.0}Server TPS: %tps%",
-    "{color:green}{style:notched_6}{progress:0.8}Welcome to the server!"
-  ],
-  "groups": {
-    "admin": [
-      "{color:purple}{style:progress}{progress:1.0}Admin Mode Active"
-    ],
-    "vip": [
-      "{color:gold}{style:progress}{progress:1.0}VIP Status Active"
-    ]
   }
 }
 ```
 
 ## Animations.json Structure
 
-The `animations.json` file has this structure:
+The animations.json file follows this structure:
 
 ```json
 {
@@ -115,184 +78,182 @@ The `animations.json` file has this structure:
     "description": "NeoEssentials Tablist Animations"
   },
   "animations": {
-    "animationName": {
+    "rainbow": {
+      "change-interval": 30,
+      "texts": [
+        "&#FF0000R&#FF7F00a&#FFFF00i&#00FF00n&#0000FFb&#4B0082o&#9400D3w",
+        "&#FF7F00R&#FFFF00a&#00FF00i&#0000FFn&#4B0082b&#9400D3o&#FF0000w"
+      ]
+    },
+    "welcome": {
       "change-interval": 50,
-      "texts": [ ... ]
+      "texts": [
+        "&eW&fe&el&fc&eo&fm&ee",
+        "&fW&ee&fl&ec&fo&em&fe"
+      ]
     }
   },
   "gradients": {
-    "gradientName": {
-      "colors": [ ... ],
-      "steps": 15
-    }
-  }
-}
-```
-
-### Animation Definitions
-
-The `animations` section defines custom text animations:
-
-```json
-"animations": {
-  "rainbow": {
-    "change-interval": 30,
-    "texts": [
-      "&#FF0000R&#FF7F00a&#FFFF00i&#00FF00n&#0000FFb&#4B0082o&#9400D3w",
-      "&#FF7F00R&#FFFF00a&#00FF00i&#0000FFn&#4B0082b&#9400D3o&#FF0000w",
-      "&#FFFF00R&#00FF00a&#0000FFi&#4B0082n&#9400D3b&#FF0000o&#FF7F00w"
-    ]
-  }
-}
-```
-
-### Gradient Definitions
-
-The `gradients` section defines color gradients:
-
-```json
-"gradients": {
-  "evening_sky": {
-    "colors": [
-      "#1E2A5E",
-      "#493267",
-      "#FB5858",
-      "#D68060"
-    ],
-    "steps": 15
-  }
-}
-```
-
-## YML Format (Alternative)
-
-You can also use YAML format for templates and animations. The structure is identical but uses YAML syntax:
-
-**templates.yml example:**
-```yaml
-templates:
-  headers:
-    - '&6&l✦ &b&lNeoEssentials Server &6&l✦'
-    - '&eWelcome, &a%player%&e!'
-  footers:
-    - '&eBalance: &a%balance% coins'
-groups:
-  admin:
-    headers:
-      - '&4&l★ &c&lAdmin Panel &4&l★'
-    footers:
-      - '&cAdmin Command Help: &f/neoessentials help'
-```
-
-If both JSON and YML files exist, the JSON files take precedence.
-
-## Special Features
-
-### Multi-line Text
-
-You can create multi-line text using the `\n` character:
-
-```json
-"headers": [
-  "&6&l✦ &b&lNeoEssentials Server &6&l✦\n&eWelcome, &a%player%&e!"
-]
-```
-
-This will display as:
-```
-✦ NeoEssentials Server ✦
-Welcome, PlayerName!
-```
-
-### Boss Bar Properties
-
-Boss bars use a special syntax:
-
-```json
-"{color:red}{style:progress}{progress:1.0}Server TPS: %tps%"
-```
-
-- **color**: pink, blue, red, green, yellow, purple, white
-- **style**: progress, notched_6, notched_10, notched_12, notched_20
-- **progress**: Value between 0.0 and 1.0 or placeholder
-
-### Using Animations in Templates
-
-You can embed animations in templates:
-
-```json
-"headers": [
-  "{animation:rainbow}Welcome to the server{/animation}",
-  "Player: %player%"
-]
-```
-
-## Loading Priority
-
-Templates and animations are loaded in this order:
-
-1. JSON files (`neoessentials/templates.json`, `neoessentials/animations.json`)
-2. YML files (`neoessentials/templates.yml`, `neoessentials/animations.yml`) if JSON not found
-3. Legacy files in the config directory (for backward compatibility)
-4. Default templates from mod resources if no custom files are found
-
-## Validation and Troubleshooting
-
-If your JSON is invalid:
-
-1. Check the server logs for parsing errors
-2. Validate your JSON using an online tool like [JSONLint](https://jsonlint.com/)
-3. Fix any syntax issues (missing commas, unbalanced brackets, etc.)
-4. Reload with `/neoessentials tablist reload`
-
-## Examples
-
-### Simple Server Info Template
-
-```json
-{
-  "templates": {
-    "headers": [
-      "&6&l✦ &b&lNeoEssentials Server &6&l✦",
-      "&eWelcome, &a%player%&e!"
-    ],
-    "footers": [
-      "&eOnline: &a%online%/%max% &7| &eUptime: &a%uptime%"
-    ]
-  }
-}
-```
-
-### Advanced Template with Groups and Boss Bars
-
-```json
-{
-  "templates": {
-    "headers": ["&eWelcome to the server!"],
-    "footers": ["&eVisit our website: &awww.example.com"]
-  },
-  "groups": {
-    "admin": {
-      "headers": [
-        "&4&l★ &c&lAdmin Panel &4&l★",
-        "&cServer TPS: &f%tps%"
+    "sunset": {
+      "colors": [
+        "#FF5E62",
+        "#FF9966"
       ],
-      "footers": [
-        "&cMemory: &f%memory_used%&c/&f%memory_max% MB"
-      ]
-    }
-  },
-  "bossbars": {
-    "global": [
-      "{color:green}{style:progress}{progress:1.0}Welcome to NeoEssentials!"
-    ],
-    "groups": {
-      "admin": [
-        "{color:red}{style:progress}{progress:%tps/20%}TPS: %tps%"
-      ]
+      "steps": 10
     }
   }
 }
 ```
 
-For more detailed information, see the [JSON Templates Guide](https://github.com/ZeroG-Network/NeoEssentials/wiki/JSON-Templates-Guide) and [TOML to JSON Migration](https://github.com/ZeroG-Network/NeoEssentials/wiki/TOML-to-JSON-Migration) pages.
+## Text Formatting
+
+NeoEssentials supports multiple formatting methods:
+
+### Minecraft Color Codes
+
+```
+&4Dark Red
+&cRed
+&6Gold
+&eYellow
+&2Dark Green
+&aGreen
+&bAqua
+&3Dark Aqua
+&1Dark Blue
+&9Blue
+&dLight Purple
+&5Dark Purple
+&fWhite
+&7Light Gray
+&8Dark Gray
+&0Black
+```
+
+### Formatting Codes
+
+```
+&lBold
+&mStrikethrough
+&nUnderline
+&oItalic
+&kObfuscated
+&r Reset formatting
+```
+
+### Hex Colors
+
+```
+&#FF0000This is red text
+&#00FF00This is green text
+&#0000FFThis is blue text
+```
+
+### Gradients
+
+Gradients can be defined using hex color codes:
+
+```
+&#FF0000G&#FF5A00r&#FFB400a&#FFff00d&#A5ff00i&#4Bff00e&#00ff00n&#00ff5At
+```
+
+## Placeholders
+
+NeoEssentials supports various placeholders in templates:
+
+### Player Placeholders
+- `%player%` - Player name
+- `%displayname%` - Player display name
+- `%health%` - Player health
+- `%max_health%` - Player max health
+- `%food%` - Player food level
+- `%gamemode%` - Player game mode
+- `%world%` - Player's world name
+- `%x%`, `%y%`, `%z%` - Player coordinates
+
+### Server Placeholders
+- `%server_name%` - Server name
+- `%motd%` - Server MOTD
+- `%online%` - Online players
+- `%max%` - Maximum players
+- `%tps%` - Server TPS
+- `%memory_used%` - Used memory
+- `%memory_max%` - Maximum memory
+- `%memory_percent%` - Memory usage percentage
+- `%uptime%` - Server uptime
+
+### Economy Placeholders
+- `%balance%` - Player's balance
+- `%balance_formatted%` - Formatted balance
+- `%currency_symbol%` - Currency symbol
+- `%currency_name%` - Currency name
+
+### Permission Placeholders
+- `%rank%` - Player's primary rank
+- `%prefix%` - Player's prefix
+- `%suffix%` - Player's suffix
+
+## Boss Bar Configuration
+
+Boss bars use a specific format:
+
+```
+{color:COLOR}{style:STYLE}{progress:PROGRESS}Message text here
+```
+
+Where:
+- `COLOR` can be: `red`, `green`, `blue`, `yellow`, `purple`, `white`
+- `STYLE` can be: `solid`, `segmented_6`, `segmented_10`, `segmented_12`, `segmented_20`
+- `PROGRESS` is a decimal number between 0.0 and 1.0
+
+Example:
+```
+{color:red}{style:segmented_10}{progress:0.75}Server TPS: %tps%
+```
+
+## Multi-Line Support
+
+Both JSON and YML formats support multi-line text:
+
+### JSON Multi-line
+```json
+"headers": [
+  "Line 1\nLine 2\nLine 3"
+]
+```
+
+### YML Multi-line
+```yaml
+headers:
+  - |
+    Line 1
+    Line 2
+    Line 3
+```
+
+## Animation Integration
+
+To use animations in templates:
+
+```
+<anim:rainbow>This text will be animated
+```
+
+Where `rainbow` is the name of an animation defined in animations.json.
+
+## Rotation and Cycles
+
+Templates in headers and footers rotate automatically based on the cycle interval defined in tablist.toml:
+
+```toml
+[tablist]
+cycleInterval = 3000  # milliseconds between each template cycle
+```
+
+## Need Help?
+
+For more detailed examples and assistance:
+
+- See our [YML Configuration Guide](YML-Configuration) for YAML syntax
+- Visit our [Discord server](https://discord.gg/dUGAQF2Mga)
+- Check the [TOML to JSON Migration Guide](TOML-to-JSON-Migration) for migration from older versions
