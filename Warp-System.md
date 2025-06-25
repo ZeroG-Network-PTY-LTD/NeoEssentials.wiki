@@ -1,216 +1,217 @@
-# Economy System
+# Warp System
 
-The NeoEssentials economy system provides a comprehensive solution for managing player balances, transactions, and shop integration on your server.
+The NeoEssentials warp system enables server administrators to create public teleportation points that players can easily access.
 
 ## Overview
 
-The economy system includes:
+The warp system provides:
 
-- Player balance management
-- Multiple currency support
-- Transaction history
-- Shop integration
-- API for other mods to interact with
+- Public teleportation points
+- Category-based organization
+- Permission-controlled access
+- Economy integration (optional)
+- Teleport cooldowns and warmups
 
 ## Configuration
 
-The economy system is configured in `config/neoessentials/economy.toml`:
+Configure the warp system in `config/neoessentials/warps.toml`:
 
 ```toml
-[economy]
-# Enable the economy system
+[warps]
+# Enable the warp system
 enabled = true
 
-# Default balance for new players
-startingBalance = 100.0
+# Warp teleport cooldown (in seconds, 0 to disable)
+cooldown = 10
 
-# Maximum balance allowed (set to -1 for unlimited)
-maxBalance = 1000000.0
+# Warmup time before teleport (in seconds, 0 to disable)
+warmup = 3
 
-# Currency name (singular)
-currencyName = "coin"
+# Cancel warmup if player moves
+cancelWarmupOnMove = true
 
-# Currency name (plural)
-currencyNamePlural = "coins"
+# Economy integration
+[warps.economy]
+# Enable economy costs for warps
+enableCosts = false
 
-# Currency symbol
-currencySymbol = "$"
+# Default cost to use a warp (can be overridden per warp)
+defaultWarpCost = 25.0
 
-# Format for displaying currency
-currencyFormat = "%symbol%%amount%"
-
-[economy.storage]
+# Storage settings
+[warps.storage]
 # Storage type: "json", "sqlite", or "mysql"
 type = "json"
 
 # Storage location (for JSON)
-location = "data/neoessentials/economy"
-
-# Database settings (for SQLite/MySQL)
-database = "neoessentials_economy"
-host = "localhost"
-port = 3306
-username = "root"
-password = ""
+location = "data/neoessentials/warps"
 ```
 
 ## Commands
 
-### Basic Commands
-
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/balance` or `/bal` | Shows your balance | neoessentials.command.balance |
-| `/balance <player>` | Shows another player's balance | neoessentials.command.balance.others |
-| `/baltop` or `/balancetop` | Shows top balances | neoessentials.command.baltop |
-| `/pay <player> <amount>` | Transfers money to another player | neoessentials.command.pay |
-
-### Admin Commands
-
-| Command | Description | Permission |
-|---------|-------------|------------|
-| `/eco give <player> <amount>` | Gives money to a player | neoessentials.command.eco.give |
-| `/eco take <player> <amount>` | Takes money from a player | neoessentials.command.eco.take |
-| `/eco set <player> <amount>` | Sets a player's balance | neoessentials.command.eco.set |
-| `/eco reset <player>` | Resets a player's balance | neoessentials.command.eco.reset |
-| `/eco reload` | Reloads economy configuration | neoessentials.command.eco.reload |
+| `/warp <name>` | Teleports to a warp | neoessentials.command.warp |
+| `/warps` | Lists all available warps | neoessentials.command.warps |
+| `/warps <category>` | Lists warps in a category | neoessentials.command.warps |
+| `/setwarp <name>` | Creates a warp | neoessentials.command.setwarp |
+| `/delwarp <name>` | Deletes a warp | neoessentials.command.delwarp |
+| `/warp info <name>` | Shows warp information | neoessentials.command.warp.info |
+| `/warp cost <name> <cost>` | Sets warp cost | neoessentials.command.warp.cost |
+| `/warp category <name> <category>` | Sets warp category | neoessentials.command.warp.category |
+| `/warp icon <name> <icon>` | Sets warp icon | neoessentials.command.warp.icon |
 
 ## Permissions
 
+### Basic Permissions
 | Permission | Description |
 |------------|-------------|
-| `neoessentials.economy.use` | Allows using the economy system |
-| `neoessentials.command.balance` | Allows checking own balance |
-| `neoessentials.command.balance.others` | Allows checking others' balances |
-| `neoessentials.command.pay` | Allows paying others |
-| `neoessentials.command.baltop` | Allows viewing top balances |
-| `neoessentials.command.eco.*` | Allows all admin economy commands |
-| `neoessentials.economy.bypass.max` | Bypasses maximum balance limit |
-| `neoessentials.economy.interest` | Receives interest payments |
+| `neoessentials.command.warp` | Allows using /warp command |
+| `neoessentials.command.warps` | Allows using /warps command |
+| `neoessentials.command.setwarp` | Allows using /setwarp command |
+| `neoessentials.command.delwarp` | Allows using /delwarp command |
 
-## Transaction History
+### Specific Warp Permissions
+| Permission | Description |
+|------------|-------------|
+| `neoessentials.warp.<warpname>` | Allows using a specific warp |
+| `neoessentials.warp.category.<category>` | Allows using warps in a category |
 
-NeoEssentials keeps a record of all economy transactions. Admins can view transaction history:
+### Bypass Permissions
+| Permission | Description |
+|------------|-------------|
+| `neoessentials.bypass.cooldown.warp` | Bypasses warp cooldown |
+| `neoessentials.bypass.warmup.warp` | Bypasses warp warmup |
+| `neoessentials.bypass.cost.warp` | Bypasses warp costs |
+
+## Creating Warps
+
+To create a warp:
+
+1. Go to the location where you want to create the warp
+2. Run the command: `/setwarp <name>`
+3. Configure additional properties (optional):
+   - Set category: `/warp category <name> <category>`
+   - Set cost: `/warp cost <name> <amount>`
+   - Set icon: `/warp icon <name> <material>`
+   - Set description: `/warp desc <name> <description>`
+
+Example:
+```
+/setwarp spawn
+/warp category spawn essentials
+/warp desc spawn Main server spawn point
+/warp icon spawn nether_star
+```
+
+## Warp Categories
+
+Warps can be organized into categories for better management:
 
 ```
-/eco history <player> [page]
+/warp category <name> <category>
 ```
 
-This shows a paginated list of recent transactions for the specified player.
+Common categories include:
+- `essentials` - Critical server locations
+- `biomes` - Different biome locations
+- `shops` - Shop locations
+- `games` - Minigame locations
+- `builds` - Interesting builds
 
-## Multiple Currencies
+To view warps in a specific category:
+```
+/warps <category>
+```
 
-NeoEssentials supports multiple currencies through its advanced currency system:
+## Economy Integration
+
+When enabled, players will be charged for using warps:
+
+```
+/warp cost <name> <amount>
+```
+
+Sets the cost for using a specific warp. Players will be charged this amount when they teleport to the warp.
+
+## Warp Signs
+
+You can create warp signs for easy access to warps:
+
+1. Place a sign
+2. Write the following lines:
+   ```
+   [Warp]
+   <warp name>
+   ```
+
+Players can right-click the sign to teleport to the warp.
+
+## Warp GUI
+
+NeoEssentials provides a graphical interface for warps:
+
+```
+/warps gui
+```
+
+This opens a menu showing all available warps, organized by category, with custom icons.
+
+## Warp Events
+
+Server events can be configured to trigger warps:
 
 ```toml
-[economy.currencies]
-[economy.currencies.gems]
-name = "gem"
-namePlural = "gems"
-symbol = "G"
-conversionRate = 100.0  # 1 gem = 100 coins
-primaryColor = "#50C878"
+[warps.events]
+# Warp to send players to on joining the server
+joinWarp = "spawn"
+
+# Warp to send players to on respawn
+respawnWarp = "spawn"
 ```
 
-Use currency-specific commands:
+## Warp Metadata
+
+Warps can store additional metadata:
 
 ```
-/bal gems
-/pay <player> 10 gems
-/eco give <player> 5 gems
+/warp meta <name> set <key> <value>
+/warp meta <name> get <key>
+/warp meta <name> remove <key>
 ```
 
-## Interest System
+This is useful for integration with other plugins or custom scripts.
 
-NeoEssentials can automatically pay interest on player balances:
+## Integration with Home System
 
-```toml
-[economy.interest]
-# Enable the interest system
-enabled = true
+The warp system works alongside the [Home System](Home-System) for private teleportation points.
 
-# Interest rate (percentage)
-rate = 0.5
+## Advanced Usage
 
-# Interest interval (in minutes)
-interval = 60
+### Warp Permissions
 
-# Minimum balance required to earn interest
-minimumBalance = 100.0
-
-# Maximum interest payment per interval
-maximumInterest = 1000.0
-```
-
-## Shop Integration
-
-The economy system integrates with the shop system:
+To restrict a warp to players with a specific permission:
 
 ```
-/shop create <name> <price>
-/shop buy <item>
-/shop sell <item>
+/warp permission <name> <permission>
 ```
 
-See the [Shop System](Shop-System) guide for more information.
+This requires players to have the specified permission to use the warp.
 
-## API for Developers
+### Warp Notifications
 
-Other mods can interact with the economy system through the NeoEssentials API:
+Set notifications for when players use warps:
 
-```java
-// Get a player's balance
-double balance = NeoEssentials.getEconomyManager().getBalance(playerUUID);
-
-// Modify a player's balance
-boolean success = NeoEssentials.getEconomyManager().addBalance(playerUUID, amount);
+```
+/warp notify <name> <message>
 ```
 
-See the [API Documentation](API-Documentation) for more information.
+This message will be shown to players when they teleport to the warp.
 
-## Economy Events
+## Need Help?
 
-NeoEssentials fires events for economy actions that other mods can listen to:
+For more information about the warp system:
 
-- `EconomyBalanceChangeEvent`
-- `EconomyTransactionEvent`
-- `EconomyAccountCreateEvent`
-
-## Storage Options
-
-The economy system supports three storage methods:
-
-1. **JSON** (default): Simple file-based storage, good for small servers
-2. **SQLite**: Local database storage, better performance for medium servers
-3. **MySQL/MariaDB**: Remote database storage, optimal for large or multi-server networks
-
-Configure the storage method in `economy.toml`.
-
-## Migration
-
-To migrate from another economy system:
-
-1. Use `/eco import <source>` to import from supported economy mods
-2. Or use the [Migration Tool](Economy-Migration) for manual data conversion
-
-## Placeholders
-
-The economy system provides these placeholders:
-
-- `%balance%` - Player's balance
-- `%balance_formatted%` - Formatted balance
-- `%currency_symbol%` - Currency symbol
-- `%currency_name%` - Currency name
-- `%baltop_player_1%` - Top player name
-- `%baltop_balance_1%` - Top player balance
-
-## Troubleshooting
-
-If you encounter issues with the economy system:
-
-- Check that the economy system is enabled in the configuration
-- Verify storage settings are correct and accessible
-- Ensure players have the proper permissions
-- Check the server logs for any error messages
-
-For additional help, see the [Troubleshooting](Troubleshooting) guide or join our [Discord server](https://discord.gg/dUGAQF2Mga).
+- Check the [Commands Reference](Commands-Reference) for detailed command usage
+- See the [Permissions Guide](Permissions-Guide) for permission setup
+- Visit our [Discord server](https://discord.gg/dUGAQF2Mga) for support
