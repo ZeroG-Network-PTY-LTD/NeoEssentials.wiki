@@ -1,55 +1,53 @@
-# Tablist System Documentation
+# Tablist System
+
+The NeoEssentials tablist system allows you to create custom headers, footers, and boss bars with advanced formatting and animations.
 
 ## Overview
 
-The NeoEssentials Tablist System provides comprehensive customization for the player tab list (player list) in Minecraft. This includes:
+The tablist system consists of these components:
 
-- Custom headers and footers with dynamic text
-- Group-specific display content
-- Custom boss bars with various styles and colors
-- Text animations and RGB color support
-- Placeholder integration for dynamic content
+1. **Headers & Footers**: Custom text displayed at the top and bottom of the player list
+2. **Boss Bars**: Custom boss bars that can display server information
+3. **Animations**: Dynamic text effects that can be applied to headers, footers, and boss bars
+4. **Templates**: Collections of headers and footers that rotate at configurable intervals
+5. **Group-specific Templates**: Custom templates for different player groups/ranks
 
 ## Configuration Files
 
-The Tablist System uses two types of configuration files:
+The tablist system uses these configuration files:
 
-1. **TOML Configuration**: Basic settings in `config/neoessentials/tablist.toml`
-2. **JSON Templates**: Custom templates in `neoessentials/templates.json` and animations in `neoessentials/animations.json`
+| File | Location | Format | Purpose |
+|------|----------|--------|---------|
+| `tablist.toml` | `config/neoessentials/` | TOML | Basic settings |
+| `templates.json`/`yml` | `neoessentials/` | JSON/YAML | Templates and boss bars |
+| `animations.json`/`yml` | `neoessentials/` | JSON/YAML | Animation definitions |
 
-## Basic Configuration (tablist.toml)
+## Basic Settings
 
-The `tablist.toml` file contains basic settings for the tablist system:
+The `tablist.toml` file contains the basic tablist settings:
 
 ```toml
 [tablist]
+# Enable or disable the tablist features
+enabled = true
+
 # How often to update the tablist (in milliseconds)
-# Lower values = more frequent updates but higher server load
 updateInterval = 2000
 
-# Time format for %time% placeholder
-# Uses Java DateTimeFormatter syntax
-timeFormat = "HH:mm:ss"
+# How often to cycle through templates (in milliseconds)
+cycleInterval = 5000
 
 # Enable sorting of players in the tablist
 enableSorting = true
 
 # Sort type: "name", "rank", or "playtime"
-sortType = "name"
+sortType = "rank"
 
 # Enable tablist animations
 enableAnimations = true
 
 # Animation speed multiplier (1-10)
 animationSpeed = 1
-
-# Animation types for headers and footers
-# Options: "none", "rotation", "scroll", "fade", "rainbow", "typewriter", "blink", "wave"
-headerAnimationType = "rotation"
-footerAnimationType = "rotation"
-
-# Number of characters visible in scrolling text
-scrollWidth = 20
 
 [bossbars]
 # Enable the boss bar feature
@@ -59,278 +57,201 @@ enabled = true
 bossBarLimitPerPlayer = 3
 ```
 
-## JSON Templates (templates.json)
+## Templates Configuration
 
-The `templates.json` file contains all custom templates for headers, footers, and boss bars:
+Templates can be configured in either JSON or YAML format:
 
+### JSON Format (templates.json)
 ```json
 {
   "templates": {
     "headers": [
-      "&6&l✦ &b&lNeoEssentials Server &6&l✦ \n&eWelcome, &a%player%&e!",
-      "&eOnline players: &a%online%/%max% \n&eServer time: &a%time%"
+      "&6&l✦ &b&lNeoEssentials Server &6&l✦",
+      "&eWelcome, &a%player%&e!"
     ],
     "footers": [
       "&eBalance: &a%balance% coins",
-      "&eWebsite: &awww.example.com",
-      "&eThanks for playing!",
-      "&eServer TPS: &a%tps% &7| &eMemory: &a%memory_percent%"
+      "&eServer TPS: &a%tps%"
     ]
   },
   "groups": {
     "admin": {
       "headers": [
         "&4&l★ &c&lAdmin Panel &4&l★",
-        "&cServer TPS: &f%tps% &7| &cMemory: &f%memory_percent%"
+        "&cServer TPS: &f%tps%"
       ],
       "footers": [
-        "&cAdmin Command Help: &f/neoessentials help",
-        "&cServer uptime: &f%uptime%"
-      ]
-    },
-    "vip": {
-      "headers": [
-        "&6&l⚜ &e&lVIP Perks Active &6&l⚜",
-        "&eWelcome back, &6%player%&e!"
-      ],
-      "footers": [
-        "&6VIP Balance: &e%balance% coins",
-        "&6Use &e/vip help &6for a list of perks"
+        "&cAdmin Command Help: &f/neoessentials help"
       ]
     }
   },
   "bossbars": {
     "global": [
-      "{color:red}{style:progress}{progress:1.0}Server TPS: %tps%",
-      "{color:green}{style:notched_6}{progress:0.8}Welcome to the server!"
+      "{color:red}{style:progress}{progress:1.0}Server TPS: %tps%"
     ],
     "groups": {
       "admin": [
         "{color:purple}{style:progress}{progress:1.0}Admin Mode Active"
-      ],
-      "vip": [
-        "{color:gold}{style:progress}{progress:1.0}VIP Status Active"
       ]
     }
   }
 }
 ```
 
-### Template Structure
+### YAML Format (templates.yml)
+```yaml
+templates:
+  headers:
+    - '&6&l✦ &b&lNeoEssentials Server &6&l✦'
+    - '&eWelcome, &a%player%&e!'
+  footers:
+    - '&eBalance: &a%balance% coins'
+    - '&eServer TPS: &a%tps%'
 
-- **headers/footers**: Lists of text to display in the header/footer section
-- **groups**: Group-specific headers and footers (based on permissions)
-- **bossbars**: Boss bar definitions, including global and group-specific bars
+groups:
+  admin:
+    headers:
+      - '&4&l★ &c&lAdmin Panel &4&l★'
+      - '&cServer TPS: &f%tps%'
+    footers:
+      - '&cAdmin Command Help: &f/neoessentials help'
 
-## JSON Animations (animations.json)
+bossbars:
+  global:
+    - '{color:red}{style:progress}{progress:1.0}Server TPS: %tps%'
+  groups:
+    admin:
+      - '{color:purple}{style:progress}{progress:1.0}Admin Mode Active'
+```
 
-The `animations.json` file contains custom animation definitions:
+## Animations Configuration
 
+Animations can be configured in either JSON or YAML format:
+
+### JSON Format (animations.json)
 ```json
 {
-  "metadata": {
-    "version": "1.0.0",
-    "description": "NeoEssentials Tablist Animations"
-  },
   "animations": {
-    "default": {
-      "change-interval": 50,
-      "texts": [
-        "&#54C5EAE&#54DAF4x&#54C5EAa&#54B1DFm&#549CD5p&#5487CBl&#5473C0e",
-        "&#54B1DFE&#54C5EAx&#54DAF4a&#54C5EAm&#54B1DFp&#549CD5l&#5487CBe"
-      ]
-    },
     "rainbow": {
       "change-interval": 30,
       "texts": [
         "&#FF0000R&#FF7F00a&#FFFF00i&#00FF00n&#0000FFb&#4B0082o&#9400D3w",
-        "&#FF7F00R&#FFFF00a&#00FF00i&#0000FFn&#4B0082b&#9400D3o&#FF0000w",
-        "&#FFFF00R&#00FF00a&#0000FFi&#4B0082n&#9400D3b&#FF0000o&#FF7F00w"
+        "&#FF7F00R&#FFFF00a&#00FF00i&#0000FFn&#4B0082b&#9400D3o&#FF0000w"
       ]
-    }
-  },
-  "gradients": {
-    "evening_sky": {
-      "colors": [
-        "#1E2A5E",
-        "#493267",
-        "#FB5858",
-        "#D68060"
-      ],
-      "steps": 15
+    },
+    "welcome": {
+      "change-interval": 50,
+      "texts": [
+        "&eW&fe&el&fc&eo&fm&ee",
+        "&fW&ee&fl&ec&fo&em&fe"
+      ]
     }
   }
 }
 ```
 
-### Animation Types
-
-1. **Rotation**: Cycles through a list of texts
-2. **Scroll**: Scrolls text horizontally across the screen
-3. **Fade**: Fades between different lines
-4. **Rainbow**: Applies rainbow colors to text
-5. **Typewriter**: Types text character by character
-6. **Blink**: Text appears and disappears
-7. **Wave**: Creates a wave effect with rising and falling colors
-8. **Custom Hex**: Custom animations with hex color codes
-
-## Multi-line Text
-
-Templates support multi-line text using the newline character `\n`:
-
-```json
-"headers": [
-  "&6&l✦ &b&lNeoEssentials Server &6&l✦ \n&eWelcome, &a%player%&e!"
-]
+### YAML Format (animations.yml)
+```yaml
+animations:
+  rainbow:
+    change-interval: 30
+    texts:
+      - '&#FF0000R&#FF7F00a&#FFFF00i&#00FF00n&#0000FFb&#4B0082o&#9400D3w'
+      - '&#FF7F00R&#FFFF00a&#00FF00i&#0000FFn&#4B0082b&#9400D3o&#FF0000w'
+  welcome:
+    change-interval: 50
+    texts:
+      - '&eW&fe&el&fc&eo&fm&ee'
+      - '&fW&ee&fl&ec&fo&em&fe'
 ```
 
-This will display as:
+## Using Animations in Templates
+
+To use animations in your templates:
+
 ```
-✦ NeoEssentials Server ✦
-Welcome, PlayerName!
+<anim:rainbow>Welcome to the server!
 ```
+
+This will apply the "rainbow" animation to the text "Welcome to the server!"
 
 ## Boss Bar Configuration
 
-Boss bars use a special syntax within the templates:
+Boss bars use a special syntax in templates:
 
-```json
-"{color:red}{style:progress}{progress:1.0}Server TPS: %tps%"
+```
+{color:COLOR}{style:STYLE}{progress:PROGRESS}Text content here
 ```
 
-### Boss Bar Properties
-
-- **color**: pink, blue, red, green, yellow, purple, white
-- **style**: progress, notched_6, notched_10, notched_12, notched_20
-- **progress**: Value between 0.0 and 1.0 or placeholder
+Where:
+- `COLOR` can be: `red`, `green`, `blue`, `yellow`, `purple`, `white`
+- `STYLE` can be: `solid`, `segmented_6`, `segmented_10`, `segmented_12`, `segmented_20`
+- `PROGRESS` is a value between 0.0 and 1.0
 
 ## Placeholders
 
-NeoEssentials includes many built-in placeholders:
+The tablist system supports various placeholders:
 
-| Placeholder | Description |
-|-------------|-------------|
-| %player% | Player's name |
-| %online% | Number of online players |
-| %max% | Maximum player slots |
-| %time% | Server time (format controlled in tablist.toml) |
-| %balance% | Player's economy balance |
-| %tps% | Server TPS (Ticks Per Second) |
-| %memory_percent% | Memory usage percentage |
-| %memory_used% | Used memory in MB |
-| %memory_max% | Maximum memory in MB |
-| %uptime% | Server uptime |
+### Player Placeholders
+- `%player%` - Player name
+- `%displayname%` - Player display name
+- `%health%` - Player health
+- `%max_health%` - Player max health
+- `%food%` - Player food level
+- `%gamemode%` - Player game mode
 
-## Text Formatting
+### Server Placeholders
+- `%online%` - Online players
+- `%max%` - Maximum players
+- `%tps%` - Server TPS
+- `%memory_used%` - Used memory
+- `%memory_max%` - Maximum memory
+- `%memory_percent%` - Memory usage percentage
 
-NeoEssentials supports both traditional Minecraft formatting codes and RGB hex colors:
+### Economy Placeholders
+- `%balance%` - Player's balance
+- `%currency_symbol%` - Currency symbol
 
-### Traditional Color Codes
-
-```
-&4 - Dark Red
-&c - Red
-&6 - Gold
-&e - Yellow
-&2 - Dark Green
-&a - Green
-&b - Aqua
-&3 - Dark Aqua
-&1 - Dark Blue
-&9 - Blue
-&d - Light Purple
-&5 - Dark Purple
-&f - White
-&7 - Gray
-&8 - Dark Gray
-&0 - Black
-```
-
-### Formatting Codes
-
-```
-&l - Bold
-&o - Italic
-&n - Underline
-&m - Strikethrough
-&k - Obfuscated
-&r - Reset
-```
-
-### RGB Hex Colors
-
-```
-&#RRGGBB
-```
-
-Example: `&#FF0000` for pure red
+### Permission Placeholders
+- `%rank%` - Player's primary rank
+- `%prefix%` - Player's prefix
+- `%suffix%` - Player's suffix
 
 ## Commands
 
-### Administrative Commands
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/tablist reload` | Reloads tablist configuration | neoessentials.command.tablist.reload |
+| `/tablist toggle` | Toggles tablist visibility | neoessentials.command.tablist.toggle |
+| `/tablist info` | Shows tablist system information | neoessentials.command.tablist.info |
 
-- `/neoessentials tablist reload` - Reloads the tablist configuration
-- `/neoessentials tablist update` - Forces an update of the tablist
+## Permissions
 
-### Permission Nodes
-
-- `neoessentials.tablist.admin` - Access to tablist administration commands
-- `neoessentials.tablist.header.<group>` - See custom headers for a group
-- `neoessentials.tablist.footer.<group>` - See custom footers for a group
-- `neoessentials.tablist.bossbar.<group>` - See custom boss bars for a group
-
-## Example Setups
-
-### Basic Server Info Header
-
-```json
-"headers": [
-  "&6&l✦ &b&lNeoEssentials Server &6&l✦ \n&eWelcome, &a%player%&e!",
-  "&eOnline: &a%online%/%max% &7| &eUptime: &a%uptime%"
-]
-```
-
-### Staff Information Footer
-
-```json
-"groups": {
-  "staff": {
-    "footers": [
-      "&cTPS: &f%tps% &7| &cMemory: &f%memory_percent%%",
-      "&cStaff online: &f%staff_online% &7| &cTickets: &f%open_tickets%"
-    ]
-  }
-}
-```
-
-### Animated Boss Bar
-
-```json
-"bossbars": {
-  "global": [
-    "{color:green}{style:progress}{progress:%tps/20%}{animation:rainbow}Welcome to the server!{/animation}"
-  ]
-}
-```
+| Permission | Description |
+|------------|-------------|
+| `neoessentials.tablist.custom` | Allows seeing custom tablist |
+| `neoessentials.tablist.group.<group>` | Allows seeing group-specific tablist |
+| `neoessentials.tablist.bossbar` | Allows seeing boss bars |
+| `neoessentials.tablist.bypass_limit` | Bypasses boss bar limit |
 
 ## Troubleshooting
 
-### Common Issues
+If your tablist isn't working correctly:
 
-1. **Headers/Footers not showing**
-   - Ensure `enableAnimations` is set to `true`
-   - Check that templates.json is properly formatted
+1. Check that the tablist feature is enabled in `tablist.toml`
+2. Ensure your JSON/YML syntax is correct
+3. Verify that templates and animations are properly configured
+4. Check that players have the right permissions
+5. Make sure group names match exactly with your permission system
 
-2. **Group-specific content not showing**
-   - Verify player has correct permission nodes
-   - Check group name spelling in templates.json
+## Examples
 
-3. **Boss bars not appearing**
-   - Ensure `enabled` is set to `true` in the bossbars section
-   - Check boss bar syntax for errors
+For more examples and ideas, see our [Tablist Examples](Tablist-Examples) page.
 
-4. **Animations not working**
-   - Verify animation type is correctly spelled
-   - Check that animation speed is not set too slow
+## Advanced Usage
 
-For more help, visit our [Discord server](https://discord.gg/yourserver) or check the [Common Issues](Common-Issues) page.
+For advanced users:
+
+- [Custom Animations](Custom-Animations)
+- [Dynamic Templates](Dynamic-Templates)
+- [Placeholder API Integration](Placeholder-API-Support)
