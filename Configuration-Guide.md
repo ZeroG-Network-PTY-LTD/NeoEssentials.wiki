@@ -1,63 +1,120 @@
 # Configuration Guide
 
-This guide explains how to configure NeoEssentials to fit your server's needs.
+Complete guide to configuring NeoEssentials v1.0.1.89+ with the latest features including ultra-smooth animations and advanced tablist customization.
 
-## Configuration Files
+## 📁 Configuration Structure
 
-NeoEssentials uses a hybrid configuration system:
+NeoEssentials uses a modern hybrid configuration system:
 
-1. **TOML Configs**: Located in `config/neoessentials/` directory
-   - Basic settings and system toggles
-   - File-based storage settings
+### TOML Configs (`config/neoessentials/`)
+Basic settings and system toggles:
+- `general.toml` - Core mod settings
+- `tablist.toml` - Tablist system configuration
+- `economy.toml` - Economy system settings
+- `permissions.toml` - Permission system configuration
 
-2. **JSON/YML Templates**: Located in `neoessentials/` directory (server root)
-   - Complex data structures
-   - Template configurations
-   - Animation settings
+### YAML Templates (`neoessentials/`)  
+Advanced template and animation configurations:
+- `tablist.yml` - Headers, footers, and group templates
+- `animations.yml` - Custom animation definitions
+- `templates.yml` - Additional template configurations
 
-## Main Configuration Files
+## ⚙️ Essential Configuration Files
 
-| File | Location | Purpose |
-|------|----------|---------|
-| `general.toml` | `config/neoessentials/` | Core settings and feature toggles |
-| `economy.toml` | `config/neoessentials/` | Economy system configuration |
-| `homes.toml` | `config/neoessentials/` | Home system settings |
-| `warps.toml` | `config/neoessentials/` | Warp system settings |
-| `kits.toml` | `config/neoessentials/` | Kit system configuration |
-| `tablist.toml` | `config/neoessentials/` | Basic tablist settings |
-| `templates.json`/`yml` | `neoessentials/` | Tablist templates and boss bars |
-| `animations.json`/`yml` | `neoessentials/` | Custom animations |
+### `general.toml` - Core Settings
+```toml
+[general]
+debug_mode = false
+enable_metrics = true
+locale = "en_US"
 
-## Configuration Reload
-
-Many settings can be reloaded without restarting your server:
-
-```
-/neoessentials reload
+[performance]  
+max_concurrent_operations = 100
+cache_cleanup_interval = 300
 ```
 
-To reload a specific system:
+### `tablist.toml` - Tablist Performance
+```toml
+[tablist]
+# Three-tier update system (NEW in v1.0.1.89)
+update_interval = 3000              # Template switching (3 seconds)
+placeholder_update_interval = 250   # Dynamic data (250ms)  
+animation_frame_interval = 25       # Ultra-smooth animations (25ms)
 
+enable_animations = true
+enable_headers = true
+enable_footers = true
+enable_group_specific = true
 ```
-/neoessentials reload [system]
+
+### `tablist.yml` - Templates & Animations
+```yaml
+settings:
+  update_interval: 3000
+  placeholder_update_interval: 250
+  animation_frame_interval: 25
+  enable_animations: true
+
+templates:
+  headers:
+    - "&6&l✦ &b&lNeoEssentials Server &6&l✦"
+    - "<anim:welcome>"
+    - "&a%player%&e! <anim:server_name>"
+  footers:
+    - "&eBalance: &a%balance% coins"
+    - "<anim:example> &7| <anim:rainbow>"
 ```
 
-Where `[system]` can be: general, economy, homes, warps, kits, tablist, templates, or animations.
+## 🚀 Advanced Configuration
 
-## File Format Support
+### Three-Tier Update System  
+**NEW in v1.0.1.89** - Revolutionary performance architecture:
 
-NeoEssentials supports both JSON and YAML formats for template configuration:
+| Update Type | Interval | Purpose | Performance Impact |
+|-------------|----------|---------|-------------------|
+| **Template Switching** | 3000ms | Cycle through different templates | Minimal |
+| **Placeholder Updates** | 250ms | Dynamic data (player count, stats) | Low |
+| **Animation Frames** | 25ms | Ultra-smooth animation rendering | Optimized |
 
-- JSON files: `templates.json`, `animations.json`
-- YAML files: `templates.yml`, `animations.yml`
+### Multiple Animation Placeholders
+Configure unlimited simultaneous animations:
+```yaml
+animations:
+  welcome:
+    interval: 100
+    frames: ["&aW", "&aWe", "&aWel", "&aWelcome!"]
+  
+  rainbow:
+    interval: 50  
+    frames: ["&#FF0000Text", "&#FF7F00Text", "&#FFFF00Text"]
+    
+  pulse:
+    interval: 25
+    frames: ["&f●", "&7●", "&8●", "&7●"]
+```
 
-If both formats exist, JSON takes precedence. For more information, see:
-- [JSON Templates](JSON-Templates)
-- [YML Configuration](YML-Configuration)
+## 🔄 Configuration Management
 
-## Configuration Backups
+### Reloading Configuration
+Reload without server restart:
+```
+/neoessentials reload          # Reload everything
+/tablist reload               # Reload tablist only  
+/neoessentials reload tablist # Reload specific system
+```
 
-NeoEssentials automatically backs up configuration files before making changes:
+### File Format Support
+- **YAML** (`.yml`) - Recommended for readability
+- **JSON** (`.json`) - Alternative format  
+- **TOML** (`.toml`) - Core configuration files
+
+Priority: YAML > JSON > TOML (for templates)
+
+### Automatic Backups
+NeoEssentials automatically creates backups:
+- **Before updates**: `config_backup_YYYY-MM-DD/`
+- **On reload**: `.bak` files created
+- **On migration**: Previous format preserved
 
 - Backups are stored in `config/neoessentials/backups/`
 - Files are timestamped for easy identification
