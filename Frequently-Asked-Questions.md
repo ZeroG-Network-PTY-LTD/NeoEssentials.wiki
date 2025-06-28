@@ -1,5 +1,3 @@
-# Frequently Asked Questions
-
 Common questions and answers about NeoEssentials v1.0.1.89+ including new animation features.
 
 ## 🎯 General Questions
