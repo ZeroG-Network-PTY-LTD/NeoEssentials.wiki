@@ -1,52 +1,96 @@
-# Installation Guide
+This guide will help you install NeoEssentials on your Minecraft NeoForge server and get started with the latest features.
 
-This guide will help you install NeoEssentials on your Minecraft NeoForge server.
+## 📋 Requirements
 
-## Requirements
+- **Minecraft**: 1.21.1+
+- **NeoForge**: 52.1.1+
+- **Java**: 17 or higher
+- **Server RAM**: Minimum 2GB (4GB+ recommended for animations)
 
-- Minecraft 1.21.1+
-- NeoForge 52.1.1+
-- Java 17 or higher
+## 📦 Installation Steps
 
-## Installation Steps
+### Step 1: Download NeoEssentials
 
-### Step 1: Download the Mod
+Download the latest version (v1.0.1.89+) from:
+- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/neoessentials) - Recommended
+- [Modrinth](https://modrinth.com/mod/neoessentials) - Alternative
+- [GitHub Releases](https://github.com/ZeroG-Network/NeoEssentials/releases) - Development builds
 
-Download the latest version of NeoEssentials from one of these sources:
-- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/neoessentials)
-- [Modrinth](https://modrinth.com/mod/neoessentials)
-- [GitHub Releases](https://github.com/ZeroG-Network/NeoEssentials/releases)
+### Step 2: Server Installation
 
-### Step 2: Install the Mod
+1. **Stop your server** completely
+2. **Place the JAR file** in your server's `mods/` folder
+3. **Remove old versions** if upgrading from a previous version
+4. **Start your server**
 
-1. Stop your Minecraft server if it's running
-2. Place the downloaded NeoEssentials JAR file in your server's `mods` folder
-3. Start your server
+### Step 3: Automatic Configuration
 
-### Step 3: Initial Setup
+NeoEssentials will automatically create:
 
-When you start your server for the first time with NeoEssentials installed:
-
-1. The mod will automatically generate configuration files in the `config/neoessentials/` directory
-2. It will also create template and animation files in the `neoessentials/` directory in your server root
-3. Default permissions will be registered with your permissions system (if available)
+📁 **`config/neoessentials/`** - Main configuration files  
+📁 **`neoessentials/`** - Templates, animations, and data files  
+📁 **`neoessentials/templates/`** - Tablist template configurations  
+📁 **`neoessentials/animations/`** - Animation frame definitions  
 
 ### Step 4: Verify Installation
 
-To verify NeoEssentials is installed correctly:
+Check that NeoEssentials is working:
 
-1. Log into your server
-2. Run the command `/neoessentials version`
-3. You should see the current version of NeoEssentials displayed
+1. **Join your server**
+2. **Run**: `/neoessentials version`
+3. **Expected output**: `NeoEssentials v1.0.1.89` (or newer)
+4. **Check tablist**: You should see the default animated tablist
 
-## Next Steps
+## 🚀 Quick Start Features
 
-After installation, you may want to:
+### Instant Tablist Animations
+NeoEssentials comes with pre-configured animations:
+- **Welcome messages** with typewriter effects
+- **Rainbow server names** with smooth color transitions  
+- **Real-time player counts** and server stats
+- **Multiple simultaneous animations** running independently
 
-- [Configure basic settings](Configuration-Guide)
-- [Set up permissions](Permissions-Guide)
-- [Customize the tablist](Tablist-System)
-- [Configure the economy system](Economy-System)
+### Default Configuration
+The mod includes optimized default settings:
+- **Ultra-smooth 25ms** animation frame updates
+- **250ms placeholder updates** for dynamic data
+- **3000ms template switching** for variety
+- **Zero server impact** performance optimization
+
+## 🔧 Next Steps
+
+### Essential Configuration
+- [**Tablist System**](Tablist-System) - Customize headers, footers, and animations
+- [**Animation System**](Animation-System) - Create custom smooth animations
+- [**Configuration Guide**](Configuration-Guide) - Basic server setup
+- [**Permissions Guide**](Permissions-Guide) - Set up player permissions
+
+### Advanced Features  
+- [Economy System](Economy-System) - Server economy and transactions
+- [Home & Warp System](Home-System) - Player teleportation management
+- [Kit System](Kit-System) - Custom item packages
+- [Performance Optimization](Performance-Optimization) - Server tuning
+
+## ⚠️ Important Notes
+
+### Performance Recommendations
+- **Monitor TPS** when using many animations simultaneously
+- **Adjust animation intervals** based on server capacity  
+- **Use `/tablist debug`** to check performance impact
+
+### Common Issues
+- **Animations not showing**: Check `enable_animations: true` in config
+- **Poor performance**: Increase animation intervals
+- **Permission errors**: Install LuckPerms or use vanilla permissions
+
+### Getting Help
+- [Troubleshooting Guide](Troubleshooting)
+- [FAQ](Frequently-Asked-Questions)  
+- [Discord Support](https://discord.gg/neoessentials)
+
+---
+
+*Ready to get started? Continue with the [Configuration Guide](Configuration-Guide) to customize your server!*
 
 ## Troubleshooting
 
