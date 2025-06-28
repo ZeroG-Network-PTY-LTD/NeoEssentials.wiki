@@ -2,7 +2,7 @@
 
 This document contains all notable changes to the NeoEssentials mod across different versions.
 
-![Updates Icon](../images/icons/updates.png)
+![Updates Icon](../images/icons/tablist-update.gif)
 
 ## Version 1.0.1.89 (Current)
 
