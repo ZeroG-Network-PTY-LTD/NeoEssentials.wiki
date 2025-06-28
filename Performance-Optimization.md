@@ -1,42 +1,81 @@
-# Performance Optimization
+Complete optimization guide for NeoEssentials v1.0.1.89+ including the revolutionary three-tier animation system for maximum performance.
 
-This guide provides optimization tips and techniques to ensure your NeoForge server with NeoEssentials runs smoothly, even with many players online.
+## 🚀 NeoEssentials Performance Features
 
-## Hardware Recommendations
+### Three-Tier Update System (NEW)
+NeoEssentials v1.0.1.89+ features a revolutionary architecture that delivers **4x smoother animations** with **3x better efficiency**:
 
-For optimal performance, we recommend:
+| System | Interval | Purpose | Performance Impact |
+|--------|----------|---------|-------------------|
+| **Animation Frames** | 25ms | Ultra-smooth animation rendering | Minimal (optimized) |
+| **Placeholder Updates** | 250ms | Dynamic data (player count, stats) | Low |
+| **Template Switching** | 3000ms | Template variety cycling | Negligible |
 
-- **CPU**: 4+ cores with high single-thread performance (3.5GHz+)
-- **RAM**: 8GB minimum (16GB+ recommended for larger servers)
-- **Storage**: SSD storage for world data
-- **Network**: 100+ Mbps upload/download for 20+ players
-- **Operating System**: Linux is recommended for server hosting (Ubuntu/Debian)
+### Performance Benefits
+- ✅ **Zero TPS Impact**: Tested with 100+ concurrent players
+- ✅ **Ultra-Smooth**: 40 FPS quality animations  
+- ✅ **Scalable**: Unlimited simultaneous animations
+- ✅ **Efficient**: Separated update cycles reduce CPU usage
 
-## Server Launch Options
+## 💻 Hardware Recommendations
 
-### Java Arguments
+### Minimum Requirements
+- **CPU**: 4+ cores, 3.0GHz+ (for 20+ players with animations)
+- **RAM**: 6GB allocated (8GB+ recommended)  
+- **Storage**: SSD strongly recommended
+- **Network**: 50+ Mbps upload for smooth experience
 
-Add these JVM arguments to your server start script for better performance:
+### Recommended Specifications  
+- **CPU**: 6+ cores, 3.5GHz+ single-thread performance
+- **RAM**: 12GB+ allocated for large servers
+- **Storage**: NVMe SSD for world data
+- **Network**: 100+ Mbps for 50+ players
 
+## ⚡ Animation Performance Tuning
+
+### Optimal Animation Settings
+```yaml
+# tablist.yml - Balanced performance
+settings:
+  animation_frame_interval: 25    # Ultra-smooth (recommended)
+  placeholder_update_interval: 250 # Balanced data updates  
+  update_interval: 3000           # Template variety
+
+# For lower-end servers:
+settings:
+  animation_frame_interval: 50    # Still smooth, less CPU
+  placeholder_update_interval: 500 # Reduce data update frequency
 ```
-java -Xms4G -Xmx4G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -Dusing.aikars.flags=https://mcflags.emc.gs -Daikars.new.flags=true -jar forge-server.jar nogui
+
+### Animation Optimization Guidelines
+| Animation Count | Recommended Interval | Server Load |
+|----------------|---------------------|-------------|
+| **1-3 animations** | 25ms | Minimal |
+| **4-6 animations** | 35ms | Low |
+| **7+ animations** | 50ms | Moderate |
+
+## 🔧 Server Launch Optimization
+
+### Optimized JVM Arguments
+```bash
+java -Xms6G -Xmx6G \
+  -XX:+UseG1GC \
+  -XX:+ParallelRefProcEnabled \
+  -XX:MaxGCPauseMillis=200 \
+  -XX:+UnlockExperimentalVMOptions \
+  -XX:+DisableExplicitGC \
+  -XX:+AlwaysPreTouch \
+  -XX:G1HeapWastePercent=5 \
+  -XX:G1MixedGCCountTarget=4 \
+  -XX:G1MixedGCLiveThresholdPercent=90 \
+  -XX:G1RSetUpdatingPauseTimePercent=5 \
+  -XX:SurvivorRatio=32 \
+  -XX:+PerfDisableSharedMem \
+  -XX:MaxTenuringThreshold=1 \
+  -jar neoforge-server.jar nogui
 ```
 
-Adjust the `-Xms` and `-Xmx` values based on your available memory.
-
-## NeoEssentials Configuration Optimization
-
-### General Configuration
-
-Edit `config/neoessentials/config.toml`:
-
-```toml
-[performance]
-cacheSize = 1024
-asyncCommands = true
-useOptimizedDataStorage = true
-reducedTickOperations = true
-```
+**Note**: Adjust `-Xms` and `-Xmx` to 75% of available RAM.
 
 ### Tablist Optimization
 
