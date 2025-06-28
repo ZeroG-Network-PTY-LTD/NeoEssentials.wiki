@@ -1,124 +1,147 @@
-# Commands Reference
+Complete command reference for NeoEssentials v1.0.1.89+ including new tablist and animation management commands.
 
-This page provides a comprehensive list of all commands available in NeoEssentials.
-
-## Command Format
-
-Commands follow this format in the documentation:
+## 📖 Command Format
 
 ```
-/commandname <required> [optional] - Description
+/command <required> [optional] - Description
 ```
 
-- `/commandname` - The base command
-- `<required>` - Required parameters
-- `[optional]` - Optional parameters
+- **Bold text** - Required parameters that must be provided
+- *Italic text* - Optional parameters  
+- `code text` - Exact syntax to type
 
-## Permission Structure
+## 🔑 Permission Structure
 
-All NeoEssentials permissions follow this format:
-
+All permissions follow the pattern:
 ```
-neoessentials.command.commandname
+neoessentials.command.<command_name>
+neoessentials.admin.<admin_command>
+neoessentials.tablist.<tablist_command>
 ```
 
-For detailed information about permissions, see the [Permissions Guide](Permissions-Guide).
+## 🎯 Core Commands
 
-## Core Commands
+### Basic Information
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/neoessentials` | Shows mod information and version | `neoessentials.command.base` |
+| `/neoessentials help` | Complete help system | `neoessentials.command.help` |
+| `/neoessentials version` | Version and build information | `neoessentials.command.version` |
+| `/neoessentials status` | System status and performance | `neoessentials.command.status` |
+
+### Configuration Management  
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/neoessentials reload` | Reload all configurations | `neoessentials.admin.reload` |
+| `/neoessentials reload <system>` | Reload specific system | `neoessentials.admin.reload` |
+| `/neoessentials debug` | Toggle debug mode | `neoessentials.admin.debug` |
+
+## 🎨 Tablist & Animation Commands (NEW)
+
+### Tablist Management
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/tablist` | Show current tablist info | `neoessentials.command.tablist` |
+| `/tablist reload` | Reload tablist configuration | `neoessentials.tablist.reload` |
+| `/tablist toggle` | Toggle tablist display | `neoessentials.tablist.toggle` |
+| `/tablist debug` | Show tablist debug information | `neoessentials.tablist.debug` |
+| `/tablist test **<animation>**` | Test specific animation | `neoessentials.tablist.test` |
+
+### Animation System  
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/tablist animations` | List all available animations | `neoessentials.tablist.animations` |
+| `/tablist performance` | Show update system performance | `neoessentials.tablist.performance` |
+| `/animations reload` | Reload animation definitions | `neoessentials.animations.reload` |
+
+## 👤 Player Commands
+
+### Basic Player Actions
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/afk` | Toggle AFK status | `neoessentials.command.afk` |
+| `/back` | Return to previous location | `neoessentials.command.back` |
+| `/balance` or `/bal` | Check economy balance | `neoessentials.command.balance` |
+| `/fly` | Toggle flight mode | `neoessentials.command.fly` |
+| `/gamemode` *[mode]* | Change game mode | `neoessentials.command.gamemode` |
+| `/nickname` **<name>** | Set display nickname | `neoessentials.command.nickname` |
+| `/ping` | Show server latency | `neoessentials.command.ping` |
+| `/spawn` | Teleport to spawn point | `neoessentials.command.spawn` |
+
+### Communication
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/msg` **<player>** **<message>** | Send private message | `neoessentials.command.msg` |
+| `/reply` **<message>** | Reply to last message | `neoessentials.command.reply` |
+| `/mail` *[action]* | Manage offline mail | `neoessentials.command.mail` |
+
+### Economy & Trading
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/balance` or `/bal` | Check your balance | `neoessentials.command.balance` |
+| `/balancetop` or `/baltop` | View richest players | `neoessentials.command.balancetop` |
+| `/pay` **<player>** **<amount>** | Transfer money | `neoessentials.command.pay` |
+| `/trade` **<player>** | Start trade session | `neoessentials.command.trade` |
+
+## 🏠 Home & Warp Commands
+
+### Home Management
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/home` *[name]* | Teleport to home | `neoessentials.command.home` |
+| `/homes` | List all your homes | `neoessentials.command.homes` |
+| `/sethome` *[name]* | Set a new home | `neoessentials.command.sethome` |
+| `/delhome` **<name>** | Delete a home | `neoessentials.command.delhome` |
+
+### Warp System
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/warp` **<name>** | Teleport to warp | `neoessentials.command.warp` |
+| `/warps` | List all available warps | `neoessentials.command.warps` |
+| `/setwarp` **<name>** | Create new warp | `neoessentials.command.setwarp` |
+| `/delwarp` **<name>** | Delete warp | `neoessentials.command.delwarp` |
+
+### Teleportation Requests  
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/tpa` **<player>** | Request teleport to player | `neoessentials.command.tpa` |
+| `/tpahere` **<player>** | Request player teleport to you | `neoessentials.command.tpahere` |
+| `/tpaccept` | Accept pending request | `neoessentials.command.tpaccept` |
+| `/tpdeny` | Deny pending request | `neoessentials.command.tpdeny` |
+
+## 🎁 Kit System
 
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/neoessentials` | Shows mod information | neoessentials.command.base |
-| `/neoessentials help` | Shows help information | neoessentials.command.help |
-| `/neoessentials version` | Shows version information | neoessentials.command.version |
-| `/neoessentials reload` | Reloads configuration | neoessentials.command.reload |
+| `/kit` **<name>** | Claim a kit | `neoessentials.command.kit` |
+| `/kits` | List available kits | `neoessentials.command.kits` |
+| `/kitinfo` **<name>** | View kit details | `neoessentials.command.kitinfo` |
 
-## Player Commands
+## ⚡ Admin Commands
 
+### Server Management
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/afk` | Toggles AFK status | neoessentials.command.afk |
-| `/back` | Returns to previous location | neoessentials.command.back |
-| `/balance` or `/bal` | Shows economy balance | neoessentials.command.balance |
-| `/fly` | Toggles flight mode | neoessentials.command.fly |
-| `/gamemode` or `/gm` | Changes game mode | neoessentials.command.gamemode |
-| `/home` | Teleports to home | neoessentials.command.home |
-| `/msg` | Sends private message | neoessentials.command.msg |
-| `/nickname` or `/nick` | Sets nickname | neoessentials.command.nickname |
-| `/pay` | Transfers money | neoessentials.command.pay |
-| `/ping` | Shows server ping | neoessentials.command.ping |
-| `/spawn` | Teleports to spawn | neoessentials.command.spawn |
-| `/speed` | Changes movement speed | neoessentials.command.speed |
-| `/suicide` | Kills player | neoessentials.command.suicide |
-| `/time` | Shows server time | neoessentials.command.time |
-| `/tpa` | Requests teleport | neoessentials.command.tpa |
-| `/tpaccept` | Accepts teleport request | neoessentials.command.tpaccept |
-| `/tpadeny` | Denies teleport request | neoessentials.command.tpadeny |
-| `/warp` | Teleports to warp | neoessentials.command.warp |
-| `/weather` | Changes weather | neoessentials.command.weather |
+| `/broadcast` **<message>** | Server-wide announcement | `neoessentials.admin.broadcast` |
+| `/maintenance` | Toggle maintenance mode | `neoessentials.admin.maintenance` |
+| `/whitelist` *[action]* | Manage server whitelist | `neoessentials.admin.whitelist` |
 
-## Admin Commands
-
+### Player Management
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/ban` | Bans player | neoessentials.command.ban |
-| `/broadcast` or `/bc` | Broadcasts message | neoessentials.command.broadcast |
-| `/clearinventory` or `/ci` | Clears inventory | neoessentials.command.clearinventory |
-| `/delhome` | Deletes home | neoessentials.command.delhome |
-| `/delwarp` | Deletes warp | neoessentials.command.delwarp |
-| `/eco` | Economy management | neoessentials.command.eco |
-| `/heal` | Heals player | neoessentials.command.heal |
-| `/kick` | Kicks player | neoessentials.command.kick |
-| `/kit` | Gives kit | neoessentials.command.kit |
-| `/mute` | Mutes player | neoessentials.command.mute |
-| `/sethome` | Sets home | neoessentials.command.sethome |
-| `/setspawn` | Sets spawn | neoessentials.command.setspawn |
-| `/setwarp` | Sets warp | neoessentials.command.setwarp |
-| `/tempban` | Temporarily bans player | neoessentials.command.tempban |
-| `/tp` | Teleports player | neoessentials.command.tp |
-| `/tphere` | Teleports player to you | neoessentials.command.tphere |
-| `/unban` | Unbans player | neoessentials.command.unban |
-| `/vanish` or `/v` | Toggles vanish mode | neoessentials.command.vanish |
+| `/ban` **<player>** *[reason]* | Ban player permanently | `neoessentials.admin.ban` |
+| `/tempban` **<player>** **<time>** *[reason]* | Ban player temporarily | `neoessentials.admin.tempban` |
+| `/kick` **<player>** *[reason]* | Kick player from server | `neoessentials.admin.kick` |
+| `/mute` **<player>** *[time]* | Mute player chat | `neoessentials.admin.mute` |
+| `/vanish` | Toggle invisibility | `neoessentials.admin.vanish` |
 
-## Economy Commands
-
+### Economy Management
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/balance` or `/bal` | Shows balance | neoessentials.command.balance |
-| `/balancetop` or `/baltop` | Shows top balances | neoessentials.command.balancetop |
-| `/eco give` | Gives money | neoessentials.command.eco.give |
-| `/eco take` | Takes money | neoessentials.command.eco.take |
-| `/eco set` | Sets balance | neoessentials.command.eco.set |
-| `/eco reset` | Resets balance | neoessentials.command.eco.reset |
-| `/pay` | Pays player | neoessentials.command.pay |
-
-## Home Commands
-
-| Command | Description | Permission |
-|---------|-------------|------------|
-| `/home` | Teleports to home | neoessentials.command.home |
-| `/home [name]` | Teleports to named home | neoessentials.command.home |
-| `/homes` | Lists all homes | neoessentials.command.homes |
-| `/sethome [name]` | Sets a new home | neoessentials.command.sethome |
-| `/delhome [name]` | Deletes a home | neoessentials.command.delhome |
-
-## Warp Commands
-
-| Command | Description | Permission |
-|---------|-------------|------------|
-| `/warp [name]` | Teleports to warp | neoessentials.command.warp |
-| `/warps` | Lists all warps | neoessentials.command.warps |
-| `/setwarp [name]` | Sets a new warp | neoessentials.command.setwarp |
-| `/delwarp [name]` | Deletes a warp | neoessentials.command.delwarp |
-
-## Kit Commands
-
-| Command | Description | Permission |
-|---------|-------------|------------|
-| `/kit [name]` | Claims a kit | neoessentials.command.kit |
-| `/kits` | Lists all available kits | neoessentials.command.kits |
-| `/createkit [name]` | Creates a new kit | neoessentials.command.createkit |
-| `/deletekit [name]` | Deletes a kit | neoessentials.command.deletekit |
+| `/eco give` **<player>** **<amount>** | Give money to player | `neoessentials.admin.eco.give` |
+| `/eco take` **<player>** **<amount>** | Take money from player | `neoessentials.admin.eco.take` |
+| `/eco set` **<player>** **<amount>** | Set player balance | `neoessentials.admin.eco.set` |
+| `/eco reset` **<player>** | Reset player balance | `neoessentials.admin.eco.reset` |
 
 ## Command Aliases
 
