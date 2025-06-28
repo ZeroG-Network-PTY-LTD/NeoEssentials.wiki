@@ -56,10 +56,185 @@ templates:
     - "&eBalance: &a%balance% coins"
     - "<anim:example> &7| <anim:rainbow>"
     - "&eServer TPS: &a%tps% <anim:clock>"
-```
+### Group-Specific Templates
+```yaml
+# Group-specific configurations  
+groups:
+  admin:
+    headers:
+      - "&4&l★ &c&lAdmin Panel &4&l★"
+      - "&a%player% &7| &cAdmin Mode"
+      - "<anim:admin_status> &7| &eOnline: &a%online%"
+    footers:
+      - "&cAdmin Commands: &f/neoessentials help"
+      - "&cServer uptime: &f%uptime%"
+  
+  vip:
+    headers:
+      - "&6&l⚜ &e&lVIP Member &6&l⚜"
+      - "&eWelcome back, &6%player%&e!"
+      - "<anim:vip_benefits> &7| <anim:pulse>"
+    footers:
+      - "&6VIP Balance: &e%balance% coins"
+      - "&6Use &e/vip help &6for perks list"
 ```
 
-## Complete Examples
+## 🎨 Animation Configuration: `animations.yml`
+
+### Ultra-Smooth Animation Examples
+```yaml
+# Animation definitions optimized for v1.0.1.89+
+animations:
+  # Typewriter welcome effect
+  welcome:
+    interval: 100
+    frames:
+      - "&eW"
+      - "&eWe"
+      - "&eWel"
+      - "&eWelc"
+      - "&eWelco"
+      - "&eWelcom"
+      - "&eWelcome"
+      - "&eWelcome!"
+
+  # Ultra-smooth pulse (25ms for 40 FPS effect)
+  pulse:
+    interval: 25
+    frames:
+      - "&f●"
+      - "&7●"
+      - "&8●"
+      - "&7●"
+
+  # Rainbow server name
+  server_name:
+    interval: 80
+    frames:
+      - "&b&lM&f&lyServer"
+      - "&f&lM&b&ly&f&lServer"
+      - "&f&lMy&b&lS&f&lerver"
+      - "&f&lMyS&b&le&f&lrver"
+      - "&f&lMySe&b&lr&f&lver"
+      - "&f&lMyServer"
+
+  # Hex gradient rainbow
+  rainbow:
+    interval: 50
+    frames:
+      - "&#FF0000R&#FF3300a&#FF6600i&#FF9900n&#FFCC00b&#FFFF00o&#CCFF00w"
+      - "&#FF3300R&#FF6600a&#FF9900i&#FFCC00n&#FFFF00b&#CCFF00o&#FF0000w"
+      - "&#FF6600R&#FF9900a&#FFCC00i&#FFFF00n&#CCFF00b&#FF0000o&#FF3300w"
+
+  # Clock animation
+  clock:
+    interval: 120
+    frames: ["🕐", "🕑", "🕒", "🕓", "🕔", "🕕", "🕖", "🕗", "🕘", "🕙", "🕚", "🕛"]
+```
+
+## 📝 YAML Syntax Guide
+
+### Key Rules
+1. **Indentation**: Use 2 spaces (no tabs!)
+2. **Lists**: Start with `- ` (hyphen + space)
+3. **Strings**: Use quotes for special characters
+4. **Comments**: Start lines with `#`
+
+### Common Patterns
+```yaml
+# Simple list
+headers:
+  - "Header 1"
+  - "Header 2"
+
+# Nested structure
+groups:
+  admin:
+    headers:
+      - "Admin header"
+  
+# Animation with multiple frames
+animations:
+  my_anim:
+    interval: 50
+    frames:
+      - "Frame 1"
+      - "Frame 2"
+```
+
+## 🔧 Advanced Configuration
+
+### Boss Bars
+```yaml
+bossbars:
+  global:
+    - "{color:red}{style:progress}{progress:1.0}Server TPS: %tps%"
+    - "{color:green}{style:notched_6}{progress:0.8}Welcome!"
+  
+  groups:
+    admin:
+      - "{color:purple}{style:progress}{progress:1.0}Admin Mode"
+```
+
+### Performance Tuning
+```yaml
+settings:
+  # Ultra-smooth animations (high-end servers)
+  animation_frame_interval: 25
+  
+  # Balanced performance (most servers)
+  animation_frame_interval: 50
+  
+  # Conservative performance (lower-end servers)
+  animation_frame_interval: 100
+```
+
+## ⚠️ Common YAML Mistakes
+
+| Issue | Problem | Solution |
+|-------|---------|----------|
+| **Indentation Error** | Mixed tabs/spaces | Use only 2 spaces for indentation |
+| **Missing Colon** | `interval 50` | Use `interval: 50` |
+| **List Format** | `headers "text"` | Use `headers:` then `- "text"` |
+| **Special Characters** | Unquoted `&` symbols | Wrap in quotes: `"&aText"` |
+
+## 🔄 File Migration
+
+### From JSON to YAML
+Use online converters or manual conversion:
+
+**JSON:**
+```json
+{
+  "templates": {
+    "headers": ["&aHello"]
+  }
+}
+```
+
+**YAML:**
+```yaml
+templates:
+  headers:
+    - "&aHello"
+```
+
+## 🛠️ Validation & Testing
+
+### Debug Commands
+```bash
+/tablist reload    # Reload YAML configuration
+/tablist debug     # Show parsing status
+/neoessentials debug  # Enable detailed logging
+```
+
+### Validation Tools
+- [YAMLLint](http://www.yamllint.com/) - Online syntax checker
+- [JSON to YAML](https://www.json2yaml.com/) - Format converter
+
+---
+
+*YAML configuration provides the most user-friendly way to manage complex tablist templates and animations in NeoEssentials!*
 
 ### templates.yml Example
 
