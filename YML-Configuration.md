@@ -1,53 +1,62 @@
-# YML Configuration Support
+# YML Configuration Guide
 
-NeoEssentials now supports YAML (YML) as an alternative format for templates and animations. This page explains how to use the YML format for your configurations.
+Complete YAML configuration guide for NeoEssentials v1.0.1.89+ including the three-tier update system and multiple animation placeholders.
 
-## Overview
+## 🎯 Overview
 
-In addition to JSON, you can now use YAML format for your tablist templates and animations. YAML is a human-friendly data serialization standard that's easier to read and write than JSON, with less punctuation and a more natural formatting style.
+NeoEssentials supports **YAML (YML)** as the recommended format for templates and animations. YAML is human-friendly, easier to read than JSON, and perfect for complex animation configurations.
 
-## File Locations
+### Why YAML?
+- ✅ **More Readable** - Clean syntax without brackets and commas
+- ✅ **Less Error-Prone** - Indentation-based structure  
+- ✅ **Better for Animations** - Easier to manage complex frame sequences
+- ✅ **Comments Supported** - Add documentation directly in config files
 
-YML configuration files are stored in the same directory as their JSON counterparts:
+## 📁 File Structure
 
-- `neoessentials/templates.yml` - Alternative to `templates.json`
-- `neoessentials/animations.yml` - Alternative to `animations.json`
+YAML configuration files are located in the server root `neoessentials/` directory:
 
-## Loading Priority
+| File | Purpose | Priority |
+|------|---------|----------|
+| `tablist.yml` | **Main tablist configuration** | **Primary** |
+| `animations.yml` | **Animation definitions** | **Primary** |
+| `templates.yml` | Additional template configurations | Secondary |
 
-If both JSON and YML files exist, NeoEssentials will use the JSON file. The loading order is:
+### Loading Priority
+1. **YAML files** (`.yml`) - **Recommended and preferred**
+2. JSON files (`.json`) - Legacy support
+3. TOML files (`.toml`) - Basic settings only
 
-1. JSON files (`templates.json`, `animations.json`)
-2. YML files (`templates.yml`, `animations.yml`)
-3. Legacy configuration as fallback
+## 🚀 Core Configuration: `tablist.yml`
 
-## Structure Comparison
-
-The structure for YML files is identical to JSON, but with YAML syntax:
-
-### JSON Format
-```json
-{
-  "templates": {
-    "headers": [
-      "&6&l✦ &b&lNeoEssentials Server &6&l✦",
-      "&eWelcome, &a%player%&e!"
-    ],
-    "footers": [
-      "&eBalance: &a%balance% coins"
-    ]
-  }
-}
-```
-
-### YAML Format
+### Basic Structure
 ```yaml
+# NeoEssentials Tablist Configuration v1.0.1.89+
+settings:
+  # Three-tier update system for optimal performance
+  update_interval: 3000              # Template switching (3 seconds)
+  placeholder_update_interval: 250   # Dynamic data updates (250ms)
+  animation_frame_interval: 25       # Ultra-smooth animations (25ms)
+  
+  # Feature toggles
+  enable_animations: true
+  enable_headers: true
+  enable_footers: true
+  enable_group_specific: true
+
+# Default templates for all players
 templates:
   headers:
-    - '&6&l✦ &b&lNeoEssentials Server &6&l✦'
-    - '&eWelcome, &a%player%&e!'
+    - "&6&l✦ &b&lNeoEssentials Server &6&l✦"
+    - "<anim:welcome>"
+    - "&a%player%&e! <anim:server_name>"
+    - "&eOnline: &a%online%&e/&a%max% <anim:pulse>"
+  
   footers:
-    - '&eBalance: &a%balance% coins'
+    - "&eBalance: &a%balance% coins"
+    - "<anim:example> &7| <anim:rainbow>"
+    - "&eServer TPS: &a%tps% <anim:clock>"
+```
 ```
 
 ## Complete Examples
