@@ -1,4 +1,6 @@
-Complete guide to configuring NeoEssentials v1.0.1.89+ with the latest features including ultra-smooth animations and advanced tablist customization.
+# Configuration Guide
+
+Complete guide to configuring NeoEssentials v1.0.2+ with the latest features including the comprehensive economy system, ultra-smooth animations, and advanced tablist customization.
 
 ## 📁 Configuration Structure
 
@@ -7,15 +9,19 @@ NeoEssentials uses a modern hybrid configuration system:
 ### TOML Configs (`config/neoessentials/`)
 Basic settings and system toggles:
 - `general.toml` - Core mod settings
-- `tablist.toml` - Tablist system configuration
-- `economy.toml` - Economy system settings
-- `permissions.toml` - Permission system configuration
+- `homes.toml` - Home system configuration
+- `warps.toml` - Warp system settings
+- `kits.toml` - Kit system configuration
+- `database.toml` - Database connection settings
+
+### YAML Configs (`config/neoessentials/`)
+Advanced system configurations:
+- **`economy.yml`** - **NEW!** Complete economy system configuration
 
 ### YAML Templates (`neoessentials/`)  
 Advanced template and animation configurations:
 - `tablist.yml` - Headers, footers, and group templates
 - `animations.yml` - Custom animation definitions
-- `templates.yml` - Additional template configurations
 
 ## ⚙️ Essential Configuration Files
 
