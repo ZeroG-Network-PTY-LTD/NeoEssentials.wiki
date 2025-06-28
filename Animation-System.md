@@ -320,10 +320,10 @@ animation_frame_logging = true
 
 ## 🔗 Related Documentation
 
-- [Tablist System](Tablist-System.md) - Main tablist configuration
-- [Text Formatting](Text-Formatting.md) - Color codes and formatting
-- [Custom Placeholders](Custom-Placeholders.md) - Creating custom placeholders
-- [Performance Optimization](Performance-Optimization.md) - Server optimization
+- [Tablist System](Tablist-System) - Main tablist configuration
+- [Text Formatting](Text-Formatting) - Color codes and formatting
+- [Custom Placeholders](Custom-Placeholders) - Creating custom placeholders
+- [Performance Optimization](Performance-Optimization) - Server optimization
 
 ---
 
