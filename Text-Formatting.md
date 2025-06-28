@@ -1,33 +1,51 @@
-# Text Formatting Guide
+Complete text formatting guide for NeoEssentials v1.0.1.89+ including animation-optimized colors and gradient effects.
 
-NeoEssentials supports rich text formatting for all messages, signs, books, and UI elements. This guide will help you understand and use all available formatting options in your server.
+## 🎨 Color Systems
 
-## Basic Color Codes
+NeoEssentials supports multiple color formats for maximum flexibility:
 
-NeoEssentials supports the traditional Minecraft color codes using the ampersand (&) symbol:
+### Traditional Color Codes (`&`)
+| Code | Color | Animation Use |
+|------|-------|---------------|
+| `&a` | Green | ✅ Excellent for success states |
+| `&c` | Red | ✅ Great for error/warning animations |
+| `&e` | Yellow | ✅ Perfect for attention-grabbing effects |
+| `&b` | Aqua | ✅ Ideal for cool/calm animations |
+| `&6` | Gold | ✅ Premium/VIP animation effects |
+| `&f` | White | ✅ Clean, professional animations |
 
-| Code | Color | Example |
-|------|-------|---------|
-| &0 | Black | <span style="color:#000000">Black text</span> |
-| &1 | Dark Blue | <span style="color:#0000AA">Dark Blue text</span> |
-| &2 | Dark Green | <span style="color:#00AA00">Dark Green text</span> |
-| &3 | Dark Aqua | <span style="color:#00AAAA">Dark Aqua text</span> |
-| &4 | Dark Red | <span style="color:#AA0000">Dark Red text</span> |
-| &5 | Dark Purple | <span style="color:#AA00AA">Dark Purple text</span> |
-| &6 | Gold | <span style="color:#FFAA00">Gold text</span> |
-| &7 | Gray | <span style="color:#AAAAAA">Gray text</span> |
-| &8 | Dark Gray | <span style="color:#555555">Dark Gray text</span> |
-| &9 | Blue | <span style="color:#5555FF">Blue text</span> |
-| &a | Green | <span style="color:#55FF55">Green text</span> |
-| &b | Aqua | <span style="color:#55FFFF">Aqua text</span> |
-| &c | Red | <span style="color:#FF5555">Red text</span> |
-| &d | Light Purple | <span style="color:#FF55FF">Light Purple text</span> |
-| &e | Yellow | <span style="color:#FFFF55">Yellow text</span> |
-| &f | White | <span style="color:#FFFFFF">White text</span> |
+### Hex Colors (`&#RRGGBB`) - **Recommended for Animations**
+```yaml
+# Perfect for smooth animations
+&#FF0000  # Pure Red
+&#00FF00  # Pure Green  
+&#0066CC  # Professional Blue
+&#FF6B35  # Vibrant Orange
+&#7B2CBF  # Rich Purple
+```
 
-## Formatting Codes
+### Gradient Colors - **Ultra-Smooth Animation Effects**
+Create seamless color transitions:
+```yaml
+animations:
+  smooth_gradient:
+    interval: 30
+    frames:
+      - "&#FF0000G&#FF3300r&#FF6600a&#FF9900d&#FFCC00i&#FFFF00e&#CCFF00n&#99FF00t"
+      - "&#FF3300G&#FF6600r&#FF9900a&#FFCC00d&#FFFF00i&#CCFF00e&#99FF00n&#66FF00t"
+      - "&#FF6600G&#FF9900r&#FFCC00a&#FFFF00d&#CCFF00i&#99FF00e&#66FF00n&#33FF00t"
+```
 
-| Code | Format | Example |
+## ✨ Formatting Codes
+
+| Code | Effect | Animation Use |
+|------|--------|---------------|
+| `&l` | **Bold** | ✅ Great for emphasis in animations |
+| `&o` | *Italic* | ✅ Subtle style variation |
+| `&n` | Underlined | ⚠️ Use sparingly in animations |
+| `&m` | ~~Strikethrough~~ | ⚠️ Can be hard to read in motion |
+| `&k` | Obfuscated | ❌ Not recommended for animations |
+| `&r` | Reset | ✅ Essential for animation frame resets |
 |------|--------|---------|
 | &l | **Bold** | **Bold text** |
 | &m | ~~Strikethrough~~ | ~~Strikethrough text~~ |
