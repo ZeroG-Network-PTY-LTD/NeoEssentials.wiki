@@ -1,50 +1,59 @@
-# Troubleshooting
+Complete troubleshooting guide for NeoEssentials v1.0.1.89+ including solutions for animation issues and performance problems.
 
-This guide will help you diagnose and fix common issues with NeoEssentials.
+## 🚨 Critical Issues (v1.0.1.89+)
 
-## Common Issues
+### Animation & Tablist Issues
 
-### Installation Issues
+| Issue | Cause | Solution |
+|-------|-------|----------|
+| **Animations not showing** | Missing animation definitions | Check `animations.yml` exists and contains your animations |
+| **Multiple animations conflicting** | Old version or config issue | Update to v1.0.1.89+, regex pattern is fixed |
+| **Animation placeholders showing as text** | Wrong format or typo | Use `<anim:name>` format, check spelling exactly |
+| **Tablist performance issues** | Too many/fast animations | Increase `animation_frame_interval` from 25ms to 50ms+ |
+| **Animation freezing** | Server TPS drop | Check `/tps` and adjust intervals in `tablist.yml` |
 
+### Performance Optimization
+| Issue | Cause | Solution |
+|-------|-------|----------|
+| **Server lag with animations** | Too aggressive intervals | Use recommended: 25ms animation, 250ms placeholders, 3000ms templates |
+| **High memory usage** | Animation cache buildup | Enable cache cleanup: `/neoessentials reload` |
+| **TPS drops** | Multiple heavy animations | Limit to 3-5 simultaneous animations per player |
+
+## 🔧 Common Installation Issues
+
+### Mod Loading Problems
 | Issue | Solution |
 |-------|----------|
-| **Mod won't load** | Ensure you're using compatible versions of Minecraft and NeoForge (NeoForge 52.1.1+ for Minecraft 1.21.1+). |
-| **Missing dependencies** | Check if required libraries are installed. NeoEssentials is standalone but may need permission mods for full functionality. |
-| **Class not found errors** | This usually indicates version incompatibility. Verify you're using the correct version for your Minecraft/NeoForge setup. |
+| **Mod won't load** | Verify NeoForge 52.1.1+ and Minecraft 1.21.1+ compatibility |
+| **Missing dependencies** | NeoEssentials is standalone - check for conflicting tablist mods |
+| **Class not found errors** | Delete old versions from `mods/` folder completely |
+| **Crash on startup** | Check `latest.log` for specific errors, ensure Java 17+ |
 
-### Configuration Issues
-
+### Configuration Problems  
 | Issue | Solution |
 |-------|----------|
-| **Config files not generating** | Ensure the server has write permissions to the `config` directory. Try restarting the server. |
-| **Changes not applying** | Use `/neoessentials reload` to reload the configuration. Some changes may require a server restart. |
-| **JSON parse errors** | Validate your JSON syntax using an online validator like [jsonlint.com](https://jsonlint.com). Common issues include missing commas or extra commas. |
-| **YML parse errors** | Validate your YAML syntax using a tool like [yamllint.com](http://www.yamllint.com). Pay attention to indentation and spaces. |
+| **Config files not generating** | Check server write permissions to `config/` and `neoessentials/` directories |
+| **Changes not applying** | Use `/neoessentials reload` or restart server |
+| **YAML parse errors** | Validate syntax at [yamllint.com](http://www.yamllint.com) - check indentation |
+| **Animation definitions not loading** | Ensure `animations.yml` is in `neoessentials/` directory (server root) |
 
-### Permission Issues
+## 🎯 Animation System Debugging
 
-| Issue | Solution |
-|-------|----------|
-| **Commands not working** | Check if the player has the right permissions. Use `/lp user <player> permission info` (LuckPerms) to verify. |
-| **Permission mod not detected** | Ensure your permission mod is compatible. NeoEssentials supports LuckPerms, FTB Ranks, and other Forge/NeoForge permission API implementations. |
-| **Group-specific templates not showing** | Verify group names in templates.json match exactly with your permission system's group names (case-sensitive). |
+### Debug Commands
+```bash
+/tablist debug           # Show performance metrics
+/tablist test <name>     # Test specific animation  
+/tablist animations      # List all loaded animations
+/neoessentials debug     # Enable debug logging
+```
 
-### Economy Issues
-
-| Issue | Solution |
-|-------|----------|
-| **Balances not saving** | Check that the economy storage is properly configured and the server has write permissions to the storage location. |
-| **Balance placeholders not working** | Ensure the economy system is enabled in the config and properly initialized. |
-| **Transaction failures** | Look for error messages in the server log that might indicate the cause of transaction failures. |
-
-### Tablist Issues
-
-| Issue | Solution |
-|-------|----------|
-| **Headers/footers not showing** | Verify your templates.json/yml file has valid entries and is in the correct location. |
-| **Animations not working** | Check animations.json/yml for correct format. Make sure animations are properly referenced in templates. |
-| **Placeholder values not showing** | Some placeholders might be mod-specific. Ensure you have all required dependencies. |
-| **Boss bars not appearing** | Check that boss bars are enabled in tablist.toml and correctly configured in templates.json. |
+### Common Animation Issues
+| Issue | Fix |
+|-------|-----|
+| **Animation name 'xxx>' not found** | Fixed in v1.0.1.89 - update mod |
+| **Only first animation works** | Multiple placeholder support fixed in v1.0.1.89 |
+| **Animations too slow/fast** | Adjust `interval` value in `animations.yml` |
+| **Animation frames corrupted** | Check YAML indentation and special characters |
 
 ### Home/Warp Issues
 
