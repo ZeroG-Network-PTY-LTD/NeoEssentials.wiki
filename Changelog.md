@@ -4,29 +4,45 @@ This document contains all notable changes to the NeoEssentials mod across diffe
 
 ![Updates Icon](../images/icons/updates.png)
 
-## Version 1.0.1 (Current)
+## Version 1.0.1.89 (Current)
 
-**Release Date:** July 5, 2025
+**Release Date:** June 28, 2025
 
-### Major Changes
-- Added support for YAML format in tablist templates and animations
-- Migrated tablist configuration system from TOML to JSON/YAML
-- Added advanced placeholder system with conditional formatting
+### 🎯 Major Breakthroughs
 
-### Features
-- New JSON and YAML configuration system for templates and animations
-- Automatic migration from TOML to JSON for existing configurations
-- Enhanced placeholder support in tablist headers and footers
-- Added 15+ new built-in placeholders for server statistics
-- New animation effects for tablist headers and footers
-- Support for multi-world configuration in tablist display
+#### **Multiple Animation Placeholders** ✅
+- **REVOLUTIONARY**: Support for unlimited simultaneous `<anim:name>` placeholders in tablist headers and footers
+- **INDEPENDENT TIMING**: Each animation runs at its own speed without interference
+- **PERFORMANCE OPTIMIZED**: Three-tier update system for maximum efficiency
 
-### Bug Fixes
-- Fixed issue with long player names in tablist display
-- Resolved memory leak in animation system
-- Fixed compatibility issue with other tablist-modifying mods
-- Addressed synchronization issues in multi-server environments
-- Fixed placeholder parsing for special characters
+#### **Ultra-Smooth Animation System** ✅
+- **25ms Frame Updates**: Ultra-smooth animation rendering for professional visual quality
+- **Three Independent Tasks**: Template switching (3000ms), placeholder updates (250ms), animation frames (25ms)
+- **Zero Interference**: Multiple animations work perfectly together without conflicts
+
+### 🔧 Critical Fixes
+
+#### **Animation Placeholder Regex Fix** ✅
+- **ISSUE**: Regex pattern `([^}]+)` was capturing too much text for `<anim:name>` placeholders
+- **SOLUTION**: Fixed to `([^}>]+)` to properly stop at both `}` and `>` characters
+- **RESULT**: Perfect extraction of animation names, enabling multiple placeholder support
+
+#### **Performance Architecture Redesign** ✅
+- **Template Switching**: Slow (3000ms) - Cycles through different templates
+- **Placeholder Updates**: Medium (250ms) - Dynamic data like player count, time
+- **Animation Frames**: Ultra-fast (25ms) - Smooth frame-by-frame animation updates
+
+### 🚀 New Features
+- **Multiple Animation Support**: Use unlimited `<anim:name>` placeholders simultaneously
+- **Enhanced Configuration**: Added `placeholder_update_interval` setting
+- **Robust Error Handling**: Comprehensive logging and error recovery
+- **Backward Compatibility**: Supports both `<anim:name>` and `{animation:name}` formats
+
+### 🐛 Bug Fixes
+- **CRITICAL**: Fixed animation placeholder extraction causing multiple placeholders to fail
+- **Performance**: Eliminated redundant update cycles for better server performance
+- **Memory**: Optimized animation caching to prevent memory leaks
+- **Synchronization**: Fixed timing conflicts between different update systems
 
 ### API Changes
 - Added TemplateManager API for custom template handling
