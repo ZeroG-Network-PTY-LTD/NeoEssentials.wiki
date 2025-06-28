@@ -1,429 +1,330 @@
-# Animation System
+The NeoEssentials Animation System provides ultra-smooth, customizable text animations for tablist headers, footers, and other UI elements.
 
-NeoEssentials includes a powerful animation system that allows you to create dynamic, time-based text animations for tablist headers, footers, boss bars, and other UI elements.
+## 🎯 Overview
 
-## Animation Basics
+The animation system features:
+- **Ultra-fast updates**: 25ms frame intervals for smooth animations
+- **Multiple simultaneous animations**: Use multiple `<anim:name>` placeholders
+- **Independent animation timing**: Each animation runs at its own speed
+- **Hex color support**: Full RGB animations with gradients
+- **Easy configuration**: Simple YAML-based animation definitions
 
-Animations in NeoEssentials consist of frames that change at specified intervals. Each frame can contain formatted text with colors, placeholders, and other formatting options.
+## 🚀 Key Features
 
-## Animation File Formats
-
-Animations can be stored in the following locations, listed in order of priority:
-
-1. `neoessentials/animations.json` (primary JSON file)
-2. `neoessentials/animations.yml` (primary YAML file)
-3. `config/neoessentials/animations.toml` (legacy format, deprecated)
-
-## JSON Animation Format
-
-```json
-{
-  "animations": {
-    "server_name": {
-      "interval": 10,
-      "random": false,
-      "frames": [
-        "&c&lY&6&lO&e&lU&a&lR &b&lS&d&lE&5&lR&c&lV&6&lE&e&lR",
-        "&6&lY&e&lO&a&lU&b&lR &d&lS&5&lE&c&lR&6&lV&e&lE&a&lR",
-        "&e&lY&a&lO&b&lU&d&lR &5&lS&c&lE&6&lR&e&lV&a&lE&b&lR",
-        "&a&lY&b&lO&d&lU&5&lR &c&lS&6&lE&e&lR&a&lV&b&lE&d&lR",
-        "&b&lY&d&lO&5&lU&c&lR &6&lS&e&lE&a&lR&b&lV&d&lE&5&lR",
-        "&d&lY&5&lO&c&lU&6&lR &e&lS&a&lE&b&lR&d&lV&5&lE&c&lR"
-      ]
-    },
-    "welcome_message": {
-      "interval": 20,
-      "random": false,
-      "frames": [
-        "&eWelcome to the server!",
-        "&eW&6elcome to the server!",
-        "&eWe&6lcome to the server!",
-        "&eWel&6come to the server!",
-        "&eWelc&6ome to the server!",
-        "&eWelco&6me to the server!",
-        "&eWelcom&6e to the server!",
-        "&eWelcome &6to the server!",
-        "&eWelcome t&6o the server!",
-        "&eWelcome to &6the server!",
-        "&eWelcome to t&6he server!",
-        "&eWelcome to th&6e server!",
-        "&eWelcome to the &6server!",
-        "&eWelcome to the s&6erver!",
-        "&eWelcome to the se&6rver!",
-        "&eWelcome to the ser&6ver!",
-        "&eWelcome to the serv&6er!",
-        "&eWelcome to the serve&6r!",
-        "&eWelcome to the server&6!"
-      ]
-    }
-  }
-}
+### Multiple Animation Placeholders
+Use multiple animations in the same template:
+```yaml
+headers:
+  - "<anim:welcome> &a%player%&e! <anim:server_name>"
+  - "<anim:rainbow> &7| <anim:pulse> &7| <anim:clock>"
 ```
 
-## YAML Animation Format
+### Independent Timing
+Each animation can have its own update interval:
+```yaml
+animations:
+  fast_pulse:
+    interval: 10  # Very fast (10ms)
+    frames: ["&a●", "&7●"]
+  
+  slow_wave:
+    interval: 200  # Slower (200ms)  
+    frames: ["～", "~", "～"]
+```
+
+### Regex Pattern Fix
+The system uses an optimized regex pattern that properly extracts animation names:
+```
+Pattern: (\{animation:|<anim:)([^}>]+)(}|>)
+```
+This ensures multiple placeholders work correctly without interference.
+
+## ⚙️ Configuration
+
+### Animation Definition Format
 
 ```yaml
 animations:
+  animation_name:
+    interval: 30  # milliseconds between frames
+    frames:
+      - "Frame 1 text"
+      - "Frame 2 text"
+      - "Frame 3 text"
+```
+
+### Complete Example
+
+```yaml
+animations:
+  # Welcome animation with typewriter effect
+  welcome:
+    interval: 100
+    frames:
+      - "&eW"
+      - "&eWe"
+      - "&eWel"
+      - "&eWelc"
+      - "&eWelco"
+      - "&eWelcom"
+      - "&eWelcome"
+      - "&eWelcome!"
+  
+  # Rainbow color cycling
+  rainbow:
+    interval: 50
+    frames:
+      - "&#FF0000R&#FF3300a&#FF6600i&#FF9900n&#FFCC00b&#FFFF00o&#CCFF00w"
+      - "&#FF3300R&#FF6600a&#FF9900i&#FFCC00n&#FFFF00b&#CCFF00o&#FF0000w"
+      - "&#FF6600R&#FF9900a&#FFCC00i&#FFFF00n&#CCFF00b&#FF0000o&#FF3300w"
+  
+  # Pulsing effect
+  pulse:
+    interval: 25
+    frames:
+      - "&f●"
+      - "&7●"
+      - "&8●"
+      - "&7●"
+  
+  # Server name animation
   server_name:
-    interval: 10
-    random: false
+    interval: 80
     frames:
-      - "&c&lY&6&lO&e&lU&a&lR &b&lS&d&lE&5&lR&c&lV&6&lE&e&lR"
-      - "&6&lY&e&lO&a&lU&b&lR &d&lS&5&lE&c&lR&6&lV&e&lE&a&lR"
-      - "&e&lY&a&lO&b&lU&d&lR &5&lS&c&lE&6&lR&e&lV&a&lE&b&lR"
-      - "&a&lY&b&lO&d&lU&5&lR &c&lS&6&lE&e&lR&a&lV&b&lE&d&lR"
-      - "&b&lY&d&lO&5&lU&c&lR &6&lS&e&lE&a&lR&b&lV&d&lE&5&lR"
-      - "&d&lY&5&lO&c&lU&6&lR &e&lS&a&lE&b&lR&d&lV&5&lE&c&lR"
-  welcome_message:
-    interval: 20
-    random: false
+      - "&b&lM&f&lyServer"
+      - "&f&lM&b&ly&f&lServer"
+      - "&f&lMy&b&lS&f&lerver"
+      - "&f&lMyS&b&le&f&lrver"
+      - "&f&lMySe&b&lr&f&lver"
+      - "&f&lMyServ&b&le&f&lr"
+      - "&f&lMyServe&b&lr"
+      - "&f&lMyServer"
+  
+  # Clock animation
+  clock:
+    interval: 120
     frames:
-      - "&eWelcome to the server!"
-      - "&eW&6elcome to the server!"
-      - "&eWe&6lcome to the server!"
-      # ... more frames
+      - "🕐"
+      - "🕑"
+      - "🕒"
+      - "🕓"
+      - "🕔"
+      - "🕕"
+      - "🕖"
+      - "🕗"
+      - "🕘"
+      - "🕙"
+      - "🕚"
+      - "🕛"
 ```
 
-## Legacy TOML Animation Format (Deprecated)
+## 🎨 Animation Techniques
 
-```toml
-[animations]
-[animations.server_name]
-interval = 10
-random = false
-frames = [
-  "&c&lY&6&lO&e&lU&a&lR &b&lS&d&lE&5&lR&c&lV&6&lE&e&lR",
-  "&6&lY&e&lO&a&lU&b&lR &d&lS&5&lE&c&lR&6&lV&e&lE&a&lR",
-  "&e&lY&a&lO&b&lU&d&lR &5&lS&c&lE&6&lR&e&lV&a&lE&b&lR",
-  "&a&lY&b&lO&d&lU&5&lR &c&lS&6&lE&e&lR&a&lV&b&lE&d&lR",
-  "&b&lY&d&lO&5&lU&c&lR &6&lS&e&lE&a&lR&b&lV&d&lE&5&lR",
-  "&d&lY&5&lO&c&lU&6&lR &e&lS&a&lE&b&lR&d&lV&5&lE&c&lR"
-]
+### Color Gradients
+Create smooth color transitions:
+```yaml
+gradient_blue:
+  interval: 40
+  frames:
+    - "&#0066CC"
+    - "&#1A75D6" 
+    - "&#3384E0"
+    - "&#4D93EA"
+    - "&#66A2F4"
+    - "&#80B1FE"
+    - "&#99C0FF"
 ```
 
-## Animation Properties
+### Text Effects
+Various text animation styles:
+```yaml
+# Typewriter effect
+typing:
+  interval: 80
+  frames:
+    - "H"
+    - "He"
+    - "Hel"
+    - "Hell"
+    - "Hello"
 
-- **interval**: Time in ticks between frame changes (20 ticks = 1 second)
-- **random**: Whether frames should be displayed in random order
-- **frames**: List of text frames, each can contain formatting codes and placeholders
+# Wave effect  
+wave:
+  interval: 60
+  frames:
+    - "Hello"
+    - "HEllo"
+    - "HeLLo"
+    - "HellO"
+    - "Hello"
 
-## Animation Types
-
-### Linear Animations
-
-The default animation type, frames are displayed in sequence:
-
-```json
-{
-  "animations": {
-    "loading": {
-      "interval": 5,
-      "frames": [
-        "&eLOADING.",
-        "&eLOADING..",
-        "&eLOADING...",
-        "&eLOADING...."
-      ]
-    }
-  }
-}
+# Blinking
+blink:
+  interval: 500
+  frames:
+    - "&aTEXT"
+    - "&f    "
 ```
 
-### Random Animations
-
-Frames are displayed in random order:
-
-```json
-{
-  "animations": {
-    "tips": {
-      "interval": 200,
-      "random": true,
-      "frames": [
-        "&aTip: Use /help to see available commands",
-        "&aTip: Join our Discord server for support",
-        "&aTip: Check out our website for server rules",
-        "&aTip: Use /home to teleport to your home"
-      ]
-    }
-  }
-}
+### Loading Animations
+```yaml
+loading:
+  interval: 150
+  frames:
+    - "&7Loading"
+    - "&7Loading."
+    - "&7Loading.."
+    - "&7Loading..."
+    
+dots:
+  interval: 200
+  frames:
+    - "&a●&7●●"
+    - "&7●&a●&7●"  
+    - "&7●●&a●"
 ```
 
-### Placeholder Support
+## 🔧 Using Animations
 
-Animations support placeholders in each frame:
-
-```json
-{
-  "animations": {
-    "player_info": {
-      "interval": 60,
-      "frames": [
-        "&ePlayer: &b{player} &7| &eBalance: &a{balance}",
-        "&eServer TPS: &b{tps} &7| &ePlayers: &a{online_players}/{max_players}"
-      ]
-    }
-  }
-}
+### In Tablist Templates
+```yaml
+templates:
+  headers:
+    - "&6&l✦ &b&lNeoEssentials Server &6&l✦"
+    - "<anim:welcome>"
+    - "&a%player%&e! <anim:server_name>"
+    - "&eOnline: &a%online%&e/&a%max% <anim:pulse>"
+  
+  footers:
+    - "&eBalance: &a%balance% coins <anim:dots>"
+    - "<anim:rainbow> Welcome to our server! <anim:rainbow>"
+    - "&eServer TPS: &a%tps% <anim:clock>"
 ```
 
-## Using Animations
+### Placeholder Formats
+Both formats are supported:
+- `<anim:name>` - Modern format (recommended)
+- `{animation:name}` - Legacy format
 
-### In Tablist Headers/Footers
-
-Reference animations in your tablist configuration:
-
-```toml
-[tablist]
-useHeader = true
-useFooter = true
-headerAnimation = "server_name"
-footerAnimation = "player_info"
+### Multiple Animations
+You can use as many animations as needed:
+```yaml
+- "<anim:welcome> &a%player% <anim:pulse> Online: <anim:counter> <anim:clock>"
 ```
 
-### In Boss Bars
+## 📊 Performance Considerations
 
-```toml
-[bossbar]
-enabled = true
-useAnimation = true
-animation = "loading"
-color = "RED"
-style = "SOLID"
-visible = true
+### Optimization Tips
+
+1. **Choose appropriate intervals**:
+   - Fast effects: 10-50ms for smooth visuals
+   - Normal animations: 50-150ms for good balance
+   - Slow effects: 200-500ms for subtle changes
+
+2. **Frame count guidelines**:
+   - Simple effects: 2-5 frames
+   - Complex animations: 5-15 frames
+   - Detailed sequences: 10-30 frames
+
+3. **Server performance**:
+   - Monitor TPS when using many animations
+   - Reduce update frequency if needed
+   - Limit simultaneous animations per player
+
+### Performance Monitoring
+```yaml
+# Debug settings in general.toml
+debug_mode = true
+tablist_debug = true
+animation_debug = true
 ```
 
-### In Commands
+## 🎯 Animation Ideas
 
-Some commands support animations:
-
-```
-/broadcast animate:welcome_message
-/title @a title animate:server_name
-```
-
-### In Templates
-
-You can reference animations within templates:
-
-```json
-{
-  "templates": {
-    "welcome_screen": {
-      "lines": [
-        "{anim:server_name}",
-        "&eWelcome, &b{player}&e!",
-        "{anim:welcome_message}"
-      ]
-    }
-  }
-}
+### Server Branding
+```yaml
+server_logo:
+  interval: 100
+  frames:
+    - "&6▄&e▄ &6&lMYSERVER &e▄&6▄"
+    - "&e▄&6▄ &e&lMYSERVER &6▄&e▄"
 ```
 
-## Advanced Animation Features
+### Status Indicators
+```yaml
+online_status:
+  interval: 800
+  frames:
+    - "&a● &fOnline"
+    - "&2● &fOnline"
 
-### Multi-Line Animations
-
-Each frame can contain multiple lines:
-
-```json
-{
-  "animations": {
-    "banner": {
-      "interval": 40,
-      "frames": [
-        "&6&l=====================\n&e&lWELCOME TO THE SERVER\n&6&l=====================",
-        "&e&l=====================\n&6&lWELCOME TO THE SERVER\n&e&l=====================",
-        "&6&l=====================\n&e&lWELCOME TO THE SERVER\n&6&l====================="
-      ]
-    }
-  }
-}
+tps_indicator:
+  interval: 50
+  frames:
+    - "&a▁▂▃▄▅▆▇█"
+    - "&a▂▃▄▅▆▇█▁"
+    - "&a▃▄▅▆▇█▁▂"
 ```
 
-### Sequential Sets
+### Seasonal Themes
+```yaml
+christmas:
+  interval: 200
+  frames:
+    - "&c🎄 &aChristmas Special &c🎄"
+    - "&a🎄 &cChristmas Special &a🎄"
 
-Create multiple animations that play in sequence:
-
-```json
-{
-  "animationSets": {
-    "server_intro": {
-      "animations": ["welcome", "server_info", "rules"],
-      "repeat": false,
-      "interval": 100
-    }
-  }
-}
+halloween:
+  interval: 300
+  frames:
+    - "&6🎃 &8Spooky Server &6🎃"
+    - "&8🎃 &6Spooky Server &8🎃"
 ```
 
-### Dynamic Frame Generation
+## 🛠️ Commands
 
-Some animations can be generated dynamically:
+### Animation Commands
+- `/tablist test <animation>` - Test a specific animation
+- `/tablist animations` - List all available animations
+- `/tablist reload` - Reload animation configurations
 
-```json
-{
-  "animations": {
-    "progress_bar": {
-      "type": "progress",
-      "total": 10,
-      "filled": "&a█",
-      "empty": "&7█",
-      "format": "Loading: {bar} {percent}%",
-      "interval": 10
-    }
-  }
-}
-```
-
-### Color Cycle Animations
-
-Automatically cycle through colors:
-
-```json
-{
-  "animations": {
-    "rainbow_title": {
-      "type": "color_cycle",
-      "text": "Welcome to the Server",
-      "colors": ["&c", "&6", "&e", "&a", "&b", "&d"],
-      "interval": 5,
-      "bold": true
-    }
-  }
-}
-```
-
-## Animation Management Commands
-
-NeoEssentials provides commands for managing animations:
-
-```
-/neoessentials:animation list
-/neoessentials:animation view <name>
-/neoessentials:animation reload
-/neoessentials:animation test <name>
-```
-
-## Performance Considerations
-
-- Keep animation intervals reasonable (5+ ticks)
-- Avoid excessive animations running simultaneously
-- Consider disabling animations for players with low-end devices
-- Use the performance settings in `config/neoessentials/config.toml`:
-
-```toml
-[performance]
-maxConcurrentAnimations = 5
-disableAnimationsInHighLoad = true
-optimizeAnimationUpdates = true
-```
-
-## Creating Effective Animations
-
-### Tips for Good Animations
-
-1. **Keep It Simple**: Avoid overly complex animations that might be distracting
-2. **Appropriate Timing**: Use appropriate intervals (5-20 ticks for smooth animations, longer for informational text)
-3. **Consistent Style**: Maintain consistent colors and formatting styles
-4. **Optimize Frame Count**: Use just enough frames to create the desired effect
-5. **Test Performance**: Ensure animations don't impact server performance
-6. **Consider All Players**: Make animations accessible to all players including those with accessibility needs
-
-### Example Animation Types
-
-#### Typewriter Effect
-
-```json
-{
-  "animations": {
-    "typewriter": {
-      "interval": 5,
-      "frames": [
-        "&eW",
-        "&eWe",
-        "&eWel",
-        "&eWelc",
-        "&eWelco",
-        "&eWelcom",
-        "&eWelcome",
-        "&eWelcome!",
-        "&eWelcome!"
-      ]
-    }
-  }
-}
-```
-
-#### Fading Colors
-
-```json
-{
-  "animations": {
-    "fade": {
-      "interval": 10,
-      "frames": [
-        "&8Welcome to the server!",
-        "&7Welcome to the server!",
-        "&fWelcome to the server!",
-        "&eWelcome to the server!",
-        "&6Welcome to the server!",
-        "&eWelcome to the server!",
-        "&fWelcome to the server!",
-        "&7Welcome to the server!"
-      ]
-    }
-  }
-}
-```
-
-#### Loading Bar
-
-```json
-{
-  "animations": {
-    "loading_bar": {
-      "interval": 5,
-      "frames": [
-        "&8[&a▌&7        &8] &f10%",
-        "&8[&a▌▌&7       &8] &f20%",
-        "&8[&a▌▌▌&7      &8] &f30%",
-        "&8[&a▌▌▌▌&7     &8] &f40%",
-        "&8[&a▌▌▌▌▌&7    &8] &f50%",
-        "&8[&a▌▌▌▌▌▌&7   &8] &f60%",
-        "&8[&a▌▌▌▌▌▌▌&7  &8] &f70%",
-        "&8[&a▌▌▌▌▌▌▌▌&7 &8] &f80%",
-        "&8[&a▌▌▌▌▌▌▌▌▌&7&8] &f90%",
-        "&8[&a▌▌▌▌▌▌▌▌▌▌&8] &f100%"
-      ]
-    }
-  }
-}
-```
-
-## Troubleshooting
+## 🔍 Troubleshooting
 
 ### Common Issues
 
-- **Animation Not Displaying**: Verify the animation name and format
-- **Slow Performance**: Reduce animation complexity or increase intervals
-- **Animation Flickering**: Check for conflicts with other plugins/mods
-- **Text Formatting Issues**: Ensure all color and formatting codes are correct
+**Animation not working:**
+1. Check animation exists in `animations.yml`
+2. Verify syntax: `<anim:name>` or `{animation:name}`
+3. Ensure animations are enabled in settings
+4. Check for YAML syntax errors
 
-### Debug Commands
+**Performance problems:**
+1. Reduce animation intervals (increase delay)
+2. Decrease frame counts
+3. Limit simultaneous animations
+4. Monitor server TPS
 
-For server admins:
+**Colors not displaying:**
+1. Verify hex color format: `&#RRGGBB`
+2. Check client version compatibility
+3. Test with standard color codes first
 
+### Debug Information
+Enable animation debugging:
+```yaml
+# In general.toml
+[debug]
+animation_logging = true
+animation_frame_logging = true
 ```
-/neoessentials:debug animations
-/neoessentials:performance animations
-```
 
-## Additional Resources
+## 🔗 Related Documentation
 
-- [Text Formatting Guide](Text-Formatting)
-- [Placeholders](Placeholders)
-- [JSON Templates Guide](JSON-Templates-Guide)
-- [Custom Templates](Custom-Templates)
-- [NeoEssentials Discord](https://discord.gg/dUGAQF2Mga) for animation support
+- [Tablist System](Tablist-System.md) - Main tablist configuration
+- [Text Formatting](Text-Formatting.md) - Color codes and formatting
+- [Custom Placeholders](Custom-Placeholders.md) - Creating custom placeholders
+- [Performance Optimization](Performance-Optimization.md) - Server optimization
+
+---
+
+*The animation system is designed for maximum flexibility and performance. Experiment with different combinations to create unique server experiences!*
