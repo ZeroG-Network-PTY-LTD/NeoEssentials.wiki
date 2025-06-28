@@ -247,11 +247,11 @@ TablistManager.updateTablist(player);
 
 ## 🔗 Related Documentation
 
-- [Animation System](Animation-System.md) - Detailed animation configuration
-- [Custom Placeholders](Custom-Placeholders.md) - Creating custom placeholders
-- [Text Formatting](Text-Formatting.md) - Advanced formatting options
-- [Performance Optimization](Performance-Optimization.md) - Server optimization tips
+- [Animation System](Animation-System) - Detailed animation configuration
+- [Custom Placeholders](Custom-Placeholders) - Creating custom placeholders
+- [Text Formatting](Text-Formatting) - Advanced formatting options
+- [Performance Optimization](Performance-Optimization) - Server optimization tips
 
 ---
 
-*For more information, see the [NeoEssentials Wiki](Home.md) or join our Discord for support.*
+*For more information, see the [NeoEssentials Wiki](Home) or join our Discord for support.*
