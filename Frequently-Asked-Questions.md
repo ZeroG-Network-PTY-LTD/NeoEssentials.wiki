@@ -1,51 +1,62 @@
 # Frequently Asked Questions
 
-This page answers the most common questions about NeoEssentials.
+Common questions and answers about NeoEssentials v1.0.1.89+ including new animation features.
 
-## General Questions
+## 🎯 General Questions
 
 ### What is NeoEssentials?
-NeoEssentials is a comprehensive server management and quality-of-life mod for Minecraft NeoForge servers. It provides essential commands, utilities, and features to enhance the multiplayer experience.
+NeoEssentials is a comprehensive server enhancement mod for NeoForge that provides essential features including **ultra-smooth tablist animations**, economy systems, teleportation, and advanced server management tools.
 
-### What Minecraft versions are supported?
-NeoEssentials supports Minecraft 1.21.1+ with NeoForge 52.1.1+.
+### What versions are supported?
+- **Minecraft**: 1.21.1+  
+- **NeoForge**: 52.1.1+
+- **Java**: 17+ required
 
-### Is NeoEssentials compatible with Fabric or Forge?
-NeoEssentials is specifically designed for NeoForge. There are no plans for Fabric or legacy Forge versions.
+### Is NeoEssentials compatible with other mods?
+Yes! NeoEssentials is designed to work alongside most popular mods including:
+- **LuckPerms** (permissions)
+- **FTB Ranks** (permissions)  
+- **TAB** (can replace or enhance)
+- **PlaceholderAPI** mods
 
-### Is NeoEssentials free to use?
-Yes, NeoEssentials is completely free and open source under the MIT license.
+### Where can I download it?
+- [**CurseForge**](https://www.curseforge.com/minecraft/mc-mods/neoessentials) - Stable releases
+- [**Modrinth**](https://modrinth.com/mod/neoessentials) - Alternative platform
+- [**GitHub**](https://github.com/ZeroG-Network/NeoEssentials/releases) - Latest builds
 
-### Where can I download NeoEssentials?
-You can download NeoEssentials from:
-- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/neoessentials)
-- [Modrinth](https://modrinth.com/mod/neoessentials)
-- [GitHub Releases](https://github.com/ZeroG-Network/NeoEssentials/releases)
+## 🎨 Animation & Tablist Questions (NEW)
 
-## Features & Configuration
+### Can I use multiple animations simultaneously?
+**YES!** v1.0.1.89+ supports unlimited `<anim:name>` placeholders in the same tablist:
+```yaml
+headers:
+  - "<anim:welcome> &a%player% <anim:pulse> Online: <anim:counter>"
+```
 
-### What features does NeoEssentials include?
-NeoEssentials includes:
-- Enhanced Tablist System
-- Home & Warp System
-- Economy System
-- Kit System
-- Moderation Tools
-- Permission Integration
-- And many more utilities
+### How smooth are the animations?
+**Ultra-smooth!** Animations update every **25ms** (40 FPS) for professional quality, while maintaining excellent server performance.
 
-### How do I configure NeoEssentials?
-Configuration files are located in:
-- `config/neoessentials/` - TOML config files for basic settings
-- `neoessentials/` - JSON/YML files for templates and animations
+### What's the three-tier update system?
+NeoEssentials uses separate update intervals for optimal performance:
+- **Animations**: 25ms (ultra-smooth frames)
+- **Placeholders**: 250ms (dynamic data)  
+- **Templates**: 3000ms (variety rotation)
 
-See the [Configuration Guide](Configuration-Guide) for detailed information.
+### Can I create custom animations?
+Absolutely! Create custom animations in `animations.yml`:
+```yaml
+my_animation:
+  interval: 50
+  frames:
+    - "&aFrame 1"  
+    - "&bFrame 2"
+    - "&cFrame 3"
+```
 
-### Does NeoEssentials support custom placeholders?
-Yes, NeoEssentials supports custom placeholders through its API. See the [Custom Placeholders](Custom-Placeholders) guide for more information.
+### Do animations impact server performance?
+**Minimal impact!** The system is optimized for 100+ concurrent players with multiple animations running simultaneously.
 
-### Can I customize the tablist?
-Yes, the tablist is highly customizable with JSON or YML templates. You can add custom headers, footers, animations, and boss bars. See the [JSON Templates Guide](JSON-Templates-Guide) for details.
+## ⚙️ Configuration Questions
 
 ## Commands & Permissions
 
