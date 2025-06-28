@@ -1,5 +1,3 @@
-# Configuration Guide
-
 Complete guide to configuring NeoEssentials v1.0.1.89+ with the latest features including ultra-smooth animations and advanced tablist customization.
 
 ## 📁 Configuration Structure
