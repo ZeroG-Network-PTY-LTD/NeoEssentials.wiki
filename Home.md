@@ -26,7 +26,6 @@ Welcome to the official NeoEssentials wiki! NeoEssentials is a comprehensive ser
 * [**Tablist System**](Tablist-System) - Advanced tablist with animations and group templates
 * [**Animation System**](Animation-System) - Ultra-smooth 25ms animations with unlimited placeholders
 * [**🏦 Economy System**](Economy-System) - **NEW!** Complete multi-currency economy with banking, loans, shops & auctions
-  * [💡 Economy Quick Reference](Economy-Quick-Reference) - Commands, rates, and common operations
 * [Home System](Home-System) - Multiple home teleportation
 * [Warp System](Warp-System) - Public and private warp points
 * [Kit System](Kit-System) - Customizable item packages with cooldowns
