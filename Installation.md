@@ -5,10 +5,8 @@ This guide will walk you through installing and setting up NeoEssentials on your
 ## 📋 Requirements
 
 ### Server Requirements
-- **Minecraft Version**: 1.21.3
-- **Mod Loader**: NeoForge 21.3.53 or higher
-- **Java Version**: Java 21 or higher
-- **RAM**: Minimum 2GB allocated to server
+- **Minecraft Version**: 1.21.1
+- **Mod Loader**: NeoForge 21.1.100 or higher
 
 ### Supported Platforms
 - Windows Server
@@ -281,6 +279,6 @@ chmod -R 755 neoessentials/
 
 ---
 
-**Next Steps**: [Configuration Guide](Configuration.md) | [Quick Start](Quick-Start.md)
+**Next Steps**: [Configuration Guide](Configuration) | [Quick Start](Quick-Start)
 
 *Last Updated: August 3, 2025*
