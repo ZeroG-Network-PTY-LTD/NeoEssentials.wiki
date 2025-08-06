@@ -6,36 +6,36 @@ Welcome to the comprehensive documentation for **NeoEssentials** - a modern Mine
 
 ### 📚 Getting Started
 - [Installation Guide](Installation) - How to install and set up NeoEssentials
-- [Quick Start](Quick-Start.md) - Get up and running in 5 minutes
-- [Features Overview](Features.md) - Complete overview of all available features
-- [Configuration](Configuration.md) - Complete configuration guide
-- [Permissions](Permissions.md) - Permission system documentation
+- [Quick Start](Quick-Start) - Get up and running in 5 minutes
+- [Features Overview](Features) - Complete overview of all available features
+- [Configuration](Configuration) - Complete configuration guide
+- [Permissions](Permissions) - Permission system documentation
 
 ### 🎮 Commands & Features
-- [Essential Commands](Essential-Commands.md) - Core utility commands
-- [Teleportation System](Teleportation.md) - Home, warp, and teleport commands
-- [Player Management](Player-Management.md) - Moderation and player tools
-- [Server Administration](Server-Administration.md) - Admin utilities
-- [Economy System](Economy.md) - Currency and transaction management
+- [Essential Commands](Essential-Commands) - Core utility commands
+- [Teleportation System](Teleportation) - Home, warp, and teleport commands
+- [Player Management](Player-Management) - Moderation and player tools
+- [Server Administration](Server-Administration) - Admin utilities
+- [Economy System](Economy) - Currency and transaction management
 
 ### 🛠️ Advanced Features
-- [Enhanced Bossbar System](Bossbar.md) - Multi-bossbar management with themes
-- [Enhanced Tablist & Scoreboard](Tablist-Scoreboard.md) - Dynamic player lists and scoreboards
-- [Enhanced Placeholder System](Placeholders.md) - 50+ placeholders with animations
-- [Notification System](Notifications.md) - Multi-channel notifications
-- [Language System](Language.md) - Multi-language support
-- [Security Features](Security.md) - Server security and monitoring
+- [Enhanced Bossbar System](Bossbar) - Multi-bossbar management with themes
+- [Enhanced Tablist & Scoreboard](Tablist-Scoreboard) - Dynamic player lists and scoreboards
+- [Enhanced Placeholder System](Placeholders) - 50+ placeholders with animations
+- [Notification System](Notifications) - Multi-channel notifications
+- [Language System](Language) - Multi-language support
+- [Security Features](Security) - Server security and monitoring
 
 ### 🔧 Technical Documentation
-- [API Reference](API.md) - Developer API documentation
-- [Events System](Events.md) - Custom event handling
-- [Data Storage](Storage.md) - Player data and configuration
-- [Performance](Performance.md) - Optimization and monitoring
+- [API Reference](API) - Developer API documentation
+- [Events System](Events) - Custom event handling
+- [Data Storage](Storage) - Player data and configuration
+- [Performance](Performance) - Optimization and monitoring
 
 ### 🎨 Customization
-- [GUI System](GUI-System.md) - Advanced config-based user interfaces
-- [Themes and Styling](Themes.md) - Visual customization
-- [Custom Commands](Custom-Commands.md) - Creating custom commands
+- [GUI System](GUI-System) - Advanced config-based user interfaces
+- [Themes and Styling](Themes) - Visual customization
+- [Custom Commands](Custom-Commands) - Creating custom commands
 
 ## 📊 Current Implementation Status
 
@@ -92,10 +92,10 @@ Welcome to the comprehensive documentation for **NeoEssentials** - a modern Mine
 
 ## 🚀 Getting Started
 
-1. **[Install NeoEssentials](Installation.md)** - Download and install the mod
-2. **[Configure Settings](Configuration.md)** - Set up your server preferences
-3. **[Set Permissions](Permissions.md)** - Configure player access levels
-4. **[Learn Commands](Essential-Commands.md)** - Master the essential commands
+1. **[Install NeoEssentials](Installation)** - Download and install the mod
+2. **[Configure Settings](Configuration)** - Set up your server preferences
+3. **[Set Permissions](Permissions)** - Configure player access levels
+4. **[Learn Commands](Essential-Commands)** - Master the essential commands
 
 ## 🤝 Community & Support
 
