@@ -5,7 +5,7 @@ Welcome to the comprehensive documentation for **NeoEssentials** - a modern Mine
 ## 🏠 Quick Navigation
 
 ### 📚 Getting Started
-- [Installation Guide](Installation.md) - How to install and set up NeoEssentials
+- [Installation Guide](Installation) - How to install and set up NeoEssentials
 - [Quick Start](Quick-Start.md) - Get up and running in 5 minutes
 - [Features Overview](Features.md) - Complete overview of all available features
 - [Configuration](Configuration.md) - Complete configuration guide
