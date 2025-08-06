@@ -594,13 +594,13 @@ For troubleshooting:
 
 Once you have the basics working:
 
-1. **[GUI System](GUI-System.md)**: Complete GUI customization and configuration
-2. **[Essential Commands](Essential-Commands.md)**: Learn all available commands
-3. **[Configuration](Configuration.md)**: Detailed configuration options
-4. **[Permissions](Permissions.md)**: Advanced permission management
-5. **[Bossbar System](Bossbar.md)**: Create advanced bossbar displays
-6. **[Security Features](Security.md)**: Set up comprehensive server protection
-7. **[Teleportation](Teleportation.md)**: Advanced teleportation features
+1. **[GUI System](GUI-System)**: Complete GUI customization and configuration
+2. **[Essential Commands](Essential-Commands)**: Learn all available commands
+3. **[Configuration](Configuration)**: Detailed configuration options
+4. **[Permissions](Permissions)**: Advanced permission management
+5. **[Bossbar System](Bossbar)**: Create advanced bossbar displays
+6. **[Security Features](Security)**: Set up comprehensive server protection
+7. **[Teleportation](Teleportation)**: Advanced teleportation features
 
 ### Customize for Your Server
 
@@ -621,6 +621,6 @@ Once you have the basics working:
 
 **Congratulations!** 🎉 You now have NeoEssentials running on your server. Your players can enjoy essential commands, teleportation, and enhanced server features while you benefit from comprehensive administration tools and security features.
 
-**Related Documentation**: [Installation](Installation.md) | [Essential Commands](Essential-Commands.md) | [Configuration](Configuration.md)
+**Related Documentation**: [Installation](Installation) | [Essential Commands](Essential-Commands) | [Configuration](Configuration)
 
 *Last Updated: August 3, 2025*
