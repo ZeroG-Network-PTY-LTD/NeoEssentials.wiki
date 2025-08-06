@@ -2,18 +2,6 @@
 
 This guide will walk you through installing and setting up NeoEssentials on your Minecraft server.
 
-## 📋 Requirements
-
-### Server Requirements
-- **Minecraft Version**: 1.21.1
-- **Mod Loader**: NeoForge 21.1.100 or higher
-
-### Supported Platforms
-- Windows Server
-- Linux Server
-- macOS Server
-- Any platform supporting Java 21+
-
 ## 📦 Download
 
 ### Official Releases
