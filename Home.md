@@ -117,6 +117,4 @@ NeoEssentials is released under the MIT License. See the [LICENSE](../LICENSE) f
 
 ---
 
-**Version**: 1.0.2 | **Minecraft**: 1.21.3 | **NeoForge**: 21.3.53+
-
 *Last Updated: August 3, 2025*
