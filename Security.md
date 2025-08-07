@@ -1,573 +1,752 @@
-# Performance
+# Security Features
 
-NeoEssentials is designed with performance in mind, offering comprehensive monitoring, optimization tools, and configuration options to ensure your server runs smoothly even under heavy load.
+NeoEssentials includes a comprehensive security framework designed to protect servers from abuse, griefing, and unauthorized access. The system provides real-time monitoring, automated response, and detailed logging capabilities.
 
-## 📊 Performance Monitoring
+## 🔐 Overview
 
-### Real-time Performance Metrics
-Monitor server performance with detailed metrics:
+The security system provides:
+- **Real-time threat detection** with automated responses
+- **Advanced logging** with detailed audit trails
+- **Rate limiting** to prevent command spam and abuse
+- **Player behavior monitoring** with automatic flagging
+- **Anti-grief protection** with rollback capabilities
+- **Suspicious activity detection** using AI-powered analysis
+- **Integration with external security systems**
+- **Customizable security policies** for different server types
 
-```bash
-/performance                    # Open performance dashboard
-/tps                           # Current TPS information
-/lag                           # Lag analysis and reporting
-/memory                        # Memory usage statistics
-/cpu                           # CPU usage information
-/entities                      # Entity count per world
-```
+## 🛡️ Threat Detection
 
-### Performance Dashboard
-The performance dashboard provides real-time monitoring:
+### Real-time Monitoring
 
-**Key Metrics:**
-- **TPS (Ticks Per Second)** - Server performance indicator (target: 20 TPS)
-- **Memory Usage** - RAM consumption and allocation
-- **CPU Usage** - Processor utilization percentage
-- **Entity Count** - Living entities causing server load
-- **Chunk Loading** - Active chunks and loading statistics
-- **Player Count** - Current and maximum player counts
+The security system continuously monitors:
 
-### Performance Alerts
-Automatic alerts when performance issues are detected:
+#### Command Abuse Detection
+- **Rapid command execution**: Detects spam and automation
+- **Unusual command patterns**: Identifies suspicious behavior
+- **Resource-intensive commands**: Monitors performance impact
+- **Permission violations**: Tracks unauthorized access attempts
+
+#### Movement Analysis
+- **Speed hacking detection**: Impossible movement speeds
+- **Flight detection**: Unauthorized flying in survival mode
+- **Teleportation anomalies**: Suspicious location changes
+- **NoClip detection**: Movement through solid blocks
+
+#### Chat Monitoring
+- **Spam detection**: Repeated or rapid messages
+- **Inappropriate content**: Configurable word filters
+- **Social engineering**: Attempts to trick players
+- **Information disclosure**: Sharing sensitive data
+
+#### Block Interaction Monitoring
+- **Grief pattern detection**: Large-scale destruction
+- **Rapid building**: Potential WorldEdit abuse
+- **Suspicious mining**: X-ray behavior patterns
+- **Container access**: Unauthorized chest opening
+
+### Detection Configuration
 
 ```toml
-[performance.alerts]
-# Enable performance monitoring
+[security.detection]
+# Enable real-time threat detection
 enabled = true
 
-# TPS warning threshold
-tpsWarning = 18.0
-tpsCritical = 15.0
-
-# Memory warning threshold (percentage)
-memoryWarning = 80
-memoryCritical = 90
-
-# CPU warning threshold (percentage)
-cpuWarning = 80
-cpuCritical = 90
-
-# Entity count warning
-entityWarning = 500
-entityCritical = 1000
-
-# Alert methods
-alertMethods = ["console", "discord", "email"]
-```
-
-## ⚡ Performance Optimization
-
-### NeoEssentials Optimizations
-Built-in optimizations in NeoEssentials:
-
-#### Async Processing
-```toml
-[performance.async]
-# Enable asynchronous processing
-enabled = true
-
-# Player data operations
-playerDataAsync = true
-
-# Database operations
-databaseAsync = true
-
-# File I/O operations
-fileIOAsync = true
-
-# Notification processing
-notificationAsync = true
-
-# Thread pool configuration
-coreThreads = 4
-maxThreads = 16
-queueSize = 1000
-```
-
-#### Caching System
-```toml
-[performance.cache]
-# Enable intelligent caching
-enabled = true
-
-# Cache sizes (entries)
-playerDataCache = 1000
-configCache = 100
-languageCache = 50
-permissionCache = 500
-
-# Cache expiration (seconds)
-playerDataTTL = 1800  # 30 minutes
-configTTL = 3600      # 1 hour
-languageTTL = 7200    # 2 hours
-permissionTTL = 900   # 15 minutes
-
-# Cache cleanup interval (seconds)
-cleanupInterval = 300
-```
-
-#### Batch Operations
-```toml
-[performance.batching]
-# Enable batch processing
-enabled = true
-
-# Batch sizes
-databaseBatch = 100
-fileBatch = 50
-notificationBatch = 25
-
-# Batch timeouts (milliseconds)
-batchTimeout = 5000
-maxWaitTime = 10000
-
-# Auto-flush on shutdown
-flushOnShutdown = true
-```
-
-### Server Optimization Commands
-Optimize server performance with commands:
-
-```bash
-/optimize entities              # Remove unnecessary entities
-/optimize chunks                # Unload unused chunks
-/optimize memory                # Force garbage collection
-/optimize database              # Optimize database tables
-/optimize cache                 # Clear and rebuild caches
-```
-
-### Performance Profiles
-Pre-configured performance profiles:
-
-```bash
-/performance profile <name>     # Apply performance profile
-/performance profile list       # List available profiles
-/performance profile create <name> # Create custom profile
-```
-
-**Available Profiles:**
-- **Default** - Balanced performance and features
-- **High Performance** - Maximum performance, reduced features
-- **Low Resource** - Minimal resource usage
-- **Large Server** - Optimized for 100+ players
-- **Creative** - Optimized for creative mode servers
-
-## 🔧 Configuration Optimization
-
-### Feature Optimization
-Optimize individual features for performance:
-
-```toml
-[features.optimization]
-# Essential commands optimization
-essentialCommands = {
-  cacheResults = true,
-  asyncExecution = true,
-  rateLimiting = true
-}
-
-# GUI system optimization
-guiSystem = {
-  cacheGUIs = true,
-  asyncLoading = true,
-  lazyLoading = true,
-  maxConcurrentGUIs = 50
-}
-
-# Teleportation optimization
-teleportation = {
-  cacheLocations = true,
-  asyncTeleport = true,
-  chunkPreloading = true,
-  safetyChecks = "fast"
-}
-
-# Security optimization
-security = {
-  batchProcessing = true,
-  asyncAnalysis = true,
-  cacheResults = true,
-  scanInterval = 60
-}
-```
-
-### Database Optimization
-Optimize database performance:
-
-```toml
-[database.optimization]
-# Connection pooling
-connectionPool = {
-  minConnections = 5,
-  maxConnections = 20,
-  idleTimeout = 300,
-  maxLifetime = 1800
-}
-
-# Query optimization
-queries = {
-  preparedStatements = true,
-  batchUpdates = true,
-  cacheQueries = true,
-  queryTimeout = 30
-}
-
-# Index optimization
-indexes = {
-  autoOptimize = true,
-  analyzeFrequency = "weekly",
-  rebuildThreshold = 0.1
-}
-```
-
-### Memory Management
-Optimize memory usage:
-
-```toml
-[memory.optimization]
-# Garbage collection tuning
-gc = {
-  algorithm = "G1GC",
-  heapSize = "4G",
-  newRatio = 3,
-  survivorRatio = 8
-}
-
-# Memory pools
-pools = {
-  playerData = "128MB",
-  cache = "256MB",
-  temporary = "64MB"
-}
-
-# Memory monitoring
-monitoring = {
-  enabled = true,
-  alertThreshold = 85,
-  gcLogging = false
-}
-```
-
-## 📈 Performance Analysis
-
-### Lag Analysis
-Identify and resolve lag sources:
-
-```bash
-/lag analyze                    # Analyze current lag sources
-/lag history                    # Historical lag data
-/lag sources                    # Top lag-causing factors
-/lag entities                   # Entity-related lag
-/lag plugins                    # Plugin performance impact
-```
-
-**Lag Analysis Report:**
-```
-=== Lag Analysis Report ===
-Current TPS: 17.2 (Target: 20.0)
-Primary Lag Sources:
-1. Entity Processing (35% impact)
-   - Too many mobs in world_nether
-   - Recommendation: Reduce mob spawn rates
-   
-2. Chunk Loading (25% impact)
-   - Players exploring new chunks rapidly
-   - Recommendation: Implement chunk preloading
-   
-3. Database Queries (20% impact)
-   - Slow player data queries
-   - Recommendation: Add database indexes
-```
-
-### Performance Profiling
-Detailed performance profiling:
-
-```bash
-/profile start [duration]       # Start performance profiling
-/profile stop                   # Stop profiling
-/profile report                 # Generate profiling report
-/profile export                 # Export profiling data
-```
-
-### Performance Benchmarks
-Benchmark server components:
-
-```bash
-/benchmark cpu                  # CPU benchmark
-/benchmark memory               # Memory benchmark
-/benchmark disk                 # Disk I/O benchmark
-/benchmark network              # Network benchmark
-/benchmark database             # Database benchmark
-```
-
-## 🚀 Advanced Performance Features
-
-### Load Balancing
-Distribute load across multiple threads:
-
-```toml
-[performance.loadBalancing]
-# Enable load balancing
-enabled = true
-
-# Load balancing strategy
-strategy = "round_robin"  # round_robin, least_loaded, random
-
-# Thread allocation
-playerThreads = 4
-databaseThreads = 2
-fileIOThreads = 2
-networkThreads = 2
-
-# Load monitoring
-monitorLoad = true
-rebalanceInterval = 300
-```
-
-### Resource Limiting
-Prevent resource exhaustion:
-
-```toml
-[performance.limits]
-# Player-specific limits
-player = {
-  maxCommandsPerSecond = 5,
-  maxGUIInteractionsPerSecond = 10,
-  maxTeleportsPerMinute = 3,
-  maxChatMessagesPerSecond = 2
-}
-
-# Server-wide limits
-server = {
-  maxConcurrentTeleports = 20,
-  maxConcurrentGUIUsers = 100,
-  maxDatabaseConnections = 50,
-  maxFileOperations = 100
-}
-```
-
-### Auto-scaling
-Automatically adjust performance based on load:
-
-```toml
-[performance.autoscaling]
-# Enable auto-scaling
-enabled = true
-
-# Scaling triggers
-triggers = {
-  highCPU = 80,
-  highMemory = 85,
-  lowTPS = 18,
-  highPlayerCount = 80
-}
-
-# Scaling actions
-actions = {
-  reduceCacheSize = true,
-  increaseThreads = true,
-  disableNonEssential = true,
-  enableFastMode = true
-}
-
-# Scaling cooldown (seconds)
-cooldown = 300
-```
-
-## 📊 Performance Reporting
-
-### Automated Reports
-Generate regular performance reports:
-
-```toml
-[performance.reporting]
-# Enable automated reporting
-enabled = true
-
-# Report schedule
-schedule = "0 6 * * *"  # Daily at 6 AM
-
-# Report types
-reports = ["daily", "weekly", "monthly"]
-
-# Report delivery
-delivery = {
-  console = true,
-  file = true,
-  discord = false,
-  email = false
-}
-
-# Report retention
-retentionDays = 30
-```
-
-### Performance Metrics Export
-Export performance data for analysis:
-
-```bash
-/performance export json        # Export as JSON
-/performance export csv         # Export as CSV
-/performance export grafana     # Export for Grafana
-/performance export prometheus  # Export for Prometheus
-```
-
-## 🔍 Performance Troubleshooting
-
-### Common Performance Issues
-
-#### Low TPS (Ticks Per Second)
-**Symptoms:** Server feels laggy, slow response times
-**Causes:**
-- Too many entities
-- Excessive chunk loading
-- Plugin conflicts
-- Database bottlenecks
-- Memory leaks
-
-**Solutions:**
-```bash
-/optimize entities              # Remove excess entities
-/lag analyze                    # Identify lag sources
-/performance profile high       # Apply high-performance profile
-/gc                            # Force garbage collection
-```
-
-#### High Memory Usage
-**Symptoms:** Out of memory errors, frequent GC
-**Causes:**
-- Memory leaks
-- Large cache sizes
-- Too many loaded chunks
-- Plugin memory issues
-
-**Solutions:**
-```bash
-/memory analyze                 # Analyze memory usage
-/cache clear                    # Clear caches
-/optimize memory                # Force garbage collection
-/performance profile low        # Apply low-resource profile
-```
-
-#### Database Performance Issues
-**Symptoms:** Slow player data loading, query timeouts
-**Causes:**
-- Missing database indexes
-- Too many concurrent connections
-- Slow queries
-- Database server issues
-
-**Solutions:**
-```bash
-/database optimize              # Optimize database
-/database analyze               # Analyze performance
-/performance cache increase     # Increase caching
-```
-
-### Debug Commands
-```bash
-/debug performance              # Performance debugging
-/debug memory                   # Memory debugging
-/debug threads                  # Thread debugging
-/debug database                 # Database debugging
-```
-
-## ⚙️ Performance Configuration Best Practices
-
-### JVM Optimization
-Recommended JVM flags for optimal performance:
-
-```bash
-# For servers with 4GB+ RAM
--Xms4G -Xmx4G
--XX:+UseG1GC
--XX:G1HeapRegionSize=32M
--XX:+UnlockExperimentalVMOptions
--XX:+DisableExplicitGC
--XX:+AlwaysPreTouch
--XX:G1NewSizePercent=20
--XX:G1ReservePercent=20
--XX:MaxGCPauseMillis=50
--XX:G1HeapWastePercent=5
--XX:G1MixedGCCountTarget=4
--XX:InitiatingHeapOccupancyPercent=15
--XX:G1MixedGCLiveThresholdPercent=90
--XX:G1RSetUpdatingPauseTimePercent=5
--XX:SurvivorRatio=32
--XX:+PerfDisableSharedMem
--XX:MaxTenuringThreshold=1
-```
-
-### NeoEssentials Configuration
-Optimal NeoEssentials settings for performance:
-
-```toml
-[performance]
-# Core performance settings
-asyncProcessing = true
-cacheEnabled = true
-batchOperations = true
-
-# Feature-specific optimizations
-[features]
-security.asyncProcessing = true
-teleportation.cacheLocations = true
-gui.lazyLoading = true
-economy.batchTransactions = true
-
-# Resource limits
-[limits]
-maxPlayerDataCacheSize = 1000
-maxConcurrentTeleports = 20
-maxDatabaseConnections = 15
-```
-
-## 📚 Performance Monitoring Tools
-
-### Built-in Tools
-NeoEssentials includes comprehensive monitoring:
-
-- **Real-time TPS monitoring**
-- **Memory usage tracking**
-- **CPU usage monitoring**
-- **Entity count tracking**
-- **Database performance metrics**
-- **Cache hit/miss ratios**
-
-### External Integration
-Integrate with external monitoring tools:
-
-```toml
-[monitoring.external]
-# Prometheus metrics
-prometheus = {
-  enabled = true,
-  port = 9090,
-  endpoint = "/metrics"
-}
-
-# Grafana dashboards
-grafana = {
-  enabled = true,
-  dashboardUrl = "http://grafana.server.com"
-}
-
-# Custom webhooks
-webhooks = [
-  {
-    url = "http://monitoring.server.com/webhook",
-    events = ["high_cpu", "low_tps", "memory_warning"]
-  }
+# Command abuse detection
+[security.detection.commands]
+# Maximum commands per second
+maxCommandsPerSecond = 5
+# Detection window in seconds
+detectionWindow = 10
+# Commands to monitor closely
+monitoredCommands = [
+    "essentials.give",
+    "essentials.gamemode",
+    "essentials.tp"
 ]
+
+# Movement analysis
+[security.detection.movement]
+# Enable movement monitoring
+enabled = true
+# Maximum movement speed (blocks per second)
+maxSpeed = 20.0
+# Teleportation distance threshold
+teleportThreshold = 100.0
+# Flight detection sensitivity
+flightSensitivity = 0.8
+
+# Chat monitoring
+[security.detection.chat]
+# Enable chat monitoring
+enabled = true
+# Maximum messages per minute
+maxMessagesPerMinute = 10
+# Spam detection threshold
+spamThreshold = 3
+# Filter inappropriate content
+enableContentFilter = true
+
+# Block interaction monitoring
+[security.detection.blocks]
+# Enable block monitoring
+enabled = true
+# Maximum blocks per second
+maxBlocksPerSecond = 10
+# Grief detection threshold
+griefThreshold = 100
+# Monitor container access
+monitorContainers = true
+```
+
+## 🚨 Automated Response System
+
+### Response Actions
+
+When threats are detected, the system can automatically:
+
+#### Warning System
+- **Progressive warnings**: Escalating warning levels
+- **Temporary restrictions**: Limited command access
+- **Chat notifications**: Alert staff to suspicious activity
+- **Player education**: Provide guidance on proper behavior
+
+#### Temporary Restrictions
+- **Command cooldowns**: Increased delays between commands
+- **Movement limitations**: Reduced speed or range
+- **Chat restrictions**: Temporary mute or rate limiting
+- **Building limitations**: Reduced block placement speed
+
+#### Protective Actions
+- **Automatic rollback**: Reverse griefing damage
+- **Inventory snapshots**: Backup player inventories
+- **Location tracking**: Enhanced monitoring for flagged players
+- **Staff notifications**: Real-time alerts to online moderators
+
+#### Severe Responses
+- **Temporary suspension**: Short-term access restrictions
+- **Quarantine mode**: Isolated environment for investigation
+- **Automatic reporting**: Generate detailed incident reports
+- **Evidence collection**: Gather proof for manual review
+
+### Response Configuration
+
+```toml
+[security.responses]
+# Enable automated responses
+enabled = true
+
+# Warning system
+[security.responses.warnings]
+# Enable progressive warnings
+enabled = true
+# Warning levels before escalation
+maxWarnings = 3
+# Warning reset time in hours
+resetTime = 24
+
+# Temporary restrictions
+[security.responses.restrictions]
+# Command cooldown multiplier for flagged players
+cooldownMultiplier = 2.0
+# Movement speed reduction factor
+speedReduction = 0.5
+# Chat rate limit for flagged players
+chatRateLimit = 5
+
+# Protective actions
+[security.responses.protection]
+# Enable automatic rollback
+autoRollback = true
+# Maximum rollback time in minutes
+maxRollbackTime = 30
+# Enable inventory snapshots
+inventorySnapshots = true
+# Snapshot frequency in minutes
+snapshotFrequency = 15
+
+# Staff notifications
+[security.responses.notifications]
+# Notify online staff immediately
+immediateNotification = true
+# Notification methods
+methods = ["chat", "email"]
+# Minimum threat level for notifications
+minThreatLevel = "MEDIUM"
+```
+
+## 📊 Logging & Audit Trail
+
+### Comprehensive Logging
+
+The security system logs all relevant activities:
+
+#### Security Events
+- **Threat detections**: All security violations
+- **Response actions**: Automated and manual responses
+- **System changes**: Configuration updates and modifications
+- **Access attempts**: Successful and failed login attempts
+
+#### Player Activities
+- **Command execution**: All commands with parameters
+- **Chat messages**: Complete chat history with timestamps
+- **Movement tracking**: Location changes and teleportations
+- **Block interactions**: Placed, broken, and modified blocks
+
+#### Administrative Actions
+- **Staff commands**: All administrative actions
+- **Permission changes**: Group and individual permission updates
+- **Configuration changes**: System setting modifications
+- **Manual interventions**: Override actions and investigations
+
+### Log Formats
+
+#### Standard Log Format
+```
+[2025-08-03 14:30:15] [SECURITY] [HIGH] Player 'Griefer123' triggered grief detection (150 blocks destroyed in 30 seconds) at (123, 64, -456)
+[2025-08-03 14:30:16] [RESPONSE] [AUTO] Applied building restrictions to 'Griefer123' for 300 seconds
+[2025-08-03 14:30:17] [NOTIFY] [STAFF] Alert sent to online moderators about 'Griefer123' incident
+```
+
+#### JSON Log Format
+```json
+{
+  "timestamp": "2025-08-03T14:30:15Z",
+  "level": "HIGH",
+  "type": "THREAT_DETECTION",
+  "player": "Griefer123",
+  "event": "grief_detection",
+  "details": {
+    "blocks_destroyed": 150,
+    "time_window": 30,
+    "location": {"x": 123, "y": 64, "z": -456}
+  },
+  "response": "building_restrictions",
+  "staff_notified": true
+}
+```
+
+### Logging Configuration
+
+```toml
+[security.logging]
+# Enable security logging
+enabled = true
+
+# Log file settings
+[security.logging.files]
+# Log file path
+logPath = "logs/security.log"
+# Log rotation settings
+rotateDaily = true
+# Maximum log file size in MB
+maxFileSize = 100
+# Number of old log files to keep
+keepFiles = 30
+
+# Log levels
+[security.logging.levels]
+# Log all events at or above this level
+minLevel = "LOW"
+# Available levels: TRACE, LOW, MEDIUM, HIGH, CRITICAL
+
+# Log formats
+[security.logging.formats]
+# Console output format
+consoleFormat = "standard"
+# File output format
+fileFormat = "json"
+# Available formats: standard, json, custom
+
+# Specific logging categories
+[security.logging.categories]
+threats = true
+responses = true
+playerActivity = true
+adminActions = true
+systemEvents = true
+```
+
+## 🎯 Rate Limiting
+
+### Command Rate Limiting
+
+Prevents abuse through intelligent command throttling:
+
+#### Per-Player Limits
+- **Global command rate**: Overall commands per time period
+- **Specific command limits**: Individual command restrictions
+- **Resource-based limits**: Commands that affect server performance
+- **Permission-based exemptions**: Staff and trusted player bypasses
+
+#### Global Limits
+- **Server-wide command rate**: Total commands across all players
+- **Performance-based throttling**: Dynamic limits based on server load
+- **Peak hour restrictions**: Enhanced limits during busy periods
+- **Emergency throttling**: Automatic restrictions under stress
+
+### Rate Limiting Configuration
+
+```toml
+[security.rateLimiting]
+# Enable rate limiting
+enabled = true
+
+# Per-player limits
+[security.rateLimiting.player]
+# Global commands per minute
+globalCommandsPerMinute = 60
+# Specific command limits
+[security.rateLimiting.player.commands]
+"essentials.give" = 5
+"essentials.gamemode" = 3
+"essentials.tp" = 10
+
+# Burst allowance (short-term higher rate)
+burstAllowance = 10
+# Burst window in seconds
+burstWindow = 5
+
+# Global server limits
+[security.rateLimiting.server]
+# Total commands per second across all players
+maxCommandsPerSecond = 50
+# Performance-based throttling
+performanceThrottling = true
+# CPU usage threshold for throttling (%)
+cpuThreshold = 80
+
+# Exemptions
+[security.rateLimiting.exemptions]
+# Permission to bypass rate limits
+bypassPermission = "neoessentials.security.bypass.ratelimit"
+# Whitelisted commands (no limits)
+whitelistedCommands = [
+    "essentials.home",
+    "essentials.spawn"
+]
+```
+
+## 🧠 Behavior Analysis
+
+### AI-Powered Detection
+
+Advanced behavior analysis using machine learning:
+
+#### Pattern Recognition
+- **Normal behavior baseline**: Learn typical player patterns
+- **Anomaly detection**: Identify deviations from normal behavior
+- **Trend analysis**: Spot gradual changes in behavior
+- **Correlation analysis**: Connect related suspicious activities
+
+#### Risk Scoring
+- **Dynamic risk scores**: Real-time player risk assessment
+- **Historical analysis**: Consider past behavior in scoring
+- **Contextual factors**: Account for time, location, and situation
+- **Predictive modeling**: Anticipate future security risks
+
+#### Adaptive Learning
+- **Behavior model updates**: Continuously improve detection
+- **False positive reduction**: Learn from incorrect detections
+- **New threat recognition**: Adapt to evolving attack methods
+- **Community-specific patterns**: Customize for server culture
+
+### Behavior Analysis Configuration
+
+```toml
+[security.behaviorAnalysis]
+# Enable AI-powered behavior analysis
+enabled = true
+
+# Learning settings
+[security.behaviorAnalysis.learning]
+# Learning period for baseline behavior (days)
+learningPeriod = 7
+# Minimum data points for analysis
+minDataPoints = 100
+# Model update frequency (hours)
+updateFrequency = 6
+
+# Risk scoring
+[security.behaviorAnalysis.scoring]
+# Risk score threshold for action
+actionThreshold = 75
+# Score decay rate (points per hour)
+decayRate = 5
+# Maximum risk score
+maxScore = 100
+
+# Detection categories
+[security.behaviorAnalysis.categories]
+# Weight factors for different behaviors
+commandAbuse = 1.0
+movementAnomalies = 0.8
+chatViolations = 0.6
+blockInteractions = 1.2
+socialEngineering = 1.5
+```
+
+## 🔍 Investigation Tools
+
+### Forensic Capabilities
+
+Tools for investigating security incidents:
+
+#### `/security investigate <player>`
+Launch detailed investigation interface.
+
+**Features**:
+- Complete activity timeline
+- Risk score history
+- Correlation analysis
+- Evidence collection
+- Report generation
+
+**Example Usage**:
+```bash
+# Investigate suspicious player
+/security investigate Griefer123
+
+# Generate investigation report
+/security investigate Griefer123 --report
+```
+
+#### `/security timeline <player> [time]`
+View detailed activity timeline for a player.
+
+**Examples**:
+```bash
+# Last 24 hours
+/security timeline Griefer123
+
+# Specific time range
+/security timeline Griefer123 2025-08-03 2025-08-04
+
+# Last week
+/security timeline Griefer123 7d
+```
+
+#### `/security correlate <event>`
+Find related security events.
+
+**Examples**:
+```bash
+# Find related grief events
+/security correlate grief_detection
+
+# Correlate by location
+/security correlate location 123,64,-456
+
+# Correlate by time
+/security correlate time 2025-08-03_14:30
+```
+
+### Investigation Commands
+
+#### `/security status [player]`
+View current security status and active flags.
+
+**Example Output**:
+```
+=== Security Status for Griefer123 ===
+Risk Score: 78/100 (HIGH)
+Active Flags: grief_detection, movement_anomaly
+Restrictions: building_limited, chat_throttled
+Last Incident: 5 minutes ago
+Under Investigation: Yes
+
+Recent Activity Summary:
+- 150 blocks destroyed in 30 seconds
+- Unusual movement patterns detected
+- Multiple staff reports received
+```
+
+#### `/security history <player>`
+View complete security history for a player.
+
+**Example Output**:
+```
+=== Security History for Griefer123 ===
+Total Incidents: 23
+First Incident: 2025-07-15 (19 days ago)
+Risk Trend: Increasing
+
+Recent Incidents:
+1. [2025-08-03 14:30] Grief Detection (HIGH)
+2. [2025-08-02 16:45] Command Abuse (MEDIUM)
+3. [2025-08-01 12:20] Chat Violation (LOW)
+4. [2025-07-30 09:15] Movement Anomaly (MEDIUM)
+5. [2025-07-28 20:30] Building Anomaly (LOW)
+```
+
+#### `/security quarantine <player> [reason]`
+Place player in quarantine for investigation.
+
+**Features**:
+- Isolated environment
+- Limited permissions
+- Enhanced monitoring
+- Evidence preservation
+
+**Example**:
+```bash
+# Quarantine suspicious player
+/security quarantine Griefer123 "Suspected grief - under investigation"
+```
+
+## 🔐 Access Control
+
+### Advanced Authentication
+
+Enhanced security for player authentication:
+
+#### Multi-Factor Authentication
+- **Optional 2FA**: Two-factor authentication for accounts
+- **IP whitelist**: Restrict access to specific IP addresses
+- **Hardware fingerprinting**: Device identification
+- **Geographic restrictions**: Block access from certain regions
+
+#### Session Security
+- **Session monitoring**: Track active player sessions
+- **Concurrent session limits**: Prevent account sharing
+- **Automatic logout**: Idle session termination
+- **Suspicious login detection**: Unusual access patterns
+
+### Access Control Configuration
+
+```toml
+[security.accessControl]
+# Enable advanced access control
+enabled = true
+
+# Multi-factor authentication
+[security.accessControl.mfa]
+# Enable 2FA system
+enabled = false
+# Require 2FA for staff
+requireForStaff = true
+# 2FA methods available
+methods = ["totp", "email", "sms"]
+
+# IP restrictions
+[security.accessControl.ip]
+# Enable IP whitelisting for staff
+staffWhitelist = false
+# Block known VPN/proxy IPs
+blockVpns = true
+# Geographic restrictions
+[security.accessControl.ip.geographic]
+enabled = false
+allowedCountries = ["US", "CA", "GB"]
+blockedCountries = ["XX", "YY"]
+
+# Session security
+[security.accessControl.sessions]
+# Maximum session duration (minutes)
+maxSessionDuration = 480
+# Idle timeout (minutes)
+idleTimeout = 60
+# Maximum concurrent sessions per account
+maxConcurrentSessions = 1
+```
+
+## 🤖 Automated Moderation
+
+### Smart Moderation Actions
+
+Intelligent automated moderation based on security analysis:
+
+#### Progressive Discipline
+- **Warning escalation**: Automatic warning progression
+- **Temporary restrictions**: Graduated response system
+- **Cooling-off periods**: Automatic breaks for heated situations
+- **Rehabilitation tracking**: Monitor improvement over time
+
+#### Context-Aware Actions
+- **Situation analysis**: Consider context before taking action
+- **Intent recognition**: Distinguish between malicious and accidental
+- **Community impact**: Factor in effects on other players
+- **Historical context**: Use past behavior for decision making
+
+### Automated Moderation Configuration
+
+```toml
+[security.autoModeration]
+# Enable automated moderation
+enabled = true
+
+# Progressive discipline
+[security.autoModeration.progressive]
+# Enable graduated response system
+enabled = true
+# Warning stages before stronger action
+warningStages = 3
+# Time between warning resets (hours)
+resetPeriod = 168  # 1 week
+
+# Action thresholds by risk score
+[security.autoModeration.thresholds]
+# Thresholds for automatic actions
+warning = 25
+restriction = 50
+suspension = 75
+quarantine = 90
+
+# Restriction types and durations
+[security.autoModeration.restrictions]
+[security.autoModeration.restrictions.chat]
+# Chat restrictions
+muteMinutes = [5, 15, 60, 180]  # Progressive mute durations
+rateLimitFactor = 0.5
+
+[security.autoModeration.restrictions.movement]
+# Movement restrictions
+speedReduction = 0.3
+teleportCooldown = 300  # 5 minutes
+
+[security.autoModeration.restrictions.building]
+# Building restrictions
+blockPlaceDelay = 2000  # milliseconds
+maxBlocksPerMinute = 30
+```
+
+## 📈 Performance & Monitoring
+
+### Security Performance
+
+Monitor the security system's performance:
+
+#### Performance Metrics
+- **Detection latency**: Time to identify threats
+- **Response time**: Speed of automated responses
+- **False positive rate**: Accuracy of threat detection
+- **System overhead**: Performance impact on server
+
+#### Resource Usage
+- **CPU utilization**: Processing power used by security system
+- **Memory usage**: RAM consumed by monitoring and logging
+- **Disk I/O**: Log writing and data storage impact
+- **Network overhead**: Security-related network traffic
+
+### Performance Configuration
+
+```toml
+[security.performance]
+# Performance optimization settings
+[security.performance.optimization]
+# Enable performance optimizations
+enabled = true
+# Maximum CPU usage for security system (%)
+maxCpuUsage = 15
+# Memory limit for security caching (MB)
+memoryCacheLimit = 256
+
+# Monitoring intervals
+[security.performance.monitoring]
+# How often to check for threats (milliseconds)
+detectionInterval = 1000
+# How often to update behavior models (minutes)
+modelUpdateInterval = 15
+# How often to clean up old data (hours)
+cleanupInterval = 6
+
+# Data retention
+[security.performance.retention]
+# Security log retention (days)
+logRetention = 90
+# Behavior data retention (days)
+behaviorDataRetention = 30
+# Investigation data retention (days)
+investigationRetention = 180
+```
+
+## 🔧 Integration
+
+### External System Integration
+
+Connect with external security and monitoring systems:
+
+#### Logging Systems
+```toml
+[security.integration.logging]
+# External log aggregation
+[security.integration.logging.elasticsearch]
+enabled = false
+host = "localhost:9200"
+index = "neoessentials-security"
+
+[security.integration.logging.splunk]
+enabled = false
+host = "splunk.example.com"
+token = "your-splunk-token"
+```
+
+#### Security Plugins
+```toml
+[security.integration.plugins]
+# Integration with other security plugins
+[security.integration.plugins.coreprotect]
+enabled = true
+shareGriefData = true
+
+[security.integration.plugins.worldguard]
+enabled = true
+respectRegions = true
+```
+
+## 🚨 Incident Response
+
+### Automated Incident Response
+
+Streamlined response to security incidents:
+
+#### Incident Classification
+- **Threat level assessment**: Automatic severity classification
+- **Impact analysis**: Assess damage and affected players
+- **Response prioritization**: Handle incidents by severity
+- **Escalation procedures**: Automatic staff notification
+
+#### Response Procedures
+- **Immediate containment**: Prevent further damage
+- **Evidence preservation**: Secure data for investigation
+- **Stakeholder notification**: Alert affected players and staff
+- **Recovery planning**: Coordinate restoration efforts
+
+### Incident Response Configuration
+
+```toml
+[security.incidentResponse]
+# Enable automated incident response
+enabled = true
+
+# Classification thresholds
+[security.incidentResponse.classification]
+# Threat levels and automatic responses
+[security.incidentResponse.classification.low]
+autoResponse = "warning"
+staffNotification = false
+logLevel = "INFO"
+
+[security.incidentResponse.classification.medium]
+autoResponse = "restriction"
+staffNotification = true
+logLevel = "WARN"
+
+[security.incidentResponse.classification.high]
+autoResponse = "quarantine"
+staffNotification = true
+logLevel = "ERROR"
+emergencyAlert = true
+
+[security.incidentResponse.classification.critical]
+autoResponse = "suspend"
+staffNotification = true
+logLevel = "FATAL"
+emergencyAlert = true
+administratorAlert = true
 ```
 
 ---
 
-## 📚 Related Documentation
+**Related Documentation**: [Permissions](Permissions.md) | [Configuration](Configuration.md) | [Essential Commands](Essential-Commands.md)
 
-- **[Configuration](Configuration)** - Performance configuration options
-- **[Storage](Storage)** - Database and storage optimization
-- **[Security Features](Security)** - Security impact on performance
-- **[API Reference](API)** - Performance monitoring API
-
-*Last Updated: August 6, 2025*
+*Last Updated: August 3, 2025*
