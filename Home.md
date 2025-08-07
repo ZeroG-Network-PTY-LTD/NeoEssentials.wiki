@@ -19,9 +19,9 @@ Welcome to the comprehensive documentation for **NeoEssentials** - a modern Mine
 - [Economy System](Economy) - Currency and transaction management
 
 ### 🛠️ Advanced Features
-- [Enhanced Bossbar System](Bossbar) - Multi-bossbar management with themes
-- [Enhanced Tablist & Scoreboard](Tablist-Scoreboard) - Dynamic player lists and scoreboards
-- [Enhanced Placeholder System](Placeholders) - 50+ placeholders with animations
+- [Bossbar System](Bossbar) - Multi-bossbar management with themes
+- [Tablist & Scoreboard](Tablist-Scoreboard) - Dynamic player lists and scoreboards
+- [Placeholder System](Placeholders) - 50+ placeholders with animations
 - [Notification System](Notifications) - Multi-channel notifications
 - [Language System](Language) - Multi-language support
 - [Security Features](Security) - Server security and monitoring
