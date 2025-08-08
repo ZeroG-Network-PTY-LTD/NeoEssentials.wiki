@@ -1,689 +1,867 @@
-# Themes and Styling
+# Command System
 
-NeoEssentials offers comprehensive theming and styling capabilities, allowing server administrators to create unique visual experiences that match their server's brand and aesthetic preferences.
+NeoEssentials provides a comprehensive command system with over 100 built-in commands for server administration, player management, economy, teleportation, and more.
 
-## 🎨 Theme System Overview
+## 🚀 Command System Overview
 
-### What are Themes?
-Themes in NeoEssentials control the visual appearance of:
-- **GUI Interfaces** - Colors, borders, backgrounds
-- **Chat Messages** - Prefixes, colors, formatting
-- **Notifications** - Styling for different notification types
-- **Bossbar Displays** - Colors, styles, and animations
-- **Tablist & Scoreboard** - Headers, formatting, colors
+### Built-in Commands
+NeoEssentials includes a wide range of pre-built commands organized into categories:
 
-### Theme Architecture
-The theme system uses a hierarchical structure:
-1. **Base Theme** - Core color palette and styling rules
-2. **Component Themes** - Specific styling for GUI components
-3. **User Overrides** - Player-specific customizations
-4. **Dynamic Themes** - Themes that change based on conditions
+#### Essential Utility Commands
+- `/heal [player]` - Heal yourself or another player
+- `/feed [player]` - Feed yourself or another player
+- `/god [player]` - Toggle god mode
+- `/vanish [player]` - Toggle visibility
+- `/fly [player]` - Toggle flight mode
+- `/speed <walk|fly> <speed> [player]` - Set movement speed
+- `/gamemode <mode> [player]` - Change game mode
 
-## 🖌️ Built-in Themes
+#### Teleportation Commands
+- `/tp <player>` - Teleport to a player
+- `/tpa <player>` - Request teleportation to a player
+- `/tpaccept` - Accept teleport request
+- `/tpdeny` - Deny teleport request
+- `/back` - Return to previous location
+- `/spawn` - Teleport to spawn
+- `/home [name]` - Teleport to home
+- `/sethome [name]` - Set home location
+- `/warp <name>` - Teleport to warp
+- `/setwarp <name>` - Create warp location
 
-### Default Theme
-Clean, professional appearance suitable for most servers:
+#### Economy Commands
+- `/balance [player]` - Check balance
+- `/pay <player> <amount>` - Pay another player
+- `/economy <give|take|set> <player> <amount>` - Admin economy management
+- `/shop` - Access shop system
 
-```json
-{
-  "name": "default",
-  "displayName": "§fDefault Theme",
-  "description": "Clean and professional appearance",
-  "colors": {
-    "primary": "§6",      // Gold
-    "secondary": "§7",    // Gray
-    "accent": "§b",       // Aqua
-    "success": "§a",      // Green
-    "warning": "§e",      // Yellow
-    "error": "§c",        // Red
-    "info": "§9"          // Blue
-  },
-  "gui": {
-    "background": "minecraft:black_stained_glass_pane",
-    "border": "minecraft:gray_stained_glass_pane",
-    "button": "minecraft:stone_button",
-    "decoration": "minecraft:gold_ingot"
-  }
-}
+#### Communication Commands
+- `/msg <player> <message>` - Private message
+- `/reply <message>` - Reply to last message
+- `/mail <send|read|clear>` - Mail system
+- `/broadcast <message>` - Server-wide message
+
+#### Moderation Commands
+- `/kick <player> [reason]` - Kick player
+- `/ban <player> [reason]` - Ban player
+- `/tempban <player> <duration> [reason]` - Temporary ban
+- `/mute <player> [duration] [reason]` - Mute player
+- `/whois <player>` - Player information
+- `/seen <player>` - Last seen information
+
+### Command Registration
+Commands are registered through the centralized `CommandRegistry` system during server startup.
+
+## 📋 Complete Command List
+
+### Administrative Commands
+- `/neoessentials <reload|version|status>` - Main admin command
+- `/permissions <info|group|user|reload|stats>` - Permission management
+- `/config <reload|get|set>` - Configuration management
+- `/theme <tablist|scoreboard|bossbar> <theme>` - Theme management
+- `/security <status|audit|config>` - Security management
+
+### Player Management Commands
+- `/whois <player>` - Detailed player information
+- `/seen <player>` - Last seen information
+- `/list` - List online players
+- `/playtime [player]` - Check playtime
+- `/nick <nickname>` - Set nickname
+- `/preferences <setting> <value>` - Player preferences
+
+### Utility Commands
+- `/workbench` - Open crafting table
+- `/anvil` - Open anvil interface
+- `/enderchest` - Open ender chest
+- `/invsee <player>` - View player inventory
+- `/repair [all]` - Repair items
+- `/give <item> [amount] [player]` - Give items
+- `/time <set|add> <value>` - Time management
+- `/weather <clear|rain|thunder>` - Weather control
+
+### Information Commands
+- `/help [command]` - Command help
+- `/info` - Server information
+- `/motd` - Message of the day
+- `/rules` - Server rules
+
+### Bossbar Commands
+- `/bossbar show <template> [player] [duration]` - Show bossbar
+- `/bossbar hide [player]` - Hide bossbar
+- `/bossbar broadcast <template> <duration>` - Broadcast bossbar
+- `/bossbar templates` - List templates
+- `/bossbar update <text> <progress> [player]` - Update bossbar
+
+### Kit System
+- `/kit <name>` - Get a kit
+- `/kit list` - List available kits
+- `/kit preview <name>` - Preview kit contents
+
+### Animation Commands
+- `/animation <play|stop|list> [name] [player]` - Animation management
+- `/animation reload` - Reload animations
+- `/animation stats` - Animation statistics
+
+## 🛠️ Command Permissions
+
+### Permission Structure
+Commands use a hierarchical permission system:
+```
+neoessentials.<category>.<command>[.<subcategory>]
 ```
 
-### Dark Theme
-Sleek dark appearance for low-light environments:
+### Basic Permission Groups
+- `neoessentials.user.*` - Basic user commands
+- `neoessentials.moderator.*` - Moderation commands  
+- `neoessentials.admin.*` - Administrative commands
+- `neoessentials.*` - All permissions
 
-```json
-{
-  "name": "dark",
-  "displayName": "§8Dark Theme",
-  "description": "Sleek dark mode for night owls",
-  "colors": {
-    "primary": "§8",      // Dark Gray
-    "secondary": "§7",    // Gray
-    "accent": "§b",       // Aqua
-    "success": "§2",      // Dark Green
-    "warning": "§6",      // Gold
-    "error": "§4",        // Dark Red
-    "info": "§1"          // Dark Blue
-  },
-  "gui": {
-    "background": "minecraft:black_stained_glass_pane",
-    "border": "minecraft:gray_stained_glass_pane",
-    "button": "minecraft:blackstone_button",
-    "decoration": "minecraft:iron_ingot"
-  }
-}
-```
+### Specific Permissions
+- `neoessentials.heal.self` - Heal yourself
+- `neoessentials.heal.others` - Heal other players
+- `neoessentials.teleport.tp` - Basic teleportation
+- `neoessentials.economy.admin` - Economy administration
+- `neoessentials.moderation.basic` - Basic moderation
+- `neoessentials.bossbar.show` - Show bossbars
 
-### Ocean Theme
-Calming blue ocean-inspired theme:
+## 🔧 Command Usage Examples
 
-```json
-{
-  "name": "ocean",
-  "displayName": "§b§lOcean Theme",
-  "description": "Calming ocean-inspired colors",
-  "colors": {
-    "primary": "§3",      // Dark Aqua
-    "secondary": "§b",    // Aqua
-    "accent": "§9",       // Blue
-    "success": "§a",      // Green
-    "warning": "§e",      // Yellow
-    "error": "§c",        // Red
-    "info": "§b"          // Aqua
-  },
-  "gui": {
-    "background": "minecraft:cyan_stained_glass_pane",
-    "border": "minecraft:light_blue_stained_glass_pane",
-    "button": "minecraft:prismarine",
-    "decoration": "minecraft:heart_of_the_sea"
-  }
-}
-```
-
-### Nether Theme
-Fiery red theme inspired by the Nether:
-
-```json
-{
-  "name": "nether",
-  "displayName": "§4§lNether Theme",
-  "description": "Fiery theme inspired by the Nether",
-  "colors": {
-    "primary": "§4",      // Dark Red
-    "secondary": "§c",    // Red
-    "accent": "§6",       // Gold
-    "success": "§a",      // Green
-    "warning": "§e",      // Yellow
-    "error": "§4",        // Dark Red
-    "info": "§c"          // Red
-  },
-  "gui": {
-    "background": "minecraft:red_stained_glass_pane",
-    "border": "minecraft:magma_block",
-    "button": "minecraft:nether_brick",
-    "decoration": "minecraft:blaze_rod"
-  }
-}
-```
-
-## 🎯 Theme Management Commands
-
-### Player Theme Commands
+### Basic Player Commands
 ```bash
-/theme                          # Show current theme
-/theme list                     # List available themes
-/theme set <name>               # Set your theme
-/theme preview <name>           # Preview theme without applying
-/theme reset                    # Reset to server default
-/theme info <name>              # Show theme information
+# Heal yourself
+/heal
+
+# Heal another player  
+/heal Steve
+
+# Set your nickname
+/nick "§6Golden§fPlayer"
+
+# Check your balance
+/balance
+
+# Send a private message
+/msg Steve Hello there!
 ```
 
-### Admin Theme Commands
+### Administrative Commands
 ```bash
-/theme admin                    # Open theme admin panel
-/theme create <name>            # Create new theme
-/theme edit <name>              # Edit existing theme
-/theme delete <name>            # Delete custom theme
-/theme reload                   # Reload all themes
-/theme export <name>            # Export theme file
-/theme import <file>            # Import theme file
+# Give items to a player
+/give Steve minecraft:diamond 64
+
+# Set server time to day
+/time set day
+
+# Teleport to a player
+/tp Steve
+
+# Create a warp point
+/setwarp mall
+
+# Show server-wide bossbar
+/bossbar broadcast welcome 30
 ```
 
-## 🛠️ Creating Custom Themes
+### Moderation Commands
+```bash
+# Check player information
+/whois Steve
 
-### Theme File Structure
-Themes are defined in JSON files located in `config/neoessentials/themes/`:
+# Temporary ban for 1 hour
+/tempban Steve 1h Griefing
 
-```json
-{
-  "name": "custom_theme",
-  "displayName": "§d§lCustom Theme",
-  "description": "My awesome custom theme",
-  "author": "ServerAdmin",
-  "version": "1.0.0",
+# Mute player for 30 minutes
+/mute Steve 30m Spam
+
+# View player's last login
+/seen Steve
+```
+
+## 📊 Command Categories
+
+### Essential Commands (20+ commands)
+Core server functionality including heal, feed, god mode, vanish, fly, speed, and gamemode commands.
+
+### Teleportation Commands (15+ commands)  
+Complete teleportation system with homes, warps, spawn, TPA requests, and back functionality.
+
+### Economy Commands (10+ commands)
+Full economy system with balance management, payments, shops, and administrative tools.
+
+### Moderation Commands (15+ commands)
+Comprehensive moderation tools including bans, kicks, mutes, and player information commands.
+
+### Communication Commands (8+ commands)
+Messaging system with private messages, mail, replies, and server-wide broadcasts.
+
+### Utility Commands (25+ commands)
+Various utility commands for inventory management, crafting interfaces, item giving, and server management.
+
+### Information Commands (10+ commands)
+Commands for displaying server information, rules, help, and player statistics.
+
+### Administrative Commands (20+ commands)
+Advanced administrative tools for server configuration, permissions, themes, and system management.
+
+## 🎯 Command Aliases
+
+Many commands include convenient aliases:
+- `/gm` = `/gamemode`
+- `/gmc` = `/gamemode creative`
+- `/gms` = `/gamemode survival`
+- `/gma` = `/gamemode adventure` 
+- `/gmsp` = `/gamemode spectator`
+- `/tpa` = teleport request
+- `/tpaccept` = accept teleport
+- `/tpdeny` = deny teleport
+- `/msg` = `/message`
+- `/r` = `/reply`
+
+## 🔍 Command Help System
+
+### Getting Help
+- `/help` - List all available commands
+- `/help <command>` - Get specific command help
+- `/help <category>` - Get category-specific help
+
+### Command Information
+Each command provides:
+- Usage syntax
+- Parameter descriptions
+- Permission requirements
+- Example usage
+- Related commands
+
+## ⚙️ Command Configuration
+
+Commands are managed through the NeoEssentials configuration system:
+- **Command enabling/disabling**: Control which commands are available
+- **Permission requirements**: Set required permissions for commands
+- **Cooldowns**: Configure command cooldowns
+- **Aliases**: Define custom command aliases
+
+**Configuration Location**: `config/neoessentials/main.json`
+
+## 🚫 Disabled Commands
+
+Some commands may be temporarily disabled:
+- Commands requiring missing dependencies
+- Commands with compilation issues
+- Experimental or unstable commands
+
+Check the console logs during server startup for information about disabled commands.
+
+---
+
+**Related Documentation**: [Permissions](Permissions.md) | [Configuration](Configuration.md) | [Essential Commands](Essential-Commands.md)
+
+*Last Updated: August 8, 2025*
+- `/feed [player]` - Feed yourself or another player
+- `/god [player]` - Toggle god mode
+- `/vanish [player]` - Toggle visibility
+- `/fly [player]` - Toggle flight mode
+- `/speed <walk|fly> <speed> [player]` - Set movement speed
+- `/gamemode <mode> [player]` - Change game mode
+
+#### Teleportation Commands
+- `/tp <player>` - Teleport to a player
+- `/tpa <player>` - Request teleportation to a player
+- `/tpaccept` - Accept teleport request
+- `/tpdeny` - Deny teleport request
+- `/back` - Return to previous location
+- `/spawn` - Teleport to spawn
+- `/home [name]` - Teleport to home
+- `/sethome [name]` - Set home location
+- `/warp <name>` - Teleport to warp
+- `/setwarp <name>` - Create warp location
+
+#### Economy Commands
+- `/balance [player]` - Check balance
+- `/pay <player> <amount>` - Pay another player
+- `/economy <give|take|set> <player> <amount>` - Admin economy management
+- `/shop` - Access shop system
+
+#### Communication Commands
+- `/msg <player> <message>` - Private message
+- `/reply <message>` - Reply to last message
+- `/mail <send|read|clear>` - Mail system
+- `/broadcast <message>` - Server-wide message
+
+#### Moderation Commands
+- `/kick <player> [reason]` - Kick player
+- `/ban <player> [reason]` - Ban player
+- `/tempban <player> <duration> [reason]` - Temporary ban
+- `/mute <player> [duration] [reason]` - Mute player
+- `/whois <player>` - Player information
+- `/seen <player>` - Last seen information
+
+### Command Registration
+Commands are registered through the centralized `CommandRegistry` system during server startup.
+      description: "The player to give the kit to"
+      
+    - name: "kit_name"
+      type: "string"
+      required: true
+      description: "The name of the kit"
+      validation: "^[a-zA-Z0-9_]+$"
   
-  "colors": {
-    "primary": "§5",
-    "secondary": "§d",
-    "accent": "§f",
-    "success": "§a",
-    "warning": "§e",
-    "error": "§c",
-    "info": "§b",
-    "background": "§8",
-    "text": "§f",
-    "disabled": "§7"
-  },
+  actions:
+    - type: "validate_kit"
+      kit: "{kit_name}"
+      
+    - type: "give_kit"
+      target: "{target_player}"
+      kit: "{kit_name}"
+      
+    - type: "message"
+      target: "{player}"
+      message: "§aGave kit '{kit_name}' to {target_player}!"
+      
+    - type: "log"
+      message: "{player} gave kit {kit_name} to {target_player}"
+```
+
+## 🔧 Advanced Command Features
+
+### Conditional Logic
+Implement if/else logic in commands:
+
+```yaml
+# smart_heal.yml
+command:
+  name: "smartheal"
+  description: "Intelligent healing based on player status"
+  permission: "essentials.smartheal"
   
-  "gui": {
-    "background": "minecraft:purple_stained_glass_pane",
-    "border": "minecraft:magenta_stained_glass_pane",
-    "button": "minecraft:purpur_block",
-    "decoration": "minecraft:amethyst_shard",
-    "navigation": "minecraft:ender_pearl",
-    "separator": "minecraft:end_rod"
-  },
+  actions:
+    - type: "conditional"
+      condition: "{player_health} < 10"
+      then:
+        - type: "heal"
+          target: "{player}"
+          amount: "full"
+        - type: "message"
+          target: "{player}"
+          message: "§cYou were critically injured! Fully healed."
+      else_if:
+        - condition: "{player_health} < 15"
+          then:
+            - type: "heal"
+              target: "{player}"
+              amount: 10
+            - type: "message"
+              target: "{player}"
+              message: "§eHealed 10 health points."
+      else:
+        - type: "message"
+          target: "{player}"
+          message: "§aYou're already healthy!"
+```
+
+### Loop Actions
+Repeat actions multiple times:
+
+```yaml
+# rain_diamonds.yml
+command:
+  name: "raindiamonds"
+  description: "Rain diamonds from the sky!"
+  permission: "admin.raindiamonds"
   
-  "sounds": {
-    "click": "ui.button.click",
-    "success": "entity.experience_orb.pickup",
-    "error": "entity.villager.no",
-    "navigation": "block.note_block.chime"
-  },
+  actions:
+    - type: "loop"
+      iterations: 10
+      delay: 500  # milliseconds between iterations
+      actions:
+        - type: "spawn_item"
+          location: "{player_location_above_10}"
+          item: "minecraft:diamond"
+          random_offset: 5
+          
+        - type: "particle"
+          location: "{player_location_above_10}"
+          effect: "firework"
+          count: 5
+```
+
+### GUI Integration
+Create commands that open custom GUIs:
+
+```yaml
+# player_manager.yml
+command:
+  name: "playermgr"
+  description: "Open player management interface"
+  permission: "admin.playermanager"
   
-  "animations": {
-    "enabled": true,
-    "fadeIn": 10,
-    "fadeOut": 10,
-    "slideSpeed": 5
-  }
-}
+  actions:
+    - type: "open_custom_gui"
+      target: "{player}"
+      gui_config:
+        title: "§cPlayer Management"
+        size: 54
+        items:
+          - slot: 10
+            item: "minecraft:player_head"
+            name: "§6Online Players"
+            lore:
+              - "§7Click to view online players"
+            action:
+              type: "open_gui"
+              gui: "online_players"
+              
+          - slot: 12
+            item: "minecraft:book"
+            name: "§eBan Management" 
+            lore:
+              - "§7Manage banned players"
+            action:
+              type: "open_gui"
+              gui: "ban_management"
 ```
 
-### Advanced Theme Features
+## 📜 Scripted Commands
 
-#### Conditional Styling
-Apply different styles based on conditions:
+### JavaScript Commands
+Use JavaScript for complex logic:
 
-```json
-{
-  "conditional": {
-    "time_based": {
-      "day": {
-        "colors": {
-          "primary": "§e",
-          "background": "§f"
-        }
-      },
-      "night": {
-        "colors": {
-          "primary": "§1",
-          "background": "§8"
-        }
+```yaml
+# advanced_economy.yml
+command:
+  name: "economystats"
+  description: "Show advanced economy statistics"
+  permission: "admin.economystats"
+  
+  script:
+    language: "javascript"
+    code: |
+      // Get economy data
+      var totalMoney = getServerTotalMoney();
+      var averageBalance = getAveragePlayerBalance();
+      var richestPlayer = getRichestPlayer();
+      var transactions = getTodayTransactions();
+      
+      // Format messages
+      var messages = [
+        "§6=== Economy Statistics ===",
+        "§eTotalMoney in circulation: §f$" + formatNumber(totalMoney),
+        "§eAverage player balance: §f$" + formatNumber(averageBalance),
+        "§eRichest player: §f" + richestPlayer.name + " §7($" + formatNumber(richestPlayer.balance) + ")",
+        "§eTransactions today: §f" + transactions
+      ];
+      
+      // Send to player
+      for (var i = 0; i < messages.length; i++) {
+        sendMessage(player, messages[i]);
       }
-    },
-    "permission_based": {
-      "vip": {
-        "gui": {
-          "decoration": "minecraft:diamond"
-        }
-      },
-      "admin": {
-        "gui": {
-          "decoration": "minecraft:nether_star"
-        }
-      }
-    }
-  }
-}
 ```
 
-#### Animated Elements
-Add animations to theme elements:
+### Lua Commands
+Alternative scripting with Lua:
 
-```json
-{
-  "animations": {
-    "enabled": true,
-    "titleAnimation": {
-      "type": "typewriter",
-      "speed": 50,
-      "repeat": false
-    },
-    "backgroundAnimation": {
-      "type": "pulse",
-      "speed": 2000,
-      "colors": ["§8", "§7", "§8"]
-    },
-    "borderAnimation": {
-      "type": "rotate",
-      "items": [
-        "minecraft:red_stained_glass_pane",
-        "minecraft:orange_stained_glass_pane",
-        "minecraft:yellow_stained_glass_pane"
-      ],
-      "interval": 1000
-    }
-  }
-}
+```yaml
+# world_info.yml
+command:
+  name: "worldinfo"
+  description: "Display detailed world information"
+  permission: "essentials.worldinfo"
+  
+  script:
+    language: "lua"
+    code: |
+      -- Get world data
+      local world_name = getPlayerWorld(player)
+      local world_time = getWorldTime(world_name)
+      local weather = getWorldWeather(world_name)
+      local player_count = getWorldPlayerCount(world_name)
+      
+      -- Format time
+      local formatted_time = ""
+      if world_time >= 0 and world_time < 6000 then
+        formatted_time = "Morning"
+      elseif world_time >= 6000 and world_time < 12000 then
+        formatted_time = "Day"
+      elseif world_time >= 12000 and world_time < 18000 then
+        formatted_time = "Evening"
+      else
+        formatted_time = "Night"
+      end
+      
+      -- Send information
+      sendMessage(player, "§6=== World Information ===")
+      sendMessage(player, "§eWorld: §f" .. world_name)
+      sendMessage(player, "§eTime: §f" .. formatted_time .. " §7(" .. world_time .. ")")
+      sendMessage(player, "§eWeather: §f" .. weather)
+      sendMessage(player, "§ePlayers: §f" .. player_count)
 ```
 
-## 🎨 GUI Component Styling
+## 🎯 Command Action Types
 
-### Button Styles
-Customize button appearance and behavior:
+### Core Actions
+Built-in action types available for custom commands:
 
-```json
-{
-  "buttons": {
-    "primary": {
-      "item": "minecraft:diamond",
-      "name": "{theme.colors.primary}Primary Button",
-      "lore": [
-        "{theme.colors.secondary}Click to perform primary action"
-      ],
-      "sound": "{theme.sounds.click}",
-      "effects": {
-        "hover": {
-          "name": "{theme.colors.accent}Primary Button §l(Hover)"
-        },
-        "click": {
-          "particle": "villager_happy"
+#### Player Actions
+```yaml
+# Player-related actions
+- type: "heal"
+  target: "{player}"
+  amount: 20  # or "full"
+
+- type: "feed"
+  target: "{player}"
+
+- type: "teleport"
+  target: "{player}"
+  location: "spawn"  # or coordinates
+
+- type: "give_item"
+  target: "{player}"
+  item: "minecraft:diamond_sword"
+  amount: 1
+  nbt: "{Enchantments:[{id:sharpness,lvl:5}]}"
+
+- type: "set_gamemode"
+  target: "{player}"
+  gamemode: "creative"
+```
+
+#### Economy Actions
+```yaml
+# Economy-related actions
+- type: "give_money"
+  target: "{player}"
+  amount: 1000
+
+- type: "take_money"
+  target: "{player}"
+  amount: 500
+
+- type: "set_balance"
+  target: "{player}"
+  amount: 10000
+
+- type: "shop_transaction"
+  target: "{player}"
+  item: "diamond"
+  amount: 10
+  type: "buy"  # or "sell"
+```
+
+#### Communication Actions
+```yaml
+# Communication actions
+- type: "message"
+  target: "{player}"
+  message: "Hello, {player}!"
+
+- type: "broadcast"
+  message: "Server announcement!"
+
+- type: "title"
+  target: "{player}"
+  title: "Welcome!"
+  subtitle: "Enjoy your stay"
+
+- type: "actionbar"
+  target: "{player}"
+  message: "Action bar message"
+
+- type: "sound"
+  target: "{player}"
+  sound: "entity.player.levelup"
+  volume: 1.0
+  pitch: 1.0
+```
+
+#### Server Actions
+```yaml
+# Server management actions
+- type: "command"
+  command: "time set day"
+  as_console: true
+
+- type: "log"
+  message: "Custom command executed by {player}"
+  level: "INFO"
+
+- type: "delay"
+  duration: 3000  # milliseconds
+
+- type: "conditional"
+  condition: "{player_balance} > 1000"
+  then: [...]
+  else: [...]
+```
+
+## 🔧 Command Parameters and Validation
+
+### Parameter Types
+Define and validate command parameters:
+
+```yaml
+parameters:
+  - name: "target_player"
+    type: "player"
+    required: true
+    description: "The target player"
+    validation:
+      online_only: true
+      
+  - name: "amount"
+    type: "integer"
+    required: true
+    description: "Amount of money"
+    validation:
+      min: 1
+      max: 100000
+      
+  - name: "item_name"
+    type: "string"
+    required: false
+    default: "diamond"
+    description: "Item to give"
+    validation:
+      pattern: "^[a-z_]+$"
+      allowed_values: ["diamond", "emerald", "gold_ingot"]
+      
+  - name: "coordinates"
+    type: "location"
+    required: false
+    description: "Target coordinates"
+    validation:
+      world_only: "world"
+      y_min: 0
+      y_max: 256
+```
+
+### Advanced Validation
+Complex parameter validation:
+
+```yaml
+parameters:
+  - name: "player_or_group"
+    type: "mixed"
+    required: true
+    description: "Player name or group (@group_name)"
+    validation:
+      custom_validator: |
+        if (value.startsWith("@")) {
+          var group = value.substring(1);
+          return isValidGroup(group);
+        } else {
+          return isValidPlayer(value);
         }
-      }
-    },
-    "secondary": {
-      "item": "minecraft:iron_ingot",
-      "name": "{theme.colors.secondary}Secondary Button",
-      "effects": {
-        "disabled": {
-          "item": "minecraft:gray_dye",
-          "name": "{theme.colors.disabled}Disabled Button"
-        }
-      }
-    }
-  }
-}
 ```
 
-### Menu Layouts
-Define consistent menu layouts:
+## 🎮 Interactive Commands
 
-```json
-{
-  "layouts": {
-    "main_menu": {
-      "size": 54,
-      "title": "{theme.colors.primary}Main Menu",
-      "pattern": [
-        "BBBBBBBBB",
-        "B-------B",
-        "B-------B",
-        "B-------B",
-        "B-------B",
-        "BBBBBBBBB"
-      ],
-      "items": {
-        "B": "border",
-        "-": "background"
-      }
-    },
-    "shop_category": {
-      "size": 45,
-      "title": "{theme.colors.primary}Shop - {category}",
-      "navigation": {
-        "back": {"slot": 36, "style": "back_button"},
-        "next": {"slot": 44, "style": "next_button"},
-        "close": {"slot": 40, "style": "close_button"}
-      }
-    }
-  }
-}
+### Multi-step Commands
+Commands that require multiple inputs:
+
+```yaml
+# setup_home.yml
+command:
+  name: "setuphome"
+  description: "Interactive home setup"
+  permission: "essentials.sethome"
+  
+  steps:
+    - step: "name_input"
+      message: "§eEnter a name for your home:"
+      input_type: "chat"
+      validation: "^[a-zA-Z0-9_]{1,20}$"
+      
+    - step: "confirm_location"
+      message: "§eSet home at your current location? §a[Yes] §c[No]"
+      input_type: "chat_confirmation"
+      
+    - step: "execute"
+      actions:
+        - type: "set_home"
+          target: "{player}"
+          name: "{name_input}"
+          location: "{player_location}"
+        - type: "message"
+          target: "{player}"
+          message: "§aHome '{name_input}' set successfully!"
 ```
 
-## 📱 Chat and Message Styling
+### Conversation Commands
+Commands that maintain context across multiple interactions:
 
-### Message Formatting
-Customize message appearance:
+```yaml
+# support_ticket.yml
+command:
+  name: "support"
+  description: "Create a support ticket"
+  permission: "essentials.support"
+  
+  conversation:
+    - prompt: "§eWhat type of issue are you experiencing?"
+      options:
+        - "Technical Problem"
+        - "Player Report" 
+        - "General Question"
+        - "Bug Report"
+      variable: "issue_type"
+      
+    - prompt: "§ePlease describe your issue in detail:"
+      input_type: "chat"
+      max_length: 500
+      variable: "description"
+      
+    - prompt: "§eHow urgent is this issue?"
+      options:
+        - "Low - Can wait"
+        - "Medium - Soon as possible"
+        - "High - Urgent"
+        - "Critical - Game breaking"
+      variable: "priority"
+      
+    - execute:
+        - type: "create_ticket"
+          player: "{player}"
+          type: "{issue_type}"
+          description: "{description}"
+          priority: "{priority}"
+        - type: "message"
+          target: "{player}"
+          message: "§aSupport ticket created! ID: {ticket_id}"
+```
 
-```json
-{
-  "messages": {
-    "prefix": "{theme.colors.primary}[{server_name}]{theme.colors.text}",
-    "success": "{theme.colors.success}✓ {message}",
-    "warning": "{theme.colors.warning}⚠ {message}",
-    "error": "{theme.colors.error}✗ {message}",
-    "info": "{theme.colors.info}ℹ {message}",
+## 📊 Command Management
+
+### Command Administration
+Manage custom commands from in-game:
+
+```bash
+/customcommand list                    # List all custom commands
+/customcommand info <command>          # Show command details
+/customcommand reload                  # Reload all custom commands
+/customcommand reload <command>        # Reload specific command
+/customcommand enable <command>        # Enable command
+/customcommand disable <command>       # Disable command
+/customcommand test <command> [args]   # Test command execution
+```
+
+### Command Analytics
+Track command usage and performance:
+
+```bash
+/customcommand stats                   # Command usage statistics
+/customcommand performance             # Performance metrics
+/customcommand errors                  # Recent command errors
+/customcommand logs <command>          # Command execution logs
+```
+
+### Command Sharing
+Share commands with other servers:
+
+```bash
+/customcommand export <command>        # Export command definition
+/customcommand import <file>           # Import command from file
+/customcommand publish <command>       # Publish to command repository
+/customcommand browse                  # Browse command repository
+```
+
+## 🔒 Security and Permissions
+
+### Permission System
+Secure custom commands with permissions:
+
+```yaml
+command:
+  name: "dangerouscommand"
+  description: "A potentially dangerous command"
+  
+  permissions:
+    base: "admin.dangerous"              # Basic permission
+    parameters:
+      target_player: "admin.target"     # Permission to target others
+      amount: "admin.money"              # Permission for money amounts
+      
+  restrictions:
+    max_uses_per_hour: 5                # Rate limiting
+    require_confirmation: true          # Require confirmation
+    admin_notification: true           # Notify admins when used
     
-    "formats": {
-      "command_success": [
-        "{theme.colors.success}════════════════════════",
-        "{theme.colors.success}✓ {title}",
-        "{theme.colors.text}{description}",
-        "{theme.colors.success}════════════════════════"
-      ],
-      "player_join": "{theme.colors.accent}» {theme.colors.text}{player} {theme.colors.secondary}joined the server",
-      "player_leave": "{theme.colors.accent}« {theme.colors.text}{player} {theme.colors.secondary}left the server"
-    }
-  }
-}
+  security:
+    validate_inputs: true               # Validate all inputs
+    prevent_exploits: true              # Prevent known exploits
+    audit_log: true                     # Log all executions
 ```
 
-### Notification Styling
-Style different types of notifications:
+### Safe Execution
+Protect against malicious commands:
 
-```json
-{
-  "notifications": {
-    "actionbar": {
-      "format": "{theme.colors.primary}[{type}] {theme.colors.text}{message}",
-      "colors": {
-        "info": "{theme.colors.info}",
-        "warning": "{theme.colors.warning}",
-        "error": "{theme.colors.error}"
-      }
-    },
-    "title": {
-      "format": {
-        "title": "{theme.colors.primary}{title}",
-        "subtitle": "{theme.colors.secondary}{subtitle}"
-      },
-      "timing": {
-        "fadeIn": 20,
-        "stay": 60,
-        "fadeOut": 20
-      }
-    },
-    "bossbar": {
-      "format": "{theme.colors.primary}[{server_name}] {theme.colors.text}{message}",
-      "colors": {
-        "info": "BLUE",
-        "warning": "YELLOW",
-        "error": "RED",
-        "success": "GREEN"
-      }
-    }
-  }
-}
+```yaml
+security:
+  sandbox_mode: true                    # Run in sandboxed environment
+  timeout: 30000                        # Maximum execution time (ms)
+  max_actions: 100                      # Maximum actions per command
+  prevent_recursion: true               # Prevent infinite loops
+  whitelist_only: false                 # Only allow whitelisted actions
+  
+  allowed_actions:                      # Whitelist specific actions
+    - "message"
+    - "heal"
+    - "feed"
+    - "teleport"
+  
+  blocked_actions:                      # Blacklist dangerous actions
+    - "command:op"
+    - "command:stop"
+    - "file_access"
 ```
 
-## 🎭 Dynamic Theming
+## 🛠️ Debugging Custom Commands
 
-### Time-based Themes
-Automatically change themes based on time:
-
-```json
-{
-  "dynamic": {
-    "time_based": {
-      "enabled": true,
-      "schedules": [
-        {
-          "time": "06:00-18:00",
-          "theme": "day_theme",
-          "transition": "smooth"
-        },
-        {
-          "time": "18:00-06:00", 
-          "theme": "night_theme",
-          "transition": "smooth"
-        }
-      ]
-    }
-  }
-}
-```
-
-### Event-based Themes
-Change themes during special events:
-
-```json
-{
-  "dynamic": {
-    "event_based": {
-      "enabled": true,
-      "events": {
-        "halloween": {
-          "start": "10-01",
-          "end": "11-01", 
-          "theme": "halloween_theme"
-        },
-        "christmas": {
-          "start": "12-15",
-          "end": "01-05",
-          "theme": "christmas_theme"
-        },
-        "server_birthday": {
-          "start": "06-01",
-          "end": "06-07",
-          "theme": "celebration_theme"
-        }
-      }
-    }
-  }
-}
-```
-
-### Mood-based Themes
-Change themes based on server mood/activity:
-
-```json
-{
-  "dynamic": {
-    "mood_based": {
-      "enabled": true,
-      "triggers": {
-        "high_activity": {
-          "condition": "player_count > 50",
-          "theme": "energetic_theme"
-        },
-        "peaceful": {
-          "condition": "player_count < 10 && time_night",
-          "theme": "calm_theme"
-        },
-        "pvp_active": {
-          "condition": "pvp_deaths > 5_per_hour",
-          "theme": "combat_theme"
-        }
-      }
-    }
-  }
-}
-```
-
-## 🎨 Theme Configuration
-
-### Global Theme Settings
-Configure theme system behavior:
-
-```toml
-[themes]
-# Enable theme system
-enabled = true
-
-# Default server theme
-defaultTheme = "default"
-
-# Allow players to change themes
-allowPlayerThemes = true
-
-# Theme cache settings
-cacheThemes = true
-cacheSize = 50
-cacheTTL = 3600
-
-# Theme update settings
-autoReload = true
-reloadOnChange = true
-
-[themes.permissions]
-# Permission-based theme access
-requirePermission = false
-premiumThemes = ["nether", "ocean", "custom"]
-vipThemes = ["dark", "ocean"]
-```
-
-### Player Theme Preferences
-Players can save theme preferences:
-
-```json
-{
-  "player_preferences": {
-    "uuid": "player-uuid-here",
-    "current_theme": "dark",
-    "favorite_themes": ["dark", "ocean", "nether"],
-    "auto_switch": {
-      "enabled": true,
-      "day_theme": "default",
-      "night_theme": "dark"
-    },
-    "customizations": {
-      "colors": {
-        "primary": "§d"
-      },
-      "gui": {
-        "decoration": "minecraft:emerald"
-      }
-    }
-  }
-}
-```
-
-## 🛠️ Theme Development Tools
-
-### Theme Editor
-Built-in theme editor for easy customization:
+### Debug Tools
+Debug and troubleshoot custom commands:
 
 ```bash
-/theme editor                   # Open theme editor GUI
-/theme editor <name>            # Edit specific theme
-/theme preview live             # Live preview while editing
-/theme validate <name>          # Validate theme syntax
+/customcommand debug <command>         # Debug command execution
+/customcommand trace <command>         # Trace command flow
+/customcommand validate <command>      # Validate command syntax
+/customcommand test dry-run <command>  # Dry run without execution
 ```
 
-### Theme Testing
-Test themes thoroughly before deployment:
+### Error Handling
+Handle errors gracefully in commands:
 
-```bash
-/theme test <name>              # Test theme functionality
-/theme test colors              # Test color combinations
-/theme test gui                 # Test GUI components
-/theme test animations          # Test animations
-```
-
-### Theme Sharing
-Share themes with the community:
-
-```bash
-/theme export <name> <format>   # Export theme (json, zip)
-/theme import <file>            # Import theme file
-/theme publish <name>           # Publish to theme repository
-/theme download <id>            # Download from repository
-```
-
-## 🎨 Advanced Styling Features
-
-### Hex Color Support
-Use hex colors for precise color control:
-
-```json
-{
-  "colors": {
-    "primary": "#FF6B35",     // Orange
-    "secondary": "#004E89",   // Blue
-    "accent": "#1A936F",      // Green
-    "gradient_start": "#FF6B35",
-    "gradient_end": "#F29E38"
-  }
-}
-```
-
-### CSS-like Styling
-Advanced styling with CSS-like properties:
-
-```json
-{
-  "styles": {
-    "button": {
-      "background": "linear-gradient(#FF6B35, #F29E38)",
-      "border": "2px solid #004E89",
-      "border-radius": "4px",
-      "padding": "8px 16px",
-      "font-weight": "bold",
-      "text-shadow": "1px 1px 2px #000000"
-    },
-    "container": {
-      "background": "rgba(0, 0, 0, 0.8)",
-      "backdrop-filter": "blur(5px)",
-      "box-shadow": "0 4px 8px rgba(0, 0, 0, 0.3)"
-    }
-  }
-}
-```
-
-### Responsive Design
-Themes that adapt to different screen sizes:
-
-```json
-{
-  "responsive": {
-    "enabled": true,
-    "breakpoints": {
-      "small": {
-        "condition": "gui_scale < 2",
-        "modifications": {
-          "font_size": "small",
-          "padding": "reduced"
-        }
-      },
-      "large": {
-        "condition": "gui_scale > 3",
-        "modifications": {
-          "font_size": "large",
-          "spacing": "increased"
-        }
-      }
-    }
-  }
-}
-```
-
-## 🔧 Troubleshooting Themes
-
-### Common Theme Issues
-
-#### Theme Not Loading
-- Check theme file syntax (valid JSON)
-- Verify theme is in correct directory
-- Check console for error messages
-- Validate theme with `/theme validate`
-
-#### Colors Not Displaying
-- Ensure proper color format (§ codes or hex)
-- Check client compatibility
-- Verify resource pack conflicts
-- Test with different Minecraft versions
-
-#### GUI Elements Missing
-- Check item references are valid
-- Verify slot assignments are correct
-- Test with different GUI sizes
-- Check for mod conflicts
-
-### Debug Commands
-```bash
-/theme debug <name>             # Debug specific theme
-/theme validate all             # Validate all themes
-/theme reload force             # Force reload themes
-/theme cache clear              # Clear theme cache
+```yaml
+command:
+  name: "robust_command"
+  description: "Command with error handling"
+  
+  error_handling:
+    on_error: "continue"                # continue, stop, rollback
+    log_errors: true
+    notify_player: true
+    fallback_actions:
+      - type: "message"
+        target: "{player}"
+        message: "§cCommand failed, but don't worry!"
+        
+  actions:
+    - type: "try"
+      actions:
+        - type: "risky_action"
+          target: "{player}"
+      catch:
+        - type: "message"
+          target: "{player}"
+          message: "§eRisky action failed, trying alternative..."
+        - type: "safe_alternative"
+          target: "{player}"
 ```
 
 ---
 
 ## 📚 Related Documentation
 
-- **[GUI System](GUI-System)** - GUI customization and configuration
-- **[Configuration](Configuration)** - Theme system configuration
-- **[Hex Colors](Hex-Colors)** - Complete hex color reference
-- **[Placeholders](Placeholders)** - Using placeholders in themes
+- **[Essential Commands](Essential-Commands.md)** - Built-in command reference
+- **[Permissions](Permissions.md)** - Permission system setup
+- **[GUI System](GUI-System.md)** - GUI integration for commands
+- **[Placeholders](Placeholders.md)** - Using placeholders in commands
 
 *Last Updated: August 6, 2025*
