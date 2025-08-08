@@ -1,4 +1,4 @@
-# Enhanced Bossbar System
+# Bossbar System
 
 The NeoEssentials Enhanced Bossbar System provides dynamic, multi-bossbar management with theme support, animations, and comprehensive customization options.
 
@@ -245,61 +245,28 @@ Current templates can be modified by extending the CustomBossbarManager class or
 
 ## 🔧 Placeholder Support
 
-### Built-in Placeholders
+### Player Placeholders
+- `{player_name}` - Player display name
+- `{player_uuid}` - Player UUID
+- `{player_health}` - Current health points
+- `{player_max_health}` - Maximum health points
+- `{player_level}` - Player experience level
+- `{player_world}` - Current world name
 
-#### Enhanced Placeholders
-- `{player_health}` - Player's current health (20.0)
-- `{player_max_health}` - Player's maximum health (20.0)  
-- `{player_health_percent}` - Health as percentage (100)
-- `{animated_title}` - Cycling animated title text
-- `{animated_subtitle}` - Cycling animated subtitle text
+### Server Placeholders
+- `{online}` - Current player count
+- `{max}` - Maximum player slots
+- `{tps}` - Server TPS (ticks per second)
 
-#### Animation Placeholders
-The enhanced system supports animated placeholders that cycle through different values:
+### Animation Placeholders
+- `{animated_title}` - Animated title text
+- `{animated_subtitle}` - Animated subtitle text
 
-**Animated Title Frames**:
-1. "Welcome to the Server!"
-2. "§6Welcome to the Server!"
-3. "§e§lWelcome to the Server!"
-4. "§6§lWelcome to the Server!"
-5. "Welcome to the Server!"
-
-**Animated Subtitle Frames**:
-1. "Enjoy your stay!"
-2. "Have fun and follow the rules!"
-3. "Welcome aboard, adventurer!"
-4. "Ready for an epic journey?"
-5. "Let the adventure begin!"
-
-#### Server Placeholders
-- `{server_name}` - Server name
-- `{server_players}` - Current player count
-- `{server_max_players}` - Maximum player count
-- `{server_tps}` - Server TPS (ticks per second)
-- `{server_memory_used}` - Memory usage percentage
-- `{server_memory_max}` - Maximum memory (MB)
-
-#### Time Placeholders
-- `{time}` - Current time (HH:mm)
-- `{date}` - Current date (MM/dd/yyyy)
-- `{datetime}` - Current date and time
-- `{world_time}` - Minecraft world time
-
-#### Utility Placeholders
-- `{random_1_10}` - Random number 1-10
-- `{random_1_100}` - Random number 1-100
-- `{neoessentials_version}` - Mod version
+**Animation Support**: The bossbar system integrates with the NeoEssentials animation system for cycling text content.
 
 ### Custom Placeholders
 
-Register custom placeholders for use in bossbars:
-
-```java
-// Example custom placeholder registration
-PlaceholderManager.registerPlaceholder("custom_data", (player, context) -> {
-    return "Your custom value";
-});
-```
+Custom placeholders can be registered through the NeoEssentials API for advanced use cases.
 
 ## ⚙️ Configuration
 
@@ -422,49 +389,40 @@ conditional_bossbar:
 - `neoessentials.bossbar.hide` - Hide bossbars
 - `neoessentials.bossbar.templates` - List available templates
 
-### Template-Specific Permissions
-- `neoessentials.bossbar.template.welcome` - Use welcome template
-- `neoessentials.bossbar.template.serverinfo` - Use server info template
-- `neoessentials.bossbar.template.event` - Use event template
-- `neoessentials.bossbar.template.warning` - Use warning template
-- `neoessentials.bossbar.template.progress` - Use progress template
-
 ### Administrative Permissions
-- `neoessentials.bossbar.admin` - All administrative functions
-- `neoessentials.bossbar.reload` - Reload bossbar configuration
-- `neoessentials.bossbar.debug` - Debug bossbar system
+- `neoessentials.moderation.basic` - Basic moderation permissions (required for bossbar commands)
+
+**Note**: The bossbar system currently uses the general moderation permission for access control.
 
 ## 🔍 Troubleshooting
 
 ### Common Issues
 
-#### Bossbar Not Displaying
-1. Check if bossbar system is enabled in configuration
-2. Verify player has appropriate permissions
-3. Ensure template exists and is properly formatted
+#### Bossbar Not Showing
+1. Check player permissions: `neoessentials.bossbar.show`
+2. Verify template exists: `/bossbar templates`
+3. Check if player already has multiple bossbars (system supports multiple per player)
+4. Ensure the template name is spelled correctly
+
+#### Template Not Found
+1. Use `/bossbar templates` to list available templates
+2. Verify template name spelling (case-sensitive)
+3. Available templates: welcome, serverinfo, event, warning, progress, health, animated_welcome
 
 #### Placeholders Not Working
-1. Verify placeholder syntax is correct
-2. Check if placeholder is registered
-3. Ensure player context is available
+1. Ensure placeholder syntax is correct: `{placeholder_name}`
+2. Check if placeholder is registered in the system
+3. Some placeholders require specific server conditions
+
+#### Animation Issues
+1. Check if AnimationManager is properly initialized
+2. Verify animation configuration files in `config/neoessentials/`
+3. Animation frames update automatically every few seconds
 
 #### Performance Issues
-1. Reduce update intervals for frequently updating bossbars
-2. Limit maximum bossbars per player
-3. Optimize placeholder calculations
-
-### Debug Commands
-
-```bash
-# Check bossbar system status
-/neoessentials debug bossbar
-
-# Test placeholder resolution
-/placeholder test "{server_players} players online"
-
-# Validate bossbar templates
-/bossbar validate templates
-```
+1. Multiple bossbars per player are supported but may impact performance
+2. Limit frequent updates to avoid client lag
+3. Use appropriate durations to prevent bossbar spam
 
 ## 📊 Usage Examples
 
