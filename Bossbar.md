@@ -21,129 +21,86 @@ The enhanced bossbar system allows administrators to:
 - **Individual Management**: Each bossbar can be updated, styled, and removed independently
 
 ### Theme System
-The enhanced bossbar system includes 4 built-in themes for consistent styling:
+The bossbar system includes 4 built-in themes for consistent styling:
 
 #### Default Theme
-```yaml
-default:
-  title_format: "§f§l{title}"
-  subtitle_format: "§7{subtitle}"
-  color: "WHITE"
-  style: "PROGRESS"
-```
+- **Title Format**: "§f§l{title}"
+- **Subtitle Format**: "§7{subtitle}"
+- **Color**: WHITE
+- **Style**: PROGRESS
 
 #### Modern Theme
-```yaml
-modern:
-  title_format: "§b§l► {title} §b§l◄"
-  subtitle_format: "§f{subtitle}"
-  color: "BLUE"
-  style: "NOTCHED_10"
-```
+- **Title Format**: "§b§l► {title} §b§l◄"
+- **Subtitle Format**: "§f{subtitle}"
+- **Color**: BLUE
+- **Style**: NOTCHED_10
 
 #### Classic Theme
-```yaml
-classic:
-  title_format: "§6§l═══ {title} ═══"
-  subtitle_format: "§e{subtitle}"
-  color: "YELLOW"
-  style: "NOTCHED_6"
-```
+- **Title Format**: "§6§l═══ {title} ═══"
+- **Subtitle Format**: "§e{subtitle}"
+- **Color**: YELLOW
+- **Style**: NOTCHED_6
 
 #### Minimalist Theme
-```yaml
-minimalist:
-  title_format: "§f{title}"
-  subtitle_format: "§8{subtitle}"
-  color: "WHITE"
-  style: "PROGRESS"
-```
+- **Title Format**: "§f{title}"
+- **Subtitle Format**: "§8{subtitle}"
+- **Color**: WHITE
+- **Style**: PROGRESS
 
-### Advanced Templates
+**Note**: Theme support is implemented in the manager but not exposed through commands in the current version.
 
-#### Enhanced Welcome Template
-**Purpose**: Animated welcome experience for new players
-```yaml
-animated_welcome:
-  title: "{animated_title}"
-  text: "{animated_subtitle}"
-  color: "YELLOW"
-  style: "PROGRESS"
-  duration: 15
-  progress: 100
-  animation_frames: 5
-```
-
-#### Health Status Template
-**Purpose**: Real-time health monitoring
-```yaml
-health:
-  title: "§c§lHealth Status"
-  text: "§fHealth: §a{player_health}§f/§a{player_max_health}"
-  color: "RED"
-  style: "PROGRESS"
-  duration: 30
-  progress: "{player_health_percent}"
-  update_interval: 1
-```
-
-### Enhanced Pre-defined Templates
+### Pre-defined Templates
 
 #### Welcome Template
 **Purpose**: Welcome new players to the server
-```yaml
-welcome:
-  text: "Welcome to {server_name}, {player_name}!"
-  color: "GREEN"
-  style: "SOLID"
-  duration: 5
-  progress: 100
-```
+- **Text**: "§6§lWelcome to the Server! - §7Enjoy your stay and have fun!"
+- **Color**: YELLOW
+- **Style**: PROGRESS
+- **Progress**: 100%
 
 #### Server Info Template
 **Purpose**: Display real-time server information
-```yaml
-serverinfo:
-  text: "Players: {server_players}/{server_max_players} | TPS: {server_tps} | Memory: {server_memory_used}%"
-  color: "BLUE"
-  style: "SEGMENTED_10"
-  duration: 15
-  progress: "{server_memory_used}"
-  updateInterval: 2
-```
+- **Text**: "§b§lServer Information - §fOnline: §a{online}§f/§a{max} §7| §fTPS: §a{tps}"
+- **Color**: BLUE
+- **Style**: NOTCHED_10
+- **Progress**: 80%
 
 #### Event Template
 **Purpose**: Announce server events
-```yaml
-event:
-  text: "🎉 Server Event: {event_name} - {event_description}"
-  color: "YELLOW"
-  style: "SOLID"
-  duration: 30
-  progress: 100
-```
+- **Text**: "§d§lEvent Announcement - §fCheck out the latest server events!"
+- **Color**: PURPLE
+- **Style**: NOTCHED_6
+- **Progress**: 100%
 
 #### Warning Template
 **Purpose**: Display warning messages
-```yaml
-warning:
-  text: "⚠️ Warning: {warning_message}"
-  color: "RED"
-  style: "SOLID"
-  duration: 8
-  progress: 100
-```
+- **Text**: "§c§lWarning - §fPlease read the server rules!"
+- **Color**: RED
+- **Style**: PROGRESS
+- **Progress**: 100%
+- **Effects**: Darkens screen
 
 #### Progress Template
 **Purpose**: Show progress indicators
-```yaml
-progress:
-  text: "Progress: {progress_text} - {progress_percent}%"
-  color: "PURPLE"
-  style: "SEGMENTED_20"
-  duration: 60
-  progress: "{progress_percent}"
-```
+- **Text**: "§e§lProgress - §fTask in progress..."
+- **Color**: YELLOW
+- **Style**: NOTCHED_20
+- **Progress**: 50%
+- **Effects**: Plays boss music
+
+#### Health Template
+**Purpose**: Real-time health monitoring
+- **Text**: "§c§lHealth Status - §fHealth: §a{health}§f/§a{maxhealth}"
+- **Color**: RED
+- **Style**: PROGRESS
+- **Progress**: 100%
+
+#### Animated Welcome Template
+**Purpose**: Animated welcome experience for new players
+- **Text**: "§6§l{animated_title} - §7{animated_subtitle}"
+- **Color**: YELLOW
+- **Style**: PROGRESS
+- **Progress**: 100%
 
 ## 🎮 Commands
 
@@ -282,34 +239,9 @@ Available bossbar styles:
 
 ### Custom Template Configuration
 
-Create custom templates in `config/neoessentials/templates/bossbar.yml`:
+**Note**: Template customization is currently managed programmatically. JSON-based template configuration is planned for future versions.
 
-```yaml
-custom_template:
-  text: "Your custom message here with {placeholders}"
-  color: "BLUE"
-  style: "SEGMENTED_10"
-  duration: 20
-  progress: 100
-  updateInterval: 5
-  autoRemove: true
-  playSound: true
-  soundType: "BLOCK_NOTE_BLOCK_PLING"
-```
-
-### Template Properties
-
-| Property | Type | Description | Default |
-|----------|------|-------------|---------|
-| `text` | String | Bossbar text (supports placeholders) | Required |
-| `color` | String | Bossbar color | "BLUE" |
-| `style` | String | Bossbar style | "SOLID" |
-| `duration` | Integer | Display duration in seconds | 10 |
-| `progress` | Integer/String | Progress percentage (0-100) or placeholder | 100 |
-| `updateInterval` | Integer | Update interval in seconds | 0 (no updates) |
-| `autoRemove` | Boolean | Auto-remove when duration expires | true |
-| `playSound` | Boolean | Play sound when displayed | false |
-| `soundType` | String | Sound to play | "BLOCK_NOTE_BLOCK_PLING" |
+Current templates can be modified by extending the CustomBossbarManager class or through the API.
 
 ## 🔧 Placeholder Support
 
@@ -373,74 +305,53 @@ PlaceholderManager.registerPlaceholder("custom_data", (player, context) -> {
 
 ### Global Bossbar Settings
 
-```toml
-[bossbar]
-# Enable bossbar system
-enabled = true
+The bossbar system is currently configured through code and templates are managed programmatically. Configuration files are handled through the NeoEssentials JSON configuration system in `config/neoessentials/`.
 
-# Default duration for bossbars (seconds)
-defaultDuration = 10
+### Template Management
 
-# Maximum bossbars per player
-maxPerPlayer = 3
+Templates are currently defined in the CustomBossbarManager class and include:
+- **welcome** - Welcome message for new players
+- **serverinfo** - Server information display
+- **event** - Event announcements
+- **warning** - Warning messages
+- **progress** - Progress indicators
+- **health** - Health status display
+- **animated_welcome** - Animated welcome message
 
-# Enable template system
-enableTemplates = true
+### Default Settings
 
-# Auto-remove expired bossbars
-autoRemove = true
+- **Default Duration**: 10 seconds
+- **Multi-Bossbar Support**: Yes (multiple bossbars per player)
+- **Animation Support**: Yes (through AnimationManager integration)
+- **Placeholder Support**: Yes (player, server, and custom placeholders)
+- **Theme Support**: Yes (4 built-in themes)
 
-# Default update interval (seconds)
-defaultUpdateInterval = 0
-```
+### Future Configuration
 
-### Template-Specific Settings
-
-```toml
-[bossbar.templates.welcome]
-enabled = true
-autoShow = true  # Automatically show to new players
-showDelay = 2    # Delay before showing (seconds)
-
-[bossbar.templates.serverinfo]
-enabled = true
-updateInterval = 5
-showToAdmins = true  # Only show to admins
-
-[bossbar.templates.event]
-enabled = true
-broadcastByDefault = true  # Broadcast to all players
-requirePermission = "neoessentials.events.view"
-```
+Template and theme customization through JSON configuration files is planned for future versions.
 
 ## 🎭 Event Integration
 
 ### Automatic Events
 
-The bossbar system can automatically display bossbars for certain events:
+The bossbar system automatically integrates with player events:
 
 #### Player Join Event
-```yaml
-player_join:
-  template: "welcome"
-  delay: 2
-  enabled: true
-```
+- Automatically shows the "welcome" template when players join
+- Duration: 10 seconds
+- Template: "§6§lWelcome to the Server! - §7Enjoy your stay and have fun!"
 
-#### Server Events
-```yaml
-server_restart:
-  template: "warning"
-  text: "Server restart in {restart_time} minutes!"
-  duration: 30
-  broadcast: true
-```
+#### Player Leave Event
+- Automatically cleans up all active bossbars for the player
+- Clears animation data to prevent memory leaks
 
-### Custom Event Triggers
+### Animation Integration
 
-Create custom event triggers in your configuration:
-
-```toml
+The bossbar system integrates with the NeoEssentials animation system:
+- Supports animated titles and subtitles
+- 20-frame animation cycles
+- Automatic frame updates
+- Animation cleanup on player disconnect
 [bossbar.events]
 # Show bossbar when player reaches certain level
 [bossbar.events.level_up]
