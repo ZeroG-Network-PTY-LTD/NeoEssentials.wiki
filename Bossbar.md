@@ -145,60 +145,9 @@ progress:
   progress: "{progress_percent}"
 ```
 
-## 🎮 Enhanced Commands
+## 🎮 Commands
 
-### Theme-Based Display Commands
-
-#### `/bossbar show <template> [theme] [player] [duration]`
-Display a bossbar using a predefined template with optional theme styling.
-
-**Examples**:
-```bash
-# Show welcome bossbar with default theme
-/bossbar show welcome
-
-# Show server info with modern theme to specific player
-/bossbar show serverinfo modern Steve 30
-
-# Show health status with classic theme
-/bossbar show health classic 60
-```
-
-**Permissions**: `neoessentials.bossbar.show`, `neoessentials.bossbar.show.others`, `neoessentials.bossbar.theme.use`
-
----
-
-#### `/bossbar themed <template> <theme> [player] [duration]`
-Display a themed bossbar with enhanced styling options.
-
-**Examples**:
-```bash
-# Show themed welcome with modern styling
-/bossbar themed welcome modern
-
-# Broadcast themed announcement with classic styling
-/bossbar themed event classic @a 45
-```
-
-**Permission**: `neoessentials.bossbar.themed`
-
----
-
-#### `/bossbar multi <template1> <template2> [template3] [player]`
-Display multiple bossbars simultaneously to a player.
-
-**Examples**:
-```bash
-# Show welcome and server info together
-/bossbar multi welcome serverinfo
-
-# Show health, progress, and event info
-/bossbar multi health progress event Steve
-```
-
-**Permission**: `neoessentials.bossbar.multi`
-
----
+### Display Commands
 
 #### `/bossbar show <template> [player] [duration]`
 Display a bossbar using a predefined template.
@@ -636,6 +585,6 @@ conditional_bossbar:
 
 ---
 
-**Related Documentation**: [Placeholders](Placeholders) | [Configuration](Configuration) | [Essential Commands](Essential-Commands)
+**Related Documentation**: [Placeholders](Placeholders.md) | [Configuration](Configuration.md) | [Essential Commands](Essential-Commands.md)
 
-*Last Updated: August 3, 2025*
+*Last Updated: August 6, 2025*
