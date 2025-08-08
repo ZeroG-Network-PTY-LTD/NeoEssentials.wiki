@@ -184,6 +184,22 @@ Broadcast a bossbar to all online players.
 
 ---
 
+#### `/bossbar announce <template> <duration>`
+Alias for broadcast - announce a bossbar to all online players.
+
+**Examples**:
+```bash
+# Announce event for 60 seconds
+/bossbar announce event 60
+
+# Announce warning for 10 seconds
+/bossbar announce warning 10
+```
+
+**Permission**: `neoessentials.bossbar.broadcast`
+
+---
+
 #### `/bossbar create <text> [player] [duration]`
 Create a custom bossbar with specified text.
 
