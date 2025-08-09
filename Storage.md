@@ -41,13 +41,6 @@ config/neoessentials/
     ├── main_[timestamp].json
     ├── economy_[timestamp].json
     └── ...
-
-run/neoessentials/             # Runtime data storage
-├── players/                   # Player data (runtime)
-├── homes/                     # Player homes (runtime)
-├── warps/                     # Server warps (runtime)
-├── economy/                   # Economy data (runtime)
-└── cache/                     # Temporary cache files
 ```
 
 ### JSON Data Format
