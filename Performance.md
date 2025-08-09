@@ -1,147 +1,311 @@
-# Performance
+# Permissions
 
-NeoEssentials includes basic performance monitoring and optimization systems to help track your server's performance. The performance system provides command execution tracking, memory usage monitoring, and caching functionality.
+NeoEssentials includes a comprehensive permission system that provides fine-grained control over player access to commands and features. The system supports group-based permissions with inheritance, individual player permissions, temporary permissions, and wildcard support.
 
-## 📊 Performance Monitoring
+## 📋 Permission System Overview
 
-### Available Performance Commands
-Monitor server performance with these commands:
+### Features
+- **Group-based Permissions** - Organize players into permission groups
+- **Permission Inheritance** - Groups can inherit permissions from parent groups
+- **Individual Player Permissions** - Override group permissions for specific players
+- **Temporary Permissions** - Grant permissions for a limited time
+- **Wildcard Support** - Use `*` for broader permission grants
+- **Permission Caching** - Optimized performance through permission caching
+- **Prefix/Suffix Support** - Visual indicators for player groups
 
-```bash
-/performance stats             # Show performance statistics
-/performance memory           # Show memory usage information
-/performance cache clear      # Clear performance cache
-/performance cache info       # Show cache statistics
-/performance async            # Show async executor statistics
-/performance gc               # Trigger garbage collection
-```
+### Default Groups
+NeoEssentials comes with four default permission groups:
 
-### Performance Monitoring Features
-The performance system tracks:
+- **default** - Basic player permissions
+- **vip** - Enhanced player permissions with some bypass abilities
+- **moderator** - Moderation permissions with user management capabilities
+- **admin** - Full administrative access to all features
 
-**Key Metrics:**
-- **Command Performance** - Execution times and frequency tracking
-- **Memory Usage** - JVM heap and non-heap memory monitoring
-- **Cache Statistics** - Performance cache size and efficiency
-- **System Metrics** - Basic system load and uptime information
+## 🔧 Permission Commands
 
-### Performance Statistics
-View comprehensive performance statistics:
+### Group Management
+Manage permission groups and their settings:
 
 ```bash
-/performance stats
+# List all groups
+/permissions group list
+
+# View group information
+/permissions group info <group>
+
+# Create a new group
+/permissions group create <name> <prefix>
+
+# Delete a group
+/permissions group delete <group>
+
+# Add permission to group
+/permissions group permission add <group> <permission>
+
+# Remove permission from group
+/permissions group permission remove <group> <permission>
+
+# Set group inheritance
+/permissions group inheritance <group> <parent>
+
+# Set group prefix/suffix
+/permissions group prefix <group> <prefix>
+/permissions group suffix <group> <suffix>
 ```
 
-**Example Output:**
-```
-=== Performance Statistics ===
-Average Command Time: 2.45ms
-Total Commands: 1,247
-Memory Usage: 65.2%
-Cache Size: 128
-```
-
-## ⚡ Performance Optimization
-
-### Caching System
-NeoEssentials includes a basic caching system for frequently accessed data:
+### User Management
+Manage individual player permissions:
 
 ```bash
-/performance cache clear       # Clear all cached data
-/performance cache info        # Show cache statistics
+# View player permission info
+/permissions user <player> info
+
+# Set player's group
+/permissions user <player> group set <group>
+
+# Add permission to player
+/permissions user <player> permission add <permission>
+
+# Remove permission from player
+/permissions user <player> permission remove <permission>
+
+# Add temporary permission (in seconds)
+/permissions user <player> permission temp <permission> <duration>
+
+# Clear player's custom permissions
+/permissions user <player> clear
 ```
 
-**Cache Features:**
-- **Command Result Caching** - Caches frequently executed command results
-- **Automatic Expiration** - Cache entries expire after 5 minutes
-- **Memory Management** - Cache size limited to 1000 entries
-- **Performance Tracking** - Tracks cache hit/miss ratios
-
-### Memory Management
-Monitor and manage memory usage:
+### System Commands
+System-level permission management:
 
 ```bash
-/performance memory           # Show detailed memory information
-/performance gc              # Trigger garbage collection (admin only)
+# Check player's permission
+/permissions check <player> <permission>
+
+# View permission statistics
+/permissions stats
+
+# List common permission nodes
+/permissions nodes
+
+# Reload permission system
+/permissions reload
 ```
 
-**Memory Information Includes:**
-- Used Memory (MB)
-- Free Memory (MB) 
-- Maximum Memory (MB)
-- Memory Usage Percentage
+## 🎯 Permission Nodes
 
-## 📈 Performance Analysis
+### Essential Commands
+Core utility commands for players:
 
-### Command Performance Tracking
-NeoEssentials automatically tracks command execution performance:
+```
+neoessentials.heal              # Heal self
+neoessentials.heal.others       # Heal other players
+neoessentials.feed              # Feed self
+neoessentials.feed.others       # Feed other players
+neoessentials.god               # God mode for self
+neoessentials.god.others        # God mode for others
+neoessentials.fly               # Flight for self
+neoessentials.fly.others        # Flight for others
+neoessentials.vanish            # Vanish mode
+neoessentials.workbench         # Portable workbench
+neoessentials.anvil             # Portable anvil
+neoessentials.enderchest        # Portable ender chest
+```
 
-- **Execution Time Tracking** - Monitors how long commands take to execute
-- **Command Frequency** - Tracks which commands are used most often  
-- **Performance Warnings** - Logs commands that take longer than 100ms
-- **Historical Data** - Maintains performance metrics for analysis
+### Teleportation System
+Teleportation and location-based commands:
 
-### System Metrics
-Basic system performance information is available:
+```
+neoessentials.home              # Use homes
+neoessentials.sethome           # Set homes
+neoessentials.delhome           # Delete homes
+neoessentials.homes             # List homes
+neoessentials.spawn             # Use spawn
+neoessentials.spawn.set         # Set spawn point
+neoessentials.warp              # Use warps
+neoessentials.warp.set          # Create warps
+neoessentials.warp.delete       # Delete warps
+neoessentials.tp                # Basic teleportation
+neoessentials.tp.others         # Teleport others
+neoessentials.tpa               # TPA requests
+neoessentials.back              # Return to previous location
+```
 
-- **Memory Usage** - JVM heap and non-heap memory statistics
-- **System Load** - Operating system load average
-- **Uptime** - Server runtime information
-- **CPU Information** - Available processor cores
+### Moderation Commands
+Player management and moderation tools:
 
-### Performance Reports
-Generate performance reports with command execution data:
+```
+neoessentials.kick              # Kick players
+neoessentials.ban               # Ban players
+neoessentials.tempban           # Temporary bans
+neoessentials.mute              # Mute players
+neoessentials.jail              # Jail players
+neoessentials.vanish.see        # See vanished players
+```
 
+### Economy System
+Economic features and shop management:
+
+```
+neoessentials.balance           # View balance
+neoessentials.pay               # Pay other players
+neoessentials.eco.give          # Give money to players
+neoessentials.eco.take          # Take money from players
+neoessentials.shop.use          # Use shops
+neoessentials.shop.create       # Create shops
+neoessentials.shop.admin        # Shop administration
+```
+
+### Administration
+Server administration and configuration:
+
+```
+neoessentials.config.reload     # Reload configurations
+neoessentials.permissions.*     # Permission management
+neoessentials.performance.admin # Performance monitoring
+neoessentials.security.admin    # Security administration
+```
+
+### Wildcard Permissions
+Broad permission grants:
+
+```
+neoessentials.*                 # All NeoEssentials permissions
+neoessentials.teleport.*        # All teleportation permissions
+neoessentials.moderation.*      # All moderation permissions
+neoessentials.economy.*         # All economy permissions
+*                              # All permissions (use with caution)
+```
+
+## 🔐 Permission Groups
+
+### Default Group Configuration
+
+#### Default Group
+Basic permissions for all players:
+```
+neoessentials.home
+neoessentials.sethome
+neoessentials.spawn
+neoessentials.balance
+neoessentials.pay
+neoessentials.msg
+neoessentials.reply
+```
+
+#### VIP Group
+Enhanced permissions with bypass abilities:
+```
+Inherits: default
+Additional permissions:
+neoessentials.fly
+neoessentials.heal
+neoessentials.feed
+neoessentials.bypass.cooldown.teleport
+neoessentials.bossbar.show
+```
+
+#### Moderator Group
+Moderation capabilities:
+```
+Inherits: vip
+Additional permissions:
+neoessentials.kick
+neoessentials.mute
+neoessentials.jail
+neoessentials.vanish
+neoessentials.vanish.see
+neoessentials.permissions.check
+```
+
+#### Admin Group
+Full administrative access:
+```
+Inherits: moderator
+Additional permissions:
+neoessentials.*
+neoessentials.config.*
+neoessentials.permissions.*
+neoessentials.performance.admin
+```
+
+## ⚙️ Configuration
+
+### Permission Integration
+The permission system integrates with:
+- **Minecraft's built-in OP system** - OPs automatically have all permissions
+- **Fallback permissions** - Basic permissions granted when permission system fails
+- **External permission plugins** - Compatibility with other permission systems
+
+### Performance Optimization
+- **Permission Caching** - Reduces database lookups
+- **Lazy Loading** - Permissions loaded only when needed
+- **Batch Operations** - Efficient bulk permission changes
+
+### Storage
+- Permissions are stored persistently and survive server restarts
+- Player group assignments are maintained across sessions
+- Temporary permissions automatically expire
+
+## 📝 Usage Examples
+
+### Setting Up Groups
 ```bash
-/performance stats             # View current performance statistics
+# Create a builder group
+/permissions group create builder "&e[Builder] "
+
+# Give building permissions
+/permissions group permission add builder neoessentials.fly
+/permissions group permission add builder neoessentials.god
+/permissions group permission add builder neoessentials.give
+
+# Set inheritance from VIP
+/permissions group inheritance builder vip
 ```
 
-The performance report includes:
-- Average command execution time
-- Total commands executed
-- Memory usage percentage
-- Cache utilization
-- Most used commands
-- Slowest performing commands
+### Managing Players
+```bash
+# Promote a player to moderator
+/permissions user Steve group set moderator
 
-## 🔧 Performance Configuration
+# Give temporary admin access for 1 hour
+/permissions user Steve permission temp neoessentials.* 3600
 
-### Basic Configuration
-Performance monitoring can be configured through the PerformanceManager:
+# Check what permissions a player has
+/permissions user Steve info
+/permissions check Steve neoessentials.fly
+```
 
-**Performance Settings:**
-- **Monitoring Enabled** - Toggle performance tracking on/off
-- **Cache Size** - Maximum number of cached entries (default: 1000)
-- **Cache Expiration** - Cache entry lifetime (default: 5 minutes)
-- **Warning Threshold** - Command execution time warning (default: 100ms)
+### Debugging Permissions
+```bash
+# Check if player has specific permission
+/permissions check Alex neoessentials.tp
 
-## 📋 Best Practices
+# View detailed permission breakdown
+/permissions user Alex info
 
-### Performance Tips
-To optimize NeoEssentials performance:
+# Check group permissions
+/permissions group info moderator
+```
 
-1. **Monitor Command Performance** - Use `/performance stats` regularly to check command execution times
-2. **Clear Cache When Needed** - Use `/performance cache clear` if you suspect cache issues
-3. **Monitor Memory Usage** - Use `/performance memory` to check JVM memory consumption
-4. **Check for Slow Commands** - Commands taking over 100ms will be logged as warnings
+## 🛡️ Security Best Practices
 
-### Troubleshooting Performance Issues
+### Permission Hierarchy
+- Use inheritance to maintain clean permission structures
+- Avoid granting wildcard permissions (`*`) unnecessarily
+- Regularly audit group permissions
 
-**High Memory Usage:**
-1. Check `/performance memory` for current usage
-2. Use `/performance gc` to trigger garbage collection
-3. Clear performance cache with `/performance cache clear`
+### Temporary Permissions
+- Use temporary permissions for short-term access
+- Monitor temporary permission usage through logs
+- Set reasonable duration limits
 
-**Slow Command Execution:**
-1. Check `/performance stats` for average execution times
-2. Review server logs for performance warnings
-3. Consider reducing server load or optimizing configurations
-
-**Cache Issues:**
-1. Check cache statistics with `/performance cache info`
-2. Clear cache if needed with `/performance cache clear`
-3. Monitor cache hit/miss ratios in performance statistics
+### Regular Maintenance
+- Review and update group permissions regularly
+- Remove unused groups and permissions
+- Monitor permission usage statistics
 
 ---
 
-*For additional support with performance issues, consult the server logs or contact the NeoEssentials development team.*
+*For detailed permission node documentation, use `/permissions nodes` in-game or consult the [API documentation](API.md).*
