@@ -2,8 +2,7 @@
 
 NeoEssentials provides a comprehensive command system with 40+ commands organized into logical categories. The system uses Minecraft's native brigadier command framework with advanced permission integration, error handling, and performance monitoring.
 
-**Version**: NeoEssentials 2.1.0  
-**Last Updated**: September 7, 2025
+**Version**: NeoEssentials 1.0.2
 
 ## 🎯 Command System Overview
 
@@ -427,9 +426,8 @@ Commands integrate with the permission system:
 
 ---
 
-**Related Documentation**: [Permissions](Permissions) | [Configuration](Configuration) | [Economy](Economy) | [API Documentation](API_DOCUMENTATION)
+**Related Documentation**: [Permissions](Permissions.md) | [Configuration](Configuration.md) | [Economy](Economy.md) | [API Documentation](API_DOCUMENTATION.md)
 
-*Last Updated: September 7, 2025 - NeoEssentials 2.1.0*
 
 ---
 
@@ -560,10 +558,10 @@ Commands are registered through a centralized system in `CommandRegistry.java`:
 
 ### 📚 Related Documentation
 
-- [Permissions](Permissions) - Permission system guide
-- [Configuration](Configuration) - Configuration management
-- [Teleportation](Teleportation) - Teleportation system details
-- [Economy](Economy) - Economy system documentation
-- [API Documentation](API_DOCUMENTATION) - Developer API reference
+- [Permissions](Permissions.md) - Permission system guide
+- [Configuration](Configuration.md) - Configuration management
+- [Teleportation](Teleportation.md) - Teleportation system details
+- [Economy](Economy.md) - Economy system documentation
+- [API Documentation](API_DOCUMENTATION.md) - Developer API reference
 
 ---
