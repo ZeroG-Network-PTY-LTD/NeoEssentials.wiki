@@ -320,5 +320,3 @@ chmod -R 755 neoessentials/
 - [Configuration Guide](Configuration) - Detailed configuration options
 - [Quick Start Guide](Quick-Start) - Get started quickly
 - [Commands Reference](Commands) - Complete command documentation
-
-*Last Updated: September 7, 2025*
