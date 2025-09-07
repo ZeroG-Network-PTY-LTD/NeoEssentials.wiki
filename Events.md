@@ -1,30 +1,30 @@
 # Events System
 
-NeoEssentials provides a comprehensive custom event system built on NeoForge's event bus, offering integration points for other mods and advanced server functionality. The system includes custom event classes, shop transaction events, economy events, teleportation events, and moderation events.
+NeoEssentials provides a custom event system built on NeoForge's event bus, offering integration points for other mods and server functionality. The system includes custom event classes for economy transactions, teleportation, moderation, and player activities.
 
 ## 🎯 Event Architecture
 
 ### Core Event Classes
-NeoEssentials implements a sophisticated event hierarchy:
+NeoEssentials implements a streamlined event hierarchy:
 
 #### Base Event Classes
-- **`NeoEssentialsEvent`** - Base class for all custom events, provides player context
-- **`CancellableNeoEssentialsEvent`** - Base class for cancellable events with ICancellableEvent interface
-- **Event Categories**: Economy, Teleportation, Moderation, Player, Placeholder, Kit, and Shop events
+- **`NeoEssentialsEvent`** - Base class for all custom events, provides player context and UUID access
+- **`CancellableNeoEssentialsEvent`** - Base class for cancellable events implementing ICancellableEvent interface
+- **Event Categories**: Economy, Home, Warp, Kit, Messaging, Teleport, Moderation, Player, and Placeholder events
 
 #### Event Handlers
-- **`NeoEssentialsEventHandler`** - Main event handler with custom event definitions
-- **`ShopEventHandler`** - Specialized handler for shop creation and transactions
-- **`UIEventHandler`** - UI and player interaction events
-- **Multiple @EventBusSubscriber classes** - Distributed event handling throughout the codebase
+- **`NeoEssentialsEventHandler`** - Main event handler containing all custom event definitions (events.NeoEssentialsEventHandler)
+- **`NeoEssentialsEventHandler`** (main package) - Core Minecraft event handling for block interactions, shop protection, and jail restrictions
+- **`UIEventHandler`** - UI events and player join handling for tablist integration
+- **`ShopEventHandler`** - Shop creation and transaction event handling
 
 ### Event Integration
 Events integrate with:
-- **NeoForge Event Bus** - Native Minecraft/NeoForge event system
-- **Custom Event Broadcasting** - Internal event system for mod integration
-- **Discord Integration** - Events can trigger Discord notifications
-- **Permission System** - Events respect permission-based access control
-- **Economy System** - Transaction events with economy integration
+- **NeoForge Event Bus** - Native Minecraft/NeoForge event system using @EventBusSubscriber annotation
+- **Custom Event Broadcasting** - Internal event system for mod integration points
+- **Shop System** - Block interaction events for shop sign and chest protection
+- **Moderation System** - Events for jail restrictions and player moderation
+- **Teleportation System** - Events for home, warp, and teleport requests
 
 ---
 
@@ -42,7 +42,7 @@ public class EconomyBalanceChangeEvent extends NeoEssentialsEvent {
     // Fields: oldBalance, newBalance, reason, transactionType
     public BigDecimal getOldBalance();
     public BigDecimal getNewBalance(); 
-    public BigDecimal getChange();
+    public BigDecimal getChange();        // Calculated: newBalance - oldBalance
     public String getReason();
     public TransactionType getType();
 }
@@ -62,7 +62,7 @@ public class EconomyTransactionEvent extends CancellableNeoEssentialsEvent {
     public BigDecimal getAmount();
     public String getReason();
     public TransactionType getType();
-    public ServerPlayer getOtherPlayer(); // For transfers
+    public ServerPlayer getOtherPlayer(); // For transfers, otherwise null
 }
 ```
 
@@ -72,6 +72,7 @@ public class EconomyTransactionEvent extends CancellableNeoEssentialsEvent {
 public void onBalanceChange(EconomyBalanceChangeEvent event) {
     ServerPlayer player = event.getPlayer();
     BigDecimal change = event.getChange();
+    String reason = event.getReason();
     // Handle balance change logic
 }
 
@@ -85,15 +86,90 @@ public void onTransaction(EconomyTransactionEvent event) {
 
 ---
 
-## 🚀 Teleportation Events
+## 🏠 Home & Warp Events
 
-### Core Teleportation Events
+### Home Events
+| Event Class | Description | Cancellable |
+|-------------|-------------|-------------|
+| `HomeSetEvent` | Fired when a player sets a home | ✅ |
+| `HomeTeleportEvent` | Fired when a player teleports to a home | ✅ |
+| `HomeDeleteEvent` | Fired when a player deletes a home | ✅ |
+
+#### HomeSetEvent
+```java
+public class HomeSetEvent extends CancellableNeoEssentialsEvent {
+    public String getHomeName();
+    public double getX();
+    public double getY(); 
+    public double getZ();
+    public String getWorld();
+}
+```
+
+#### HomeTeleportEvent
+```java
+public class HomeTeleportEvent extends CancellableNeoEssentialsEvent {
+    public String getHomeName();
+    public double getX();
+    public double getY();
+    public double getZ();
+    public String getWorld();
+}
+```
+
+#### HomeDeleteEvent
+```java
+public class HomeDeleteEvent extends CancellableNeoEssentialsEvent {
+    public String getHomeName();
+}
+```
+
+### Warp Events
+| Event Class | Description | Cancellable |
+|-------------|-------------|-------------|
+| `WarpTeleportEvent` | Fired when a player teleports to a warp | ✅ |
+
+#### WarpTeleportEvent
+```java
+public class WarpTeleportEvent extends CancellableNeoEssentialsEvent {
+    public String getWarpName();
+    public double getX();
+    public double getY();
+    public double getZ();
+    public String getWorld();
+}
+```
+
+### Usage Example
+```java
+@SubscribeEvent
+public void onHomeSet(HomeSetEvent event) {
+    ServerPlayer player = event.getPlayer();
+    String homeName = event.getHomeName();
+    
+    // Custom logic - e.g., limit homes in certain worlds
+    if (event.getWorld().equals("nether")) {
+        event.setCanceled(true);
+        player.sendSystemMessage(Component.literal("Cannot set homes in the Nether!"));
+    }
+}
+
+@SubscribeEvent
+public void onHomeTeleport(HomeTeleportEvent event) {
+    // Log home teleportation for analytics
+    logTeleportEvent(event.getPlayer(), "HOME", event.getHomeName());
+}
+```
+
+---
+
+## � Teleportation Events
+
+### Teleport Request Events
 | Event Class | Description | Cancellable |
 |-------------|-------------|-------------|
 | `TeleportRequestEvent` | Fired when a teleport request is sent | ✅ |
-| `PlayerTeleportEvent` | Fired when player teleports | ✅ |
-| `HomeSetEvent` | Fired when a home is set | ✅ |
-| `WarpCreateEvent` | Fired when a warp is created | ✅ |
+| `SpawnTeleportEvent` | Fired when a player teleports to spawn | ✅ |
 
 #### TeleportRequestEvent
 ```java
@@ -109,18 +185,13 @@ public class TeleportRequestEvent extends CancellableNeoEssentialsEvent {
 }
 ```
 
-#### PlayerTeleportEvent
+#### SpawnTeleportEvent
 ```java
-public class PlayerTeleportEvent extends CancellableNeoEssentialsEvent {
-    public Vec3 getFromPosition();
-    public Vec3 getToPosition();
-    public Level getFromLevel();
-    public Level getToLevel(); 
-    public TeleportCause getCause();
-    
-    public enum TeleportCause {
-        COMMAND, TPA, HOME, WARP, SPAWN, BACK, ADMIN
-    }
+public class SpawnTeleportEvent extends CancellableNeoEssentialsEvent {
+    public double getX();
+    public double getY();
+    public double getZ();
+    public String getWorld();
 }
 ```
 
@@ -134,75 +205,90 @@ public void onTeleportRequest(TeleportRequestEvent event) {
     // Custom logic - e.g., check if players are in same team
     if (!sameTeam(requester, target)) {
         event.setCanceled(true);
+        requester.sendSystemMessage(Component.literal("Cannot teleport to players outside your team!"));
     }
+}
+
+@SubscribeEvent
+public void onSpawnTeleport(SpawnTeleportEvent event) {
+    // Log spawn teleportation
+    logTeleportEvent(event.getPlayer(), "SPAWN", "spawn");
 }
 ```
 
 ---
 
-## 🛡️ Moderation Events
+## �️ Moderation Events
 
 ### Player Moderation Events
 | Event Class | Description | Cancellable |
 |-------------|-------------|-------------|
-| `PlayerBanEvent` | Fired when a player is banned | ✅ |
-| `PlayerUnbanEvent` | Fired when a player is unbanned | ✅ |
 | `PlayerMuteEvent` | Fired when a player is muted | ✅ |
 | `PlayerUnmuteEvent` | Fired when a player is unmuted | ❌ |
 | `PlayerKickEvent` | Fired when a player is kicked | ✅ |
 
-#### PlayerBanEvent
-```java
-public class PlayerBanEvent extends CancellableNeoEssentialsEvent {
-    public ServerPlayer getModerator();
-    public String getReason();
-    public long getDuration(); // -1 for permanent
-    public void setReason(String reason);
-    public void setDuration(long duration);
-}
-```
-
-#### PlayerMuteEvent  
+#### PlayerMuteEvent
 ```java
 public class PlayerMuteEvent extends CancellableNeoEssentialsEvent {
     public ServerPlayer getModerator();
     public String getReason();
-    public long getDuration();
-    public void setReason(String reason);
-    public void setDuration(long duration);
+    public long getDuration();          // 0 for permanent
+    public boolean isPermanent();       // Helper method for duration == 0
+}
+```
+
+#### PlayerUnmuteEvent
+```java
+public class PlayerUnmuteEvent extends NeoEssentialsEvent {
+    public ServerPlayer getModerator();
+    public String getReason();
+}
+```
+
+#### PlayerKickEvent
+```java
+public class PlayerKickEvent extends CancellableNeoEssentialsEvent {
+    public ServerPlayer getModerator();
+    public String getReason();
+    public void setReason(String reason);   // Allows modifying kick reason
 }
 ```
 
 ### Usage Example
 ```java
 @SubscribeEvent
-public void onPlayerBan(PlayerBanEvent event) {
-    // Log to external system
-    logModerationAction(event.getPlayer(), "BAN", event.getReason());
+public void onPlayerMute(PlayerMuteEvent event) {
+    // Log moderation action
+    logModerationAction(event.getPlayer(), "MUTE", event.getReason(), event.getDuration());
     
-    // Send Discord notification
-    discordBot.sendModerationAlert(event.getPlayer(), event.getModerator(), "banned");
+    // Notify other staff members
+    notifyModerators(event.getPlayer(), event.getModerator(), "muted", event.getReason());
+}
+
+@SubscribeEvent
+public void onPlayerKick(PlayerKickEvent event) {
+    // Custom kick reason modification
+    if (event.getReason().contains("spam")) {
+        event.setReason("Spamming - Please read server rules");
+    }
 }
 ```
 
 ---
 
-## 👤 Player Events
+## � Player Events
 
 ### Player Status Events
 | Event Class | Description | Cancellable |
 |-------------|-------------|-------------|
 | `PlayerAFKEvent` | Fired when AFK status changes | ❌ |
 | `PlayerNicknameChangeEvent` | Fired when nickname changes | ✅ |
-| `PlayerJailEvent` | Fired when player is jailed | ✅ |
-| `PlayerUnjailEvent` | Fired when player is unjailed | ❌ |
 
 #### PlayerAFKEvent
 ```java
 public class PlayerAFKEvent extends NeoEssentialsEvent {
     public boolean isAFK();
     public long getTimestamp();
-    public String getReason(); // Optional AFK reason
 }
 ```
 
@@ -211,7 +297,7 @@ public class PlayerAFKEvent extends NeoEssentialsEvent {
 public class PlayerNicknameChangeEvent extends CancellableNeoEssentialsEvent {
     public String getOldNickname();
     public String getNewNickname();
-    public void setNewNickname(String nickname);
+    public void setNewNickname(String nickname);   // Allows modifying the new nickname
 }
 ```
 
@@ -221,18 +307,28 @@ public class PlayerNicknameChangeEvent extends CancellableNeoEssentialsEvent {
 public void onAFKChange(PlayerAFKEvent event) {
     ServerPlayer player = event.getPlayer();
     if (event.isAFK()) {
-        // Player went AFK - update tablist, notify others
-        tablistManager.updateAFKStatus(player, true);
+        // Player went AFK - update displays
+        updatePlayerStatus(player, "AFK");
     } else {
         // Player returned from AFK
-        tablistManager.updateAFKStatus(player, false);
+        updatePlayerStatus(player, "Active");
+    }
+}
+
+@SubscribeEvent
+public void onNicknameChange(PlayerNicknameChangeEvent event) {
+    // Filter inappropriate nicknames
+    String newNickname = event.getNewNickname();
+    if (containsInappropriateContent(newNickname)) {
+        event.setCanceled(true);
+        event.getPlayer().sendSystemMessage(Component.literal("Inappropriate nickname rejected"));
     }
 }
 ```
 
 ---
 
-## 📦 Kit Events
+## �📦 Kit Events
 
 ### Kit System Events
 | Event Class | Description | Cancellable |
@@ -245,7 +341,6 @@ public class KitGiveEvent extends CancellableNeoEssentialsEvent {
     public String getKitName();
     public boolean hasCooldown();
     public long getCooldownTime();
-    public List<ItemStack> getKitItems();
 }
 ```
 
@@ -254,8 +349,10 @@ public class KitGiveEvent extends CancellableNeoEssentialsEvent {
 @SubscribeEvent
 public void onKitGive(KitGiveEvent event) {
     // Custom kit restrictions
-    if (event.getKitName().equals("admin") && !isAdmin(event.getPlayer())) {
+    if (event.getKitName().equals("admin") && !hasPermission(event.getPlayer(), "kit.admin")) {
         event.setCanceled(true);
+        event.getPlayer().sendSystemMessage(Component.literal("You don't have permission for this kit"));
+        return;
     }
     
     // Log kit usage
@@ -265,45 +362,117 @@ public void onKitGive(KitGiveEvent event) {
 
 ---
 
-## 🏪 Shop Events
+## 💬 Messaging Events
 
-### Shop Transaction Events
-The shop system includes comprehensive event handling:
+### Communication Events
+| Event Class | Description | Cancellable |
+|-------------|-------------|-------------|
+| `PrivateMessageEvent` | Fired when a player sends a private message | ✅ |
+| `MailSendEvent` | Fired when a player sends mail | ✅ |
 
-#### Shop Creation Events
-- **Sign Placement** - `BlockEvent.EntityPlaceEvent` handling for shop signs
-- **Sign Text Updates** - Automatic shop creation from sign text
-- **Chest Linking** - Automatic chest detection and linking
+#### PrivateMessageEvent
+```java
+public class PrivateMessageEvent extends CancellableNeoEssentialsEvent {
+    public ServerPlayer getSender();
+    public ServerPlayer getRecipient();
+    public String getMessage();
+    public void setMessage(String message);     // Allows modifying the message
+}
+```
 
-#### Shop Transaction Events  
-- **Purchase Events** - Player buying from shops
-- **Sale Events** - Player selling to shops  
-- **Stock Events** - Inventory changes in shop chests
-- **Economy Integration** - Balance changes from transactions
+#### MailSendEvent
+```java
+public class MailSendEvent extends CancellableNeoEssentialsEvent {
+    public ServerPlayer getSender();
+    public String getRecipientName();
+    public String getMessage();
+    public void setMessage(String message);     // Allows modifying the message
+}
+```
 
-### ShopEventHandler Integration
+### Usage Example
 ```java
 @SubscribeEvent
-public void onRightClickSign(PlayerInteractEvent.RightClickBlock event) {
-    // Handle shop sign interaction
-    Level level = (Level) event.getLevel();
-    BlockPos pos = event.getPos();
-    
-    ShopRegistry.getBySign(pos).ifPresent(shop -> {
+public void onPrivateMessage(PrivateMessageEvent event) {
+    // Filter spam or inappropriate content
+    String message = event.getMessage();
+    if (isSpam(message) || containsInappropriateContent(message)) {
         event.setCanceled(true);
-        transact((ServerPlayer) event.getEntity(), level, shop);
-    });
+        event.getSender().sendSystemMessage(Component.literal("Message blocked"));
+        return;
+    }
+    
+    // Log private messages for moderation
+    logPrivateMessage(event.getSender(), event.getRecipient(), message);
+}
+
+@SubscribeEvent
+public void onMailSend(MailSendEvent event) {
+    // Rate limiting for mail
+    if (isPlayerSpamming(event.getSender())) {
+        event.setCanceled(true);
+        event.getSender().sendSystemMessage(Component.literal("You're sending mail too quickly"));
+    }
+}
+```
+
+---
+
+## 🏪 Shop Events
+
+### Minecraft Event Handling
+The shop system utilizes standard Minecraft events for interaction and protection:
+
+#### Block Interaction Events
+- **Right-Click on Signs** - `PlayerInteractEvent.RightClickBlock` for shop transactions
+- **Right-Click on Chests** - Shop chest access protection and validation
+- **Block Breaking** - `BlockEvent.BreakEvent` for shop sign and chest protection
+- **Block Placement** - `BlockEvent.EntityPlaceEvent` for jail restriction checks
+
+#### Shop Protection System
+```java
+@SubscribeEvent
+public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+    // Handle shop sign interaction
+    if (isShopSign(level, pos)) {
+        handleShopSignInteraction(player, level, pos, event);
+        return;
+    }
+    
+    // Handle shop chest protection
+    if (isChest(level, pos)) {
+        handleChestAccess(event);
+    }
 }
 ```
 
 ### Shop Transaction Flow
-1. **Player Interaction** - Right-click on shop sign
-2. **Shop Validation** - Verify shop exists and is valid
-3. **Economy Check** - Verify player has sufficient funds
-4. **Inventory Check** - Verify shop has stock (for purchases)
-5. **Transaction Execution** - Transfer items and money
-6. **Tax Handling** - Apply configurable transaction tax
-7. **Event Broadcasting** - Fire relevant economy events
+1. **Player Interaction** - Right-click on shop sign triggers `PlayerInteractEvent.RightClickBlock`
+2. **Shop Validation** - Verify shop exists and is valid using ShopManager
+3. **Transaction Processing** - SignShopHandler processes buy/sell operations
+4. **Economy Integration** - Balance changes through EconomyManager
+5. **Transaction Logging** - All transactions recorded for analytics
+6. **Protection Enforcement** - Shop chest and sign protection prevents unauthorized access
+
+### Shop Creation Events
+Shop creation happens through sign placement and text detection:
+
+#### Sign-Based Shop Creation
+```java
+@SubscribeEvent
+public void onSignChanged(BlockEvent.EntityPlaceEvent event) {
+    // Detect shop creation patterns:
+    // [buy] / [sell] / [admin buy] / [admin sell]
+    // Amount on line 2, price on line 3
+    // Auto-link to adjacent chests
+}
+```
+
+**Shop Creation Requirements:**
+- **Valid Sign Text** - First line must be [buy], [sell], [admin buy], or [admin sell]
+- **Amount and Price** - Lines 2 and 3 must contain valid numbers
+- **Adjacent Chest** - Chest must be adjacent to sign for player shops
+- **Permissions** - Player must have appropriate shop creation permissions
 
 ---
 
@@ -313,62 +482,115 @@ public void onRightClickSign(PlayerInteractEvent.RightClickBlock event) {
 | Event Class | Description | Cancellable |
 |-------------|-------------|-------------|
 | `PlaceholderRegisterEvent` | Fired when custom placeholders are registered | ❌ |
-| `PlaceholderResolveEvent` | Fired when placeholders are resolved | ✅ |
+| `PlaceholderProcessEvent` | Fired when placeholders are processed | ❌ |
 
-#### PlaceholderResolveEvent
+#### PlaceholderRegisterEvent
 ```java
-public class PlaceholderResolveEvent extends CancellableNeoEssentialsEvent {
-    public String getPlaceholder();
-    public String getValue();
-    public void setValue(String value);
-    public PlaceholderContext getContext();
+public class PlaceholderRegisterEvent extends Event {
+    public String getIdentifier();      // Placeholder identifier (e.g., "custom_placeholder")
+    public String getProviderName();    // Name of the provider registering the placeholder
+}
+```
+
+#### PlaceholderProcessEvent
+```java
+public class PlaceholderProcessEvent extends Event {
+    public String getOriginalText();        // Text before placeholder processing
+    public String getProcessedText();       // Text after placeholder processing
+    public void setProcessedText(String processedText);   // Allows modifying the processed result
+    public ServerPlayer getPlayer();        // Player context for processing
 }
 ```
 
 ### Usage Example
 ```java
 @SubscribeEvent
-public void onPlaceholderResolve(PlaceholderResolveEvent event) {
-    if (event.getPlaceholder().equals("custom_placeholder")) {
-        event.setValue("Custom Value");
+public void onPlaceholderRegister(PlaceholderRegisterEvent event) {
+    // Log placeholder registration for debugging
+    LOGGER.info("Registered placeholder: {} by provider: {}", 
+               event.getIdentifier(), event.getProviderName());
+}
+
+@SubscribeEvent
+public void onPlaceholderProcess(PlaceholderProcessEvent event) {
+    // Post-process placeholder results
+    String processed = event.getProcessedText();
+    
+    // Apply custom formatting or modifications
+    if (processed.contains("admin")) {
+        processed = "§c" + processed + "§r"; // Add color codes
+        event.setProcessedText(processed);
     }
 }
 ```
 
 ---
 
-## 🔧 Event Configuration
+## 🔧 Event System Integration
 
-### Event System Configuration
-Events can be configured through the main configuration system:
+### Core Minecraft Events
+The main `NeoEssentialsEventHandler` class handles core Minecraft events:
 
-#### Event Filtering
-```json
-{
-  "events": {
-    "enabled": true,
-    "logEvents": false,
-    "discordIntegration": true,
-    "enabledCategories": [
-      "ECONOMY",
-      "MODERATION", 
-      "TELEPORTATION",
-      "PLAYER"
-    ]
-  }
+#### Block Events
+```java
+@EventBusSubscriber(modid = "neoessentials")
+public class NeoEssentialsEventHandler {
+    
+    @SubscribeEvent
+    public static void onBlockBreak(BlockEvent.BreakEvent event) {
+        // Jail restriction checks
+        // Shop sign protection
+        // Shop chest protection
+    }
+    
+    @SubscribeEvent
+    public static void onBlockPlace(BlockEvent.EntityPlaceEvent event) {
+        // Jail restriction checks
+    }
+    
+    @SubscribeEvent
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        // Shop sign interactions
+        // Shop chest access protection
+    }
 }
 ```
 
-#### Discord Integration
-```json
-{
-  "discord": {
-    "economyEvents": true,
-    "moderationEvents": true,
-    "teleportationEvents": false,
-    "playerEvents": true,
-    "minimumTransactionAmount": 1000
-  }
+#### UI Events
+```java
+@EventBusSubscriber
+public class UIEventHandler {
+    
+    @SubscribeEvent
+    private void onPlayerJoin(PlayerLoggedInEvent event) {
+        // TabList integration
+        // Player UI setup
+    }
+    
+    @SubscribeEvent
+    public void onPermissionUpdate(PermissionUpdateEvent event) {
+        // Permission-based UI updates
+    }
+}
+```
+
+### Custom Event Broadcasting
+Fire NeoEssentials custom events:
+
+```java
+// Fire an economy balance change event
+EconomyBalanceChangeEvent balanceEvent = new EconomyBalanceChangeEvent(
+    player, oldBalance, newBalance, "Shop purchase", TransactionType.WITHDRAW
+);
+NeoForge.EVENT_BUS.post(balanceEvent);
+
+// Fire a cancellable transaction event
+EconomyTransactionEvent transactionEvent = new EconomyTransactionEvent(
+    player, amount, reason, TransactionType.WITHDRAW
+);
+if (!NeoForge.EVENT_BUS.post(transactionEvent)) {
+    // Event was not cancelled, proceed with transaction
+    processTransaction(player, amount);
 }
 ```
 
@@ -383,265 +605,150 @@ public class YourEventHandler {
     
     @SubscribeEvent
     public static void onEconomyTransaction(EconomyTransactionEvent event) {
-        // Your custom logic here
+        // Custom transaction logic
+        if (event.getAmount().compareTo(BigDecimal.valueOf(10000)) > 0) {
+            // Log large transactions
+            logLargeTransaction(event.getPlayer(), event.getAmount());
+        }
     }
     
     @SubscribeEvent 
-    public static void onPlayerTeleport(PlayerTeleportEvent event) {
-        // Custom teleportation handling
+    public static void onHomeTeleport(HomeTeleportEvent event) {
+        // Custom home teleportation handling
+        logTeleportUsage(event.getPlayer(), event.getHomeName());
     }
-}
-```
-
-### Firing Custom Events
-```java
-// Fire an event
-EconomyBalanceChangeEvent event = new EconomyBalanceChangeEvent(
-    player, oldBalance, newBalance, "Custom transaction", TransactionType.DEPOSIT
-);
-NeoForge.EVENT_BUS.post(event);
-
-// Fire a cancellable event
-EconomyTransactionEvent transactionEvent = new EconomyTransactionEvent(
-    player, amount, reason, TransactionType.WITHDRAW
-);
-if (!NeoForge.EVENT_BUS.post(transactionEvent)) {
-    // Event was not cancelled, proceed with transaction
-    processTransaction(player, amount);
+    
+    @SubscribeEvent
+    public static void onPlayerMute(PlayerMuteEvent event) {
+        // Custom moderation integration
+        notifyDiscord(event.getPlayer(), "muted", event.getReason());
+    }
 }
 ```
 
 ### Event Priority
 ```java
 @SubscribeEvent(priority = EventPriority.HIGH)
-public void onHighPriorityEvent(PlayerBanEvent event) {
+public void onHighPriorityEvent(EconomyTransactionEvent event) {
     // Runs before normal priority handlers
+    // Use for critical checks or validation
 }
 
 @SubscribeEvent(priority = EventPriority.LOW) 
-public void onLowPriorityEvent(PlayerBanEvent event) {
+public void onLowPriorityEvent(EconomyTransactionEvent event) {
     // Runs after normal priority handlers
+    // Use for logging or cleanup tasks
+}
+```
+
+### Firing Custom Events
+```java
+// Fire a home set event
+HomeSetEvent homeEvent = new HomeSetEvent(player, homeName, x, y, z, worldName);
+if (!NeoForge.EVENT_BUS.post(homeEvent)) {
+    // Event was not cancelled, proceed with setting home
+    savePlayerHome(player, homeName, x, y, z, worldName);
+}
+
+// Fire a kit give event
+KitGiveEvent kitEvent = new KitGiveEvent(player, kitName, hasCooldown, cooldownTime);
+if (!NeoForge.EVENT_BUS.post(kitEvent)) {
+    // Event was not cancelled, give the kit
+    giveKitToPlayer(player, kitName);
 }
 ```
 
 ---
 
-## 🔍 Event Debugging
+## 🔍 Event Usage Examples
 
-### Event Monitoring
-Monitor events through commands:
-
-```bash
-/neoessentials debug events on     # Enable event logging
-/neoessentials debug events off    # Disable event logging  
-/neoessentials debug events list   # List recent events
-```
-
-### Event Statistics
-```bash
-/neoessentials events stats        # Show event statistics
-/neoessentials events handlers     # List registered handlers
-/neoessentials events categories   # Show event categories
-```
-
-### Log Output
-Events are logged with detailed information:
-```
-[INFO] NeoEssentials Event: EconomyBalanceChangeEvent - Player: Steve, Change: +100.0, Reason: Kit reward
-[INFO] NeoEssentials Event: PlayerTeleportEvent - Player: Alex, From: world (100,64,200) To: world (0,64,0), Cause: HOME
-[WARN] NeoEssentials Event: EconomyTransactionEvent CANCELLED - Player: Griefer, Amount: 10000.0, Reason: Fraud prevention
-```
-
----
-
-## 📚 Related Documentation
-
-- **[Configuration](Configuration.md)** - System configuration
-- **[Commands](Commands.md)** - Command reference
-- **[Notifications](Notifications.md)** - Notification system details
-- **[API Documentation](API_DOCUMENTATION.md)** - API documentation
-
-*Last Updated: September 7, 2025 - NeoEssentials 2.1.0*
-
-## 🔧 Event Triggers
-
-### Automatic Event Triggers
-Events are automatically triggered by the event listeners:
-
-#### Player Events
-- **Player Join**: Triggered by `NotificationEventListener.onPlayerJoin()`
-- **Player Leave**: Triggered by `NotificationEventListener.onPlayerLeave()`
-
-#### Server Events  
-- **Server Stop**: Triggered by `NotificationEventListener.onServerStop()`
-- **Performance Alerts**: Triggered by `NotificationManager.notifyPerformanceAlert()`
-
-#### Administrative Events
-- **Command Execution**: Triggered by `NotificationManager.notifyCommandExecution()`
-- **Security Alerts**: Triggered by `NotificationManager.notifySecurityAlert()`
-
-### Manual Notification Testing
-Test notifications through commands:
-
-```bash
-/notifications test                  # Send test to all channels
-/notifications test log              # Send test to log channel only
-/notifications send PLAYER_JOIN "Test message"  # Send custom notification
-```
-
-## 🎬 Event Actions
-
-### Notification Actions
-When events are triggered, they create NotificationEvent objects that are sent through configured channels:
-
-#### Notification Channels
-- **Log Channel** - Server log output
-- **Console Channel** - Server console output
-- **Custom Channels** - Extensible through NotificationChannel interface
-
-#### Notification Data
-Each notification contains:
-- **Type** - Event classification (PLAYER_JOIN, COMMAND_EXECUTION, etc.)
-- **Title** - Brief event description
-- **Message** - Detailed event information
-- **Player Name** - Associated player (if applicable)
-- **Timestamp** - Event occurrence time
-- **Severity** - Event importance (INFO, WARNING, CRITICAL)
-- **Metadata** - Additional event data
-
-## 📊 Event Monitoring
-
-### Command-Based Monitoring
-Monitor the notification system through commands:
-
-```bash
-/notifications status    # Show system status and enabled events
-/notifications channels  # List available notification channels
-```
-
-### Event Logging
-Events are automatically logged through the configured notification channels. The log channel writes events to the server log files.
-
-## 🔌 Integration Features
-
-### Notification Channel Integration
-The system supports custom notification channels through the NotificationChannel interface:
-
+### Economy Event Integration
 ```java
-public interface NotificationChannel {
-    void sendNotification(NotificationEvent event) throws Exception;
-    boolean isEnabled();
-    boolean supportsEventType(NotificationEvent.Type eventType);
-    String getChannelName();
-}
-```
-
-### API Integration
-External systems can integrate with the notification system:
-
-```java
-// Get notification manager instance
-NotificationManager manager = NotificationManager.getInstance();
-
-// Send custom notifications
-NotificationEvent event = NotificationEvent.builder()
-    .type(NotificationEvent.Type.CUSTOM)
-    .title("Custom Event")
-    .message("Your custom message")
-    .severity(NotificationEvent.Severity.INFO)
-    .build();
+@SubscribeEvent
+public static void onBalanceChange(EconomyBalanceChangeEvent event) {
+    BigDecimal change = event.getChange();
+    ServerPlayer player = event.getPlayer();
     
-manager.sendNotification(event);
+    // Log significant balance changes
+    if (change.abs().compareTo(BigDecimal.valueOf(1000)) >= 0) {
+        LOGGER.info("Large balance change for {}: {} ({})", 
+                   player.getName().getString(), change, event.getReason());
+    }
+    
+    // Update player displays
+    updatePlayerBalanceDisplay(player, event.getNewBalance());
+}
+
+@SubscribeEvent
+public static void onTransaction(EconomyTransactionEvent event) {
+    // Fraud prevention
+    if (event.getType() == TransactionType.TRANSFER_SEND) {
+        if (event.getAmount().compareTo(BigDecimal.valueOf(50000)) > 0) {
+            // Cancel extremely large transfers
+            event.setCanceled(true);
+            event.getPlayer().sendSystemMessage(Component.literal(
+                "§cTransfer amount too large! Contact an administrator for large transfers."));
+        }
+    }
+}
 ```
 
-## 🎮 Event-Driven Features
-
-### Player Tracking
-The system automatically tracks:
-- Player join/leave events for connection monitoring
-- Permission changes through PermissionEventListener
-- Command execution for auditing purposes
-
-### Server Monitoring
-Automatic monitoring includes:
-- Server startup and shutdown events
-- Performance alerts when thresholds are exceeded
-- Security alerts for violations
-
-### Administrative Features
-- Command execution logging
-- Security violation tracking
-- System performance monitoring
-
-## 🔧 Advanced Event Features
-
-### Notification Event Builder
-Create custom notifications using the builder pattern:
-
+### Teleportation Event Integration
 ```java
-NotificationEvent event = NotificationEvent.builder()
-    .type(NotificationEvent.Type.SECURITY_ALERT)
-    .title("Security Alert")
-    .message("Unauthorized access attempt")
-    .playerName(playerName)
-    .timestamp(System.currentTimeMillis())
-    .severity(NotificationEvent.Severity.CRITICAL)
-    .metadata("ip", ipAddress)
-    .metadata("action", "login_attempt")
-    .build();
+@SubscribeEvent
+public static void onTeleportRequest(TeleportRequestEvent event) {
+    ServerPlayer requester = event.getRequester();
+    ServerPlayer target = event.getTarget();
+    
+    // Check if target allows teleport requests
+    if (!allowsTeleportRequests(target)) {
+        event.setCanceled(true);
+        requester.sendSystemMessage(Component.literal(
+            "§c" + target.getName().getString() + " is not accepting teleport requests."));
+        return;
+    }
+    
+    // Log teleport requests for moderation
+    logTeleportRequest(requester, target, event.getType());
+}
+
+@SubscribeEvent
+public static void onHomeSet(HomeSetEvent event) {
+    // Limit homes in certain dimensions
+    if (event.getWorld().equals("minecraft:the_end")) {
+        event.setCanceled(true);
+        event.getPlayer().sendSystemMessage(Component.literal(
+            "§cCannot set homes in The End!"));
+    }
+}
 ```
 
-### Channel Management
-Manage notification channels programmatically:
-
+### Moderation Event Integration
 ```java
-// Get all channels
-Map<String, NotificationChannel> channels = manager.getChannels();
-
-// Check channel status
-boolean enabled = channel.isEnabled();
-boolean supports = channel.supportsEventType(NotificationEvent.Type.PLAYER_JOIN);
+@SubscribeEvent
+public static void onPlayerMute(PlayerMuteEvent event) {
+    ServerPlayer player = event.getPlayer();
+    ServerPlayer moderator = event.getModerator();
+    
+    // Log to moderation system
+    logModerationAction("MUTE", player, moderator, event.getReason(), event.getDuration());
+    
+    // Notify other staff
+    notifyStaffMembers(moderator.getName().getString() + " muted " + 
+                      player.getName().getString() + " for: " + event.getReason());
+    
+    // Update player status displays
+    updatePlayerMuteStatus(player, true, event.getDuration());
+}
 ```
-
-## 🛠️ Debugging Events
-
-### Command-Based Debugging
-Debug the notification system:
-
-```bash
-/notifications status        # Check system status
-/notifications test         # Test all channels
-/notifications test log     # Test specific channel
-```
-
-### Log-Based Debugging
-Event processing is logged through the server logging system. Check server logs for:
-- Event listener registration messages
-- Notification delivery status
-- Channel availability issues
-- Event processing errors
-
-## 🔒 Event Security
-
-### Permission Requirements
-The `/notifications` command requires appropriate permissions:
-- `neoessentials.notifications.admin` - Full notification management
-- `neoessentials.notifications.test` - Testing capabilities
-- `neoessentials.notifications.send` - Send custom notifications
-
-### Security Considerations
-- **Input Validation** - All notification data is validated
-- **Permission Checks** - Commands require proper permissions
-- **Rate Limiting** - Built into notification channels
-- **Audit Logging** - All events are logged for security tracking
 
 ---
 
 ## 📚 Related Documentation
 
-- **[Configuration](Configuration.md)** - System configuration
-- **[Commands](Commands.md)** - Command reference
-- **[Notifications](Notifications.md)** - Notification system details
-- **[API Reference](API_DOCUMENTATION.md)** - API documentation
+- [Configuration Guide](Configuration) - System configuration options
+- [Commands Guide](Commands) - Complete command documentation
+- [API Documentation](API_DOCUMENTATION) - Developer integration guide
+- [Permissions Guide](Permissions) - Permission system setup
 
-*Last Updated: December 18, 2024*
+---
