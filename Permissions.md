@@ -1,1037 +1,317 @@
-# Permissions System
-
-NeoEssentials includes a comprehensive permission system with group-based management, inheritance, wildcards, and temporary permissions. This system can work standalone or integrate with external permission plugins.
-
-## 🎯 Overview
-
-The permission system provides:
-- **Group-based permissions** with inheritance
-- **Wildcard permission support** (`essentials.*`)
-- **Permission negation** (`-permission.node`)
-- **Temporary permissions** with automatic expiration
-- **High-performance caching** for fast permission checks
-- **Integration with external systems** (LuckPerms, etc.)
-
-## 👥 Permission Groups
-
-### Default Groups
-
-NeoEssentials creates four default permission groups:
-
-#### Default Group
-**Description**: Basic permissions for all players
-**Priority**: 0
-**Permissions**:
-```
-essentials.home
-essentials.sethome
-essentials.delhome
-essentials.homes
-essentials.warp
-essentials.warps
-essentials.spawn
-essentials.back
-neoessentials.placeholder.test
-```
-
-#### VIP Group
-**Description**: Enhanced permissions for VIP players
-**Priority**: 10
-**Inherits**: Default
-**Additional Permissions**:
-```
-essentials.fly
-essentials.heal
-essentials.feed
-essentials.workbench
-essentials.anvil
-essentials.enderchest
-essentials.repair
-neoessentials.bossbar.show
-```
-
-#### Moderator Group
-**Description**: Moderation permissions for staff
-**Priority**: 50
-**Inherits**: VIP
-**Additional Permissions**:
-```
-essentials.kick
-essentials.mute
-essentials.unmute
-essentials.jail
-essentials.unjail
-essentials.vanish
-essentials.god
-essentials.invsee
-neoessentials.bossbar.broadcast
-neoessentials.security.view
-```
-
-#### Admin Group
-**Description**: Full administrative permissions
-**Priority**: 100
-**Inherits**: Moderator
-**Additional Permissions**:
-```
-essentials.*
-neoessentials.*
-```
-
-## 🎮 Commands
-
-### User Information
-
-#### `/permissions info [player]`
-Display permission information for a player.
-
-**Examples**:
-```bash
-# View your own permissions
-/permissions info
-
-# View another player's permissions
-/permissions info Steve
-```
-
-**Output**:
-```
-=== Permission Info for Steve ===
-Group: VIP (Priority: 10)
-Permissions: 25 total
-- essentials.fly ✓
-- essentials.heal ✓
-- essentials.kick ✗
-Temporary Permissions: 2 active
-```
-
-#### `/permissions check <player> <permission>`
-Test if a player has a specific permission.
-
-**Examples**:
-```bash
-# Check if player has permission
-/permissions check Steve essentials.fly
-
-# Check negative permission
-/permissions check Alex essentials.kick
-```
-
-### Group Management
-
-#### `/permissions group list`
-List all available permission groups.
-
-**Example Output**:
-```
-=== Permission Groups ===
-1. Default (Priority: 0) - 12 permissions
-2. VIP (Priority: 10) - 8 additional permissions
-3. Moderator (Priority: 50) - 15 additional permissions
-4. Admin (Priority: 100) - All permissions
-```
-
-#### `/permissions group info <group>`
-Show detailed information about a permission group.
-
-**Example**:
-```bash
-/permissions group info VIP
-```
-
-**Output**:
-```
-=== Group: VIP ===
-Priority: 10
-Inherits: Default
-Prefix: "&6[VIP] "
-Suffix: ""
-Permissions: 8 direct, 20 total
-Direct Permissions:
-- essentials.fly
-- essentials.heal
-- essentials.feed
-[...]
-```
-
-#### `/permissions group create <name> <prefix> [priority]`
-Create a new permission group.
-
-**Examples**:
-```bash
-# Create basic group
-/permissions group create Builder "&e[Builder] " 25
-
-# Create group with priority
-/permissions group create Helper "&b[Helper] " 30
-```
-
-#### `/permissions group delete <group>`
-Delete a permission group.
-
-**Example**:
-```bash
-/permissions group delete Builder
-```
-
-**Note**: Cannot delete groups that have members or are inherited by other groups.
-
-### Group Permissions
-
-#### `/permissions group permission add <group> <permission>`
-Add a permission to a group.
-
-**Examples**:
-```bash
-# Add specific permission
-/permissions group permission add VIP essentials.speed
-
-# Add wildcard permission
-/permissions group permission add Admin essentials.*
-
-# Add negative permission (deny)
-/permissions group permission add Default -essentials.give
-```
-
-#### `/permissions group permission remove <group> <permission>`
-Remove a permission from a group.
-
-**Example**:
-```bash
-/permissions group permission remove VIP essentials.speed
-```
-
-### Group Inheritance
-
-#### `/permissions group inheritance <group> <parent>`
-Set inheritance for a permission group.
-
-**Examples**:
-```bash
-# Set VIP to inherit from Default
-/permissions group inheritance VIP Default
-
-# Remove inheritance (set to none)
-/permissions group inheritance Builder none
-```
-
-### User Management
-
-#### `/permissions user <player> info`
-Show detailed permission information for a user.
-
-**Example**:
-```bash
-/permissions user Steve info
-```
-
-#### `/permissions user <player> group set <group>`
-Set a player's primary permission group.
-
-**Examples**:
-```bash
-# Promote player to VIP
-/permissions user Steve group set VIP
-
-# Demote player to Default
-/permissions user Alex group set Default
-```
-
-#### `/permissions user <player> permission add <permission>`
-Add a direct permission to a player.
-
-**Examples**:
-```bash
-# Give specific permission
-/permissions user Steve permission add essentials.speed
-
-# Give negative permission
-/permissions user Griefer permission add -essentials.build
-```
-
-#### `/permissions user <player> permission remove <permission>`
-Remove a direct permission from a player.
-
-**Example**:
-```bash
-/permissions user Steve permission remove essentials.speed
-```
-
-#### `/permissions user <player> permission temp <permission> <duration>`
-Give a player temporary permission.
-
-**Examples**:
-```bash
-# 1 hour temporary fly permission
-/permissions user Steve permission temp essentials.fly 1h
-
-# 30 minutes temporary god mode
-/permissions user Alex permission temp essentials.god 30m
-
-# 7 days temporary VIP access
-/permissions user NewPlayer permission temp essentials.fly 7d
-```
-
-**Duration Formats**:
-- `s` - seconds
-- `m` - minutes
-- `h` - hours
-- `d` - days
-- `w` - weeks
-
-#### `/permissions user <player> clear`
-Remove all custom permissions from a player (keeps group permissions).
-
-**Example**:
-```bash
-/permissions user Steve clear
-```
-
-### System Commands
-
-#### `/permissions reload`
-Reload the permission system configuration.
-
-**Example**:
-```bash
-/permissions reload
-```
-
-#### `/permissions stats`
-Show permission system statistics.
-
-**Example Output**:
-```
-=== Permission Statistics ===
-Total Users: 157
-Total Groups: 4
-Cached Permissions: 892
-Temporary Permissions: 12
-Cache Hit Rate: 94.2%
-Last Cleanup: 2 minutes ago
-```
-
-## 🔧 Permission Syntax
-
-### Basic Permissions
-```
-essentials.heal          # Allow /heal command
-essentials.fly           # Allow /fly command
-neoessentials.bossbar.*  # All bossbar permissions
-```
-
-### Wildcard Permissions
-```
-essentials.*             # All essentials permissions
-neoessentials.*          # All NeoEssentials permissions
-*.admin                  # All admin permissions across plugins
-*                        # ALL permissions (dangerous!)
-```
-
-### Negative Permissions
-```
--essentials.give         # Deny /give command
--essentials.gamemode.*   # Deny all gamemode commands
--neoessentials.admin     # Deny admin access
-```
-
-### Permission Hierarchy
-When checking permissions, the system follows this order:
-1. **Direct user permissions** (positive and negative)
-2. **Group permissions** (by priority, highest first)
-3. **Inherited group permissions**
-4. **Default permissions**
-
-## 📋 Permission Nodes
-
-### Essential Commands
-
-#### Health & Wellness
-```
-essentials.heal                    # /heal command - heal yourself
-essentials.heal.others             # Heal other players
-essentials.heal.*                  # All heal permissions
-
-essentials.feed                    # /feed command - feed yourself
-essentials.feed.others             # Feed other players
-essentials.feed.*                  # All feed permissions
-
-essentials.god                     # /god command - toggle god mode for yourself
-essentials.god.others              # Toggle god mode for others
-essentials.god.*                   # All god mode permissions
-```
-
-#### Movement & Visibility
-```
-essentials.fly                     # /fly command - toggle flight for yourself
-essentials.fly.others              # Toggle flight for others
-essentials.fly.*                   # All fly permissions
-
-essentials.speed.walk              # /speed walk command
-essentials.speed.fly               # /speed fly command
-essentials.speed.others            # Change speed for others
-essentials.speed.*                 # All speed permissions
-
-essentials.vanish                  # /vanish command - toggle vanish for yourself
-essentials.vanish.others           # Toggle vanish for others
-essentials.vanish.see              # See vanished players
-essentials.vanish.*                # All vanish permissions
-```
-
-#### Item & Environment Management
-```
-essentials.repair                  # /repair command - repair item in hand
-essentials.repair.all              # Repair all items
-essentials.repair.others           # Repair items for others
-
-essentials.give                    # /give command - give items
-essentials.give.unlimited          # Give items without limits
-essentials.give.*                  # All give permissions
-
-essentials.time.set                # /time set command
-essentials.time.add                # /time add command
-essentials.time.query              # /time query command
-essentials.time.*                  # All time permissions
-
-essentials.weather.set             # /weather command base
-essentials.weather.clear           # Set clear weather
-essentials.weather.rain            # Set rain
-essentials.weather.thunder         # Set thunderstorm
-essentials.weather.*               # All weather permissions
-
-essentials.workbench               # /workbench command - open crafting table
-essentials.anvil                   # /anvil command - open anvil
-essentials.enderchest              # /enderchest command - open your enderchest
-essentials.enderchest.others       # View others' enderchests
-```
-
-### Teleportation System
-
-#### Basic Teleportation
-```
-essentials.tp                      # /tp command - teleport to players
-essentials.tp.others               # Teleport other players
-essentials.tp.coords               # Teleport to coordinates
-essentials.tphere                  # /tphere command - teleport players to you
-essentials.tp.*                    # All teleport permissions
-```
-
-#### Home System
-```
-essentials.home                    # /home command - teleport to homes
-essentials.sethome                 # /sethome command - set home locations
-essentials.delhome                 # /delhome command - delete homes
-essentials.homes                   # /homes command - list homes
-essentials.home.others             # Access others' homes
-essentials.home.multiple           # Set multiple homes
-essentials.home.*                  # All home permissions
-```
-
-#### Warp System
-```
-essentials.warp                    # /warp command - teleport to warps
-essentials.setwarp                 # /setwarp command - create warps (admin)
-essentials.delwarp                 # /delwarp command - delete warps (admin)
-essentials.warps                   # /warps command - list warps
-essentials.warp.*                  # All warp permissions
-```
-
-#### TPA (Teleport Request) System
-```
-essentials.tpa                     # /tpa command - send teleport requests
-essentials.tpahere                 # /tpahere command - request player to teleport to you
-essentials.tpaccept                # /tpaccept command - accept teleport requests
-essentials.tpdeny                  # /tpdeny command - deny teleport requests
-essentials.tpcancel                # /tpcancel command - cancel pending requests
-essentials.tpa.*                   # All TPA permissions
-```
-
-#### Spawn System
-```
-essentials.spawn                   # /spawn command - teleport to spawn
-essentials.setspawn                # /setspawn command - set spawn location (admin)
-essentials.spawn.others            # Teleport others to spawn
-essentials.spawn.*                 # All spawn permissions
-```
-
-#### Back System
-```
-essentials.back                    # /back command - return to previous location
-essentials.back.ondeath           # Use /back after death
-essentials.back.onteleport        # Use /back after teleportation
-```
-
-### Moderation Commands
-
-#### Ban System
-```
-essentials.ban                     # /ban command - ban players
-essentials.tempban                 # /tempban command - temporary bans
-essentials.banip                   # /banip command - IP bans
-essentials.unban                   # /unban command - unban players
-essentials.ban.exempt             # Exempt from being banned
-essentials.ban.*                   # All ban permissions
-```
-
-#### Kick & Mute System
-```
-essentials.kick                    # /kick command - kick players
-essentials.kick.exempt             # Exempt from being kicked
-
-essentials.mute                    # /mute command - mute players
-essentials.unmute                  # /unmute command - unmute players
-essentials.mute.exempt             # Exempt from being muted
-essentials.mute.*                  # All mute permissions
-```
-
-#### Jail System
-```
-essentials.jail                    # /jail command - jail players
-essentials.unjail                  # /unjail command - unjail players
-essentials.setjail                 # /setjail command - create jail locations
-essentials.deljail                 # /deljail command - delete jails
-essentials.jail.exempt             # Exempt from being jailed
-essentials.jail.*                  # All jail permissions
-```
-
-### Economy System
-
-#### Basic Economy
-```
-essentials.balance                 # /balance command - view your balance
-essentials.balance.others          # View others' balances
-essentials.pay                     # /pay command - send money to players
-essentials.balancetop              # /balancetop command - view richest players
-```
-
-#### Economy Administration
-```
-essentials.eco.give                # /eco give command - give money
-essentials.eco.take                # /eco take command - take money
-essentials.eco.set                 # /eco set command - set balance
-essentials.eco.reset               # /eco reset command - reset balances
-essentials.eco.*                   # All economy admin permissions
-```
-
-#### Advanced Economy Features
-```
-neoessentials.economy.analytics    # View economy analytics
-neoessentials.economy.transactions # View transaction history
-neoessentials.economy.history      # View detailed economic history
-```
-
-### Messaging System
-
-#### Private Messages
-```
-essentials.msg                     # /msg command - send private messages
-essentials.reply                   # /reply command - reply to messages
-essentials.msgtoggle               # /msgtoggle command - toggle message reception
-essentials.socialspy               # /socialspy command - spy on private messages
-```
-
-#### Mail System
-```
-essentials.mail.send               # /mail send command - send mail
-essentials.mail.read               # /mail read command - read mail
-essentials.mail.clear              # /mail clear command - clear mailbox
-essentials.mail.*                  # All mail permissions
-```
-
-#### Broadcasting
-```
-essentials.broadcast               # /broadcast command - server-wide messages
-essentials.broadcast.world         # /broadcast command - world-specific messages
-```
-
-### Player Information Commands
-
-#### Player Lists & Information
-```
-essentials.list                    # /list command - view online players
-essentials.list.hidden             # See hidden/vanished players in list
-
-essentials.whois                   # /whois command - detailed player info
-essentials.seen                    # /seen command - when player was last online
-essentials.realname                # /realname command - find player by nickname
-```
-
-#### Nickname System
-```
-essentials.nick                    # /nick command - set your nickname
-essentials.nick.others             # Set nicknames for others
-essentials.nick.color              # Use color codes in nicknames
-essentials.nick.magic              # Use magic/obfuscated formatting
-```
-
-### Kit System
-
-#### Kit Usage
-```
-essentials.kit                     # /kit command - use kits
-essentials.kit.list                # /kit list command - list available kits
-essentials.kit.preview             # /kit preview command - preview kit contents
-```
-
-#### Kit Administration
-```
-essentials.kit.create              # /kit create command - create new kits
-essentials.kit.delete              # /kit delete command - delete kits
-essentials.kit.edit                # /kit edit command - modify kits
-essentials.kit.give                # /kit give command - give kits to players
-essentials.kit.*                   # All kit permissions
-```
-
-### NeoEssentials Features
-
-#### Bossbar System
-```
-neoessentials.bossbar.show         # Show bossbars to yourself
-neoessentials.bossbar.show.others  # Show bossbars to other players
-neoessentials.bossbar.hide         # Hide bossbars
-neoessentials.bossbar.broadcast    # Broadcast bossbars to all players
-neoessentials.bossbar.create       # Create custom bossbars
-neoessentials.bossbar.update       # Update existing bossbars
-neoessentials.bossbar.delete       # Delete bossbars
-neoessentials.bossbar.templates    # Access bossbar templates
-neoessentials.bossbar.*            # All bossbar permissions
-```
-
-#### Placeholder System
-```
-neoessentials.placeholder.test     # Test placeholder values
-neoessentials.placeholder.list     # List available placeholders
-neoessentials.placeholder.info     # View placeholder information
-neoessentials.placeholder.reload   # Reload placeholder system
-neoessentials.placeholder.*        # All placeholder permissions
-```
-
-#### GUI System
-```
-neoessentials.gui.open             # Open GUI menus
-neoessentials.gui.admin            # Access admin GUI features
-neoessentials.gui.themes           # Change GUI themes
-neoessentials.gui.*                # All GUI permissions
-```
-
-#### Security System
-```
-neoessentials.security.view        # View security events and logs
-neoessentials.security.admin       # Security system administration
-neoessentials.security.alerts     # Receive security alerts
-neoessentials.security.*           # All security permissions
-```
-
-### Permission Management
-
-#### Permission Commands
-```
-neoessentials.permissions.info     # /permissions info command
-neoessentials.permissions.check    # /permissions check command
-neoessentials.permissions.user     # User permission management
-neoessentials.permissions.group    # Group permission management
-neoessentials.permissions.reload   # Reload permission system
-neoessentials.permissions.stats    # View permission statistics
-neoessentials.permissions.*        # All permission management commands
-```
-
-### Administration & Configuration
-
-#### Configuration Management
-```
-neoessentials.config.reload        # Reload configuration files
-neoessentials.config.save          # Save current configuration
-neoessentials.config.reset         # Reset configuration to defaults
-neoessentials.config.*             # All configuration permissions
-```
-
-#### Language System
-```
-neoessentials.language.set         # Set language preferences
-neoessentials.language.list        # List available languages
-neoessentials.language.reload      # Reload language files
-neoessentials.language.*           # All language permissions
-```
-
-#### Performance Monitoring
-```
-neoessentials.performance.view     # View performance metrics
-neoessentials.performance.admin    # Performance system administration
-neoessentials.performance.*        # All performance permissions
-```
-
-#### Status Monitoring
-```
-neoessentials.status.view          # View system status
-neoessentials.status.admin         # Status system administration
-neoessentials.status.*             # All status permissions
-```
-
-#### Analytics
-```
-neoessentials.analytics.view       # View analytics data
-neoessentials.analytics.admin      # Analytics system administration
-neoessentials.analytics.*          # All analytics permissions
-```
-
-### Player Features
-
-#### Playtime Tracking
-```
-neoessentials.playtime.view        # View your playtime
-neoessentials.playtime.others      # View others' playtime
-neoessentials.playtime.top         # View playtime leaderboards
-neoessentials.playtime.*           # All playtime permissions
-```
-
-#### Achievement System
-```
-neoessentials.achievements.view    # View your achievements
-neoessentials.achievements.others  # View others' achievements
-neoessentials.achievements.admin   # Achievement system administration
-neoessentials.achievements.*       # All achievement permissions
-```
-
-#### Player Preferences
-```
-neoessentials.preferences.set      # Set your preferences
-neoessentials.preferences.view     # View preference settings
-neoessentials.preferences.*        # All preference permissions
-```
-
-### Animation System
-
-#### Animation Commands
-```
-neoessentials.animation.play       # Play animations
-neoessentials.animation.stop       # Stop animations
-neoessentials.animation.list       # List available animations
-neoessentials.animation.create     # Create custom animations
-neoessentials.animation.delete     # Delete animations
-neoessentials.animation.*          # All animation permissions
-```
-
-### Web Dashboard
-
-#### Web Dashboard Access
-```
-neoessentials.webdash.access       # Access web dashboard
-neoessentials.webdash.admin        # Web dashboard administration
-neoessentials.webdash.*            # All web dashboard permissions
-```
-
-### Bypass Permissions
-
-#### Cooldown Bypasses
-```
-essentials.bypass.cooldown         # Bypass all cooldowns
-essentials.bypass.cooldown.teleport # Bypass teleportation cooldowns
-essentials.bypass.cooldown.command  # Bypass command cooldowns
-```
-
-#### Limit Bypasses
-```
-essentials.bypass.limit.home       # Bypass home limits
-essentials.bypass.limit.warp       # Bypass warp limits
-```
-
-#### Cost Bypasses
-```
-essentials.bypass.cost             # Bypass all costs
-essentials.bypass.cost.teleport    # Bypass teleportation costs
-essentials.bypass.cost.command     # Bypass command costs
-```
-
-### Administrative Wildcard Permissions
-
-#### Category Wildcards
-```
-essentials.*                       # All Essentials permissions
-neoessentials.*                    # All NeoEssentials permissions
-essentials.teleport.*              # All teleportation permissions
-essentials.moderation.*            # All moderation permissions
-essentials.economy.*               # All economy permissions
-essentials.messaging.*             # All messaging permissions
-*.admin                            # All admin permissions across all plugins
-```
-
-#### Ultimate Permission
-```
-*                                  # ALL permissions (use with extreme caution!)
-```
-
-### Permission Node Validation
-
-All permission nodes follow these rules:
-- Only contain letters, numbers, dots, underscores, and hyphens
-- Maximum length of 100 characters
-- Use consistent naming conventions
-- Support wildcard matching with `*`
-- Support negation with `-` prefix
-
-## ⚙️ Configuration
-
-### Permission System Settings
-
-```toml
-[permissions]
-# Use built-in permission system
-useBuiltinPermissions = true
-
-# Enable group inheritance
-enableInheritance = true
-
-# Enable wildcard permissions
-enableWildcards = true
-
-# Enable negative permissions
-enableNegativePermissions = true
-
-# Enable temporary permissions
-enableTemporaryPermissions = true
-
-# Permission cache settings
-[permissions.cache]
-# Cache duration in seconds
-cacheTime = 300
-
-# Maximum cached permissions
-maxCacheSize = 10000
-
-# Enable cache statistics
-enableStatistics = true
-
-# Cleanup settings
-[permissions.cleanup]
-# Cleanup interval in minutes
-cleanupInterval = 5
-
-# Remove expired temporary permissions
-removeExpired = true
-
-# Log cleanup operations
-logCleanup = false
-```
-
-### Default Group Configuration
-
-```toml
-[permissions.groups.default]
-name = "Default"
-priority = 0
-prefix = ""
-suffix = ""
-permissions = [
-    "essentials.home",
-    "essentials.sethome",
-    "essentials.spawn",
-    "essentials.back"
-]
-
-[permissions.groups.vip]
-name = "VIP"
-priority = 10
-inherits = "Default"
-prefix = "&6[VIP] "
-suffix = ""
-permissions = [
-    "essentials.fly",
-    "essentials.heal",
-    "essentials.feed"
-]
-```
-
-### Integration Settings
-
-```toml
-[permissions.integration]
-# External permission plugin integration
-[permissions.integration.luckperms]
-enabled = false
-syncGroups = true
-syncPermissions = true
-
-[permissions.integration.other]
-# Other permission plugin compatibility
-fallbackToVanilla = true
-respectOpStatus = true
-```
-
-## 🚀 Advanced Features
-
-### Group Templates
-
-Create group templates for easy setup:
-
-```bash
-# Create staff template
-/permissions template create staff "Staff Template" \
-  essentials.kick essentials.mute essentials.vanish
-
-# Apply template to group
-/permissions group apply Moderator staff
-```
-
-### Batch Operations
-
-```bash
-# Give multiple permissions at once
-/permissions user Steve permission batch add \
-  essentials.fly essentials.heal essentials.feed
-
-# Remove multiple permissions
-/permissions group VIP permission batch remove \
-  essentials.give essentials.gamemode
-```
-
-### Permission Queries
-
-```bash
-# List all players with specific permission
-/permissions query has essentials.fly
-
-# List all players in group
-/permissions query group VIP
-
-# List all permissions containing keyword
-/permissions query permission heal
-```
-
-### Scheduled Operations
-
-```bash
-# Schedule temporary promotion
-/permissions schedule user Steve group set VIP 7d
-
-# Schedule permission removal
-/permissions schedule user Probation permission remove essentials.build 24h
-```
-
-## 🔄 Integration Examples
-
-### With External Plugins
-
-#### LuckPerms Integration
-```toml
-[permissions.integration.luckperms]
-enabled = true
-syncGroups = true
-useNeoEssentialsGroups = false
-respectLuckPermsPrefix = true
-```
-
-#### Vault Integration
-```java
-// Example vault integration
-if (Vault.isAvailable()) {
-    Permission vaultPerms = Vault.getPermission();
-    // Sync with Vault API
-}
-```
-
-### With Custom Systems
-
-```java
-// Custom permission check
-public boolean hasCustomPermission(Player player, String permission) {
-    CustomPermissionsManager manager = CustomPermissionsManager.getInstance();
-    return manager.hasPermission(player.getUUID(), permission);
+# Language System
+
+NeoEssentials includes comprehensive multi-language support, allowing server administrators to provide localized experiences for players from different regions. The language system supports dynamic switching, player-specific locale detection, placeholder replacement, and hot-reloading of language files.
+
+## 🌍 Supported Languages
+
+### Built-in Language Support
+NeoEssentials comes with built-in JSON language files located in `src/main/resources/assets/neoessentials/lang/`:
+
+#### **Fully Supported Languages** ✅
+- **English (en_US)** - Default language, 100% complete ✅
+- **Spanish (es_ES)** - Complete translation ✅
+- **French (fr_FR)** - Complete translation ✅
+- **German (de_DE)** - Complete translation ✅
+- **Italian (it_IT)** - Complete translation ✅
+- **Portuguese (pt_BR)** - Brazilian Portuguese ✅
+- **Russian (ru_RU)** - Complete translation ✅
+- **Japanese (ja_JP)** - Complete translation ✅
+- **Chinese Simplified (zh_CN)** - Complete translation ✅
+
+### Language File Structure
+
+NeoEssentials uses JSON format for language files with automatic conversion to Properties format:
+
+#### **JSON Format** (`.json`) - Primary Format
+```json
+{
+  "neoessentials.main.header": "NeoEssentials - Main Header",
+  "general.no_permission": "You don't have permission to use this command!",
+  "command.language.changed": "Language changed to {0}!",
+  "neoessentials.home.set": "Home '{0}' set at your current location!",
+  "command.heal.self": "You have been healed!",
+  "command.feed.self": "You have been fed!",
+  "neoessentials.economy.balance": "Your balance: ${0}",
+  "neoessentials.warp.no_permission_use": "You do not have permission to use this warp."
 }
 
-// Event-based permission updates
-@EventHandler
-public void onPlayerJoin(PlayerJoinEvent event) {
-    Player player = event.getPlayer();
-    // Apply automatic permissions based on criteria
-    if (isFirstTimePlayer(player)) {
-        permissionManager.addTemporaryPermission(
-            player.getUUID(), 
-            "essentials.newbie", 
-            Duration.ofHours(24)
-        );
-    }
-}
-```
+## 🎯 Language Management Commands
 
-## 🛡️ Security Considerations
-
-### Best Practices
-1. **Principle of least privilege** - Give minimal necessary permissions
-2. **Regular audit** - Review permissions periodically
-3. **Temporary over permanent** - Use temporary permissions when possible
-4. **Group over individual** - Prefer group-based permissions
-5. **Negative permissions** - Use to restrict access granularly
-
-### Security Features
-- **Permission validation** - Prevents invalid permission assignments
-- **Audit logging** - Tracks all permission changes
-- **Automatic cleanup** - Removes expired temporary permissions
-- **Cache security** - Prevents permission cache poisoning
-
-## 🔍 Troubleshooting
-
-### Common Issues
-
-#### Permission Not Working
-1. Check permission node spelling
-2. Verify group inheritance chain
-3. Check for negative permissions
-4. Clear permission cache
-
-#### Group Inheritance Problems
-1. Verify parent group exists
-2. Check for circular inheritance
-3. Review group priorities
-4. Test with `/permissions debug inheritance`
-
-#### Performance Issues
-1. Reduce cache time for dynamic permissions
-2. Increase cache size for large servers
-3. Monitor cleanup frequency
-4. Use `/permissions stats` to check performance
-
-### Debug Commands
-
+### Player Language Commands
 ```bash
-# Debug permission calculation
-/permissions debug player Steve essentials.fly
-
-# Show inheritance chain
-/permissions debug inheritance VIP
-
-# Cache statistics
-/permissions debug cache
-
-# Performance metrics
-/permissions debug performance
+/language                       # Show current language information and available options
+/language set <code>            # Set your language to specified language code
+/language list                  # List all available languages with current indicator
+/language info                  # Show detailed language system information
 ```
 
-## 📊 Monitoring & Analytics
-
-### Permission Usage Statistics
-
+**Examples:**
 ```bash
-# Most used permissions
-/permissions stats usage
-
-# Group distribution
-/permissions stats groups
-
-# Temporary permission summary
-/permissions stats temporary
+/language                       # Show current language: "English (US) (en_US)"
+/language set es_ES             # Switch to Spanish (Spain)
+/language set pt_BR             # Switch to Portuguese (Brazil)
+/language set zh_CN             # Switch to Chinese Simplified
+/language list                  # Show all available languages with ► indicator for current
 ```
 
-### Audit Logs
-
-Permission changes are logged for security:
+### Administrative Language Commands
+```bash
+/language reload                # Reload all language files from disk
+/language test <key>            # Test a specific language key across available languages
 ```
-[2025-08-03 14:30:15] [PERMISSION] Admin gave essentials.fly to Steve (permanent)
-[2025-08-03 14:31:22] [PERMISSION] Steve promoted to VIP group by Admin
-[2025-08-03 14:32:05] [PERMISSION] Temporary permission essentials.god expired for Alex
+
+**Examples:**
+```bash
+/language reload                                    # Reload all language files
+/language test general.no_permission               # Test permission message across languages
+/language test neoessentials.economy.balance       # Test economy balance message
+/language test command.language.changed            # Test language change confirmation
+```
+
+**Permission Requirements:**
+- Basic commands: `neoessentials.moderation.basic` (or OP)
+- Administrative commands: `neoessentials.admin.basic` (or OP)
+- Reload functionality: `neoessentials.language.reload`
+
+---
+
+## 🏗️ Technical Architecture
+
+### LanguageManager System
+The language system is powered by a comprehensive `LanguageManager` singleton with the following features:
+
+#### **Multi-Source Loading**
+- **Resource Languages:** Built-in JSON files from `assets/neoessentials/lang/`
+- **Custom Overrides:** Optional `.properties` files in `config/neoessentials/languages/`
+- **Fallback System:** Automatic fallback to English (en_US) for missing translations
+- **Hot Reloading:** Dynamic reloading without server restart
+
+#### **Player-Specific Localization**
+- **Automatic Detection:** Attempts to detect player's client language settings
+- **Manual Override:** Players can set their preferred language via commands
+- **Persistent Storage:** Language preferences cached per-player UUID
+- **Real-time Switching:** Immediate language changes without reconnection required
+
+#### **Advanced Features**
+- **Placeholder Replacement:** Supports both indexed (`{0}`, `{1}`) and named (`{PLAYER}`, `{AMOUNT}`) placeholders
+- **Fallback Generation:** Intelligent fallback message generation for missing keys
+- **Missing Key Tracking:** Tracks requested keys that don't exist for admin review
+- **Statistics & Analytics:** Comprehensive language usage statistics
+- **Thread-Safe Operations:** Concurrent access safe for high-performance servers
+
+### File Structure
+```
+config/neoessentials/languages/     # Custom language overrides (optional)
+├── en_US.properties                # English override example
+├── es_ES.properties                # Spanish override example
+└── custom_lang.properties          # Custom language files
+
+src/main/resources/assets/neoessentials/lang/    # Built-in languages
+├── en_us.json                      # English (Default)
+├── es_es.json                      # Spanish
+├── fr_fr.json                      # French
+├── de_de.json                      # German
+├── it_it.json                      # Italian
+├── pt_br.json                      # Portuguese (Brazil)
+├── ru_ru.json                      # Russian
+├── ja_jp.json                      # Japanese
+└── zh_cn.json                      # Chinese (Simplified)
 ```
 
 ---
 
-**Related Documentation**: [Essential Commands](Essential-Commands) | [Configuration](Configuration) | [Security Features](Security)
+## 📝 Translation Files
 
-*Last Updated: August 6, 2025*
+### Base Translation Structure
+Example from actual `en_us.json`:
+
+```json
+{
+  "neoessentials.main.header": "NeoEssentials - Main Header",
+  "general.no_permission": "You don't have permission to use this command!",
+  "neoessentials.warp.no_permission_use": "You do not have permission to use this warp.",
+  "neoessentials.playtime.session": "Session Playtime: {0}",
+  "neoessentials.playtime.top_entry": "#{0}: {1} - {2}",
+  "neoessentials.economy.balance": "Your balance: ${0}",
+  "command.heal.self": "You have been healed!",
+  "command.feed.self": "You have been fed!"
+}
+```
+
+### Custom Language Override Example
+Create custom `.properties` files in `config/neoessentials/languages/`:
+
+```properties
+# custom_en_US.properties - Server-specific customizations
+general.no_permission=&c⛔ Access denied! You lack the required permissions.
+command.heal.self=&a✨ Your wounds have been miraculously healed!
+neoessentials.economy.balance=&e💰 Your wallet contains: &a${0}
+```
+
+### Placeholder System
+The language system supports comprehensive placeholder replacement:
+
+#### **Indexed Placeholders**
+```json
+{
+  "message.with.placeholders": "Player {0} paid {1} to {2}",
+  "usage.example": "Usage: {0} <required> [optional]"
+}
+```
+
+#### **Named Placeholders** (when using key-value pairs)
+```json
+{
+  "player.welcome": "Welcome {PLAYER}! Your balance is {BALANCE}",
+  "teleport.success": "Teleported to {LOCATION} in {WORLD}"
+}
+```
+
+## 🛠️ Translation Management
+
+### Adding New Languages
+1. **Create JSON Language File** - Add new `.json` file in `src/main/resources/assets/neoessentials/lang/`
+2. **Follow Naming Convention** - Use lowercase with underscores (e.g., `ko_kr.json`)
+3. **Copy English Template** - Start with `en_us.json` as base template
+4. **Translate Messages** - Replace English text with target language translations
+5. **Test Translations** - Use `/language test <key>` to verify translations work
+6. **Reload System** - Use `/language reload` to load new language files
+
+### Custom Override System
+1. **Create Override Directory** - Files in `config/neoessentials/languages/` override built-in translations
+2. **Use Properties Format** - Override files use `.properties` format for easy editing
+3. **Partial Overrides** - Only include keys you want to customize
+4. **Priority System** - Config overrides take priority over built-in resources
+5. **Hot Reload** - Changes take effect immediately with `/language reload`
+
+### Translation Workflow
+1. **Base Translation** - Start with English template from resources
+2. **Community Contributions** - Allow community members to contribute translations
+3. **Quality Review** - Review and approve community translations
+4. **Testing Phase** - Test translations in-game with `/language test`
+5. **Production Deployment** - Deploy approved translations to server
+
+---
+
+## 🔒 Permission Integration
+
+### Language System Permissions
+Control language access with specific permission nodes:
+
+```yaml
+# Basic Language Permissions
+neoessentials.moderation.basic     # Access to basic /language commands
+neoessentials.language.set         # Set own language preference  
+neoessentials.language.list        # List available languages
+
+# Administrative Permissions  
+neoessentials.admin.basic          # Advanced language administration
+neoessentials.language.reload      # Reload language files from disk
+neoessentials.language.*           # All language system permissions
+```
+
+### Permission Requirements by Command
+- `/language` - `neoessentials.moderation.basic` (or OP)
+- `/language set <lang>` - `neoessentials.moderation.basic` (or OP)
+- `/language list` - `neoessentials.moderation.basic` (or OP)  
+- `/language info` - `neoessentials.moderation.basic` (or OP)
+- `/language reload` - `neoessentials.admin.basic` (or OP)
+- `/language test <key>` - `neoessentials.admin.basic` (or OP)
+
+---
+
+## 💡 Usage Examples
+
+### Player Language Management
+```bash
+# Check current language settings
+/language
+# Output: "Current Language: English (US) (en_US)"
+
+# Switch to Spanish
+/language set es_ES  
+# Output: "Idioma cambiado a Español (España)!"
+
+# List all available languages
+/language list
+# Output: Shows all languages with ► indicator for current language
+```
+
+### Administrative Operations  
+```bash
+# Test a specific translation key
+/language test neoessentials.economy.balance
+# Output: Shows the message in your language and default language
+
+# Reload all language files after making changes
+/language reload
+# Output: "Reloaded X language files"
+
+# View detailed language system information
+/language info  
+# Output: Shows language statistics, player locale counts, etc.
+```
+
+## 🔧 Troubleshooting
+
+### Common Language Issues
+
+#### **Language Not Loading**
+- **Check file format:** Ensure JSON files are valid (resources) or Properties files are properly formatted (config)
+- **Verify file encoding:** All language files should use UTF-8 encoding
+- **Check file permissions:** Ensure server has read access to language files
+- **Use reload command:** Execute `/language reload` to refresh language system
+- **Review console logs:** Check for LanguageManager errors in server console
+
+#### **Missing Translations**
+- **Fallback system active:** Missing keys automatically fall back to English (en_US)
+- **Check key spelling:** Verify exact key names using `/language test <key>`
+- **Review placeholder syntax:** Ensure placeholders use correct format `{0}`, `{1}`, etc.
+- **Update language files:** Add missing keys to appropriate language files
+- **Missing key tracking:** System tracks requested keys that don't exist for admin review
+
+#### **Character Display Issues**
+- **UTF-8 encoding required:** Ensure all language files use UTF-8 encoding
+- **Client font support:** Verify player clients support special characters and Unicode
+- **Color code formatting:** Check that Minecraft color codes (`&a`, `&c`, etc.) are properly formatted
+- **Test with different clients:** Some clients may display characters differently
+
+#### **Player Language Issues**
+- **Language detection:** System attempts automatic client language detection (currently defaults to English)
+- **Manual override:** Players can manually set language with `/language set <code>`
+- **Persistent storage:** Language preferences are cached per-player UUID
+- **Cache clearing:** Server restart clears language preference cache
+
+### Debug Information
+```bash
+# Language system information
+/language info                    # Show system stats and available languages
+/language test <key>              # Test specific translation key across languages  
+/language reload                  # Reload all language files and show count
+```
+
+### Performance Considerations
+- **Resource loading:** Built-in JSON files loaded once at startup
+- **Hot reloading:** Config overrides can be reloaded without restart
+- **Caching system:** Player language preferences cached for optimal performance
+- **Thread safety:** All language operations are thread-safe for concurrent access
+- **Memory usage:** Language files stored in memory for fast access
+- **Fallback efficiency:** Fallback system designed to minimize performance impact
+
+### Advanced Configuration
+- **Custom fallback language:** Modify `defaultLanguage` in LanguageManager for non-English servers
+- **Debug mode:** Enable `neoessentials.debug.messages` system property for detailed missing key logging
+- **Override priority:** Config files always take priority over built-in resource files
+- **Placeholder optimization:** Placeholder replacement optimized for performance with minimal string operations
+
+---
+
+## 📚 Related Documentation
+
+- **[Configuration Guide](Configuration.md)** - Main configuration settings and JSON structure
+- **[Essential Commands](Essential-Commands.md)** - Complete command reference including language commands
+- **[Placeholders System](Placeholders.md)** - Custom placeholder system integration  
+- **[Permissions System](Permissions.md)** - Permission node details and configuration
+- **[API Documentation](API_DOCUMENTATION.md)** - Developer integration and language system API
+
+*Documentation updated to reflect actual NeoEssentials 2.0.0 implementation*
