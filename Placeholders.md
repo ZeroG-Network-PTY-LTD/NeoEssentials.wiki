@@ -85,10 +85,11 @@ All formats are processed equally and can be mixed within the same text.
 |-------------|-------------|----------------|
 | `%server_tps%` | Ticks per second | `19.8` |
 | `%server_tps_colored%` | TPS with color coding | `§a19.8` |
-| `%server_tps_rating%` | TPS performance rating | `§a§lEXCELLENT` |
+| `%server_performance%` | TPS performance rating | `§a§lEXCELLENT` |
+| `%server_mspt%` | Milliseconds per tick | `1.0` |
 | `%server_memory_used%` | Used memory (MB) | `1024` |
 | `%server_memory_total%` | Total memory (MB) | `4096` |
-| `%server_memory_percent%` | Memory usage percentage | `25.0%` |
+| `%server_memory_percent%` | Memory usage percentage | `25.0` |
 
 ## 🌍 World Placeholders
 
@@ -162,7 +163,10 @@ NeoEssentials includes comprehensive FTB (Feed The Beast) integration with suppo
 | `%ftb_team_display_name%` | Team display name | `My Awesome Team` |
 | `%ftb_team_role%` | Player's team role | `Owner`, `Moderator`, `Member` |
 | `%ftb_team_members%` | Team member count | `5` |
-| `%team_role%` | Alias for ftb_team_role | `Owner` |
+| `%ftb_team_prefix%` | Team prefix | `§b[Team]` |
+| `%ftb_team_suffix%` | Team suffix | ` §b♦` |
+| `%team_name%` | Legacy alias for ftb_team_name | `myteam` |
+| `%team_role%` | Legacy alias for ftb_team_role | `Owner` |
 
 ### FTB Ranks
 | Placeholder | Description | Example Output |
@@ -173,7 +177,7 @@ NeoEssentials includes comprehensive FTB (Feed The Beast) integration with suppo
 | `%ftb_rank_suffix%` | Rank suffix | ` §6★` |
 | `%ftb_rank_color%` | Rank color code | `§6` |
 | `%ftb_rank_permissions%` | Permission count | `25` |
-| `%rank_name%` | Alias for ftb_rank_name | `vip` |
+| `%rank_name%` | Legacy alias for ftb_rank_name | `vip` |
 
 ### FTB Chunks
 | Placeholder | Description | Example Output |
@@ -554,6 +558,21 @@ The context object provides access to:
 - `getServer()` - MinecraftServer instance 
 - Custom data through extension
 
+### Management Methods
+```java
+// Check if placeholder exists
+boolean exists = PlaceholderManager.getInstance().isPlaceholderRegistered("my_placeholder");
+
+// Get placeholder count
+int count = PlaceholderManager.getInstance().getPlaceholderCount();
+
+// Unregister placeholder
+PlaceholderManager.getInstance().unregisterPlaceholder("my_placeholder");
+
+// Process placeholders in text
+String processed = PlaceholderManager.getInstance().processPlaceholders(text, player);
+```
+
 ### Integration Points
 - **TablistManager** - Automatic placeholder processing in tablist
 - **LanguageManager** - Placeholder support in localized messages
@@ -681,20 +700,42 @@ Developers can register custom placeholders programmatically:
 
 ```java
 // Register a simple placeholder
-PlaceholderManager.registerPlaceholder("my_placeholder", player -> "Custom Value");
+PlaceholderManager.getInstance().registerPlaceholder("my_placeholder", 
+    ctx -> "Custom Value"
+);
 
-// Register with parameters support
-PlaceholderManager.registerPlaceholder("my_param_placeholder", (player, params) -> {
-    if (params != null && params.length > 0) {
-        return "Value: " + params[0];
+// Register placeholder with player context
+PlaceholderManager.getInstance().registerPlaceholder("my_player_data", ctx -> {
+    if (ctx.getPlayer() != null) {
+        return "Player: " + ctx.getPlayer().getName().getString();
     }
-    return "Default Value";
+    return "No Player Context";
 });
+
+// Register animated placeholder
+PlaceholderManager.getInstance().registerPlaceholder("my_animation", 
+    new AnimatedPlaceholder(
+        List.of("Frame 1", "Frame 2", "Frame 3"), 
+        1.0 // seconds between frames
+    )
+);
 ```
 
-### Placeholder Interface
+### Management Methods
 
-Custom placeholders implement the placeholder interface for consistent behavior and parameter support.
+```java
+// Check if placeholder exists
+boolean exists = PlaceholderManager.getInstance().isPlaceholderRegistered("placeholder_name");
+
+// Get total placeholder count  
+int count = PlaceholderManager.getInstance().getPlaceholderCount();
+
+// Remove custom placeholder
+PlaceholderManager.getInstance().unregisterPlaceholder("my_placeholder");
+
+// Process text with placeholders
+String result = PlaceholderManager.getInstance().processPlaceholders("Hello %player_name%!", player);
+```
 
 ## 🛡️ Permissions
 
