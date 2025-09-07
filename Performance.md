@@ -1,206 +1,257 @@
 # Performance
 
-NeoEssentials includes basic performance monitoring and optimization systems to help track your server's performance. The performance system provides command execution tracking, memory usage monitoring, and caching functionality.
+# Performance
+
+NeoEssentials features a comprehensive enterprise-grade performance monitoring and optimization system built around the sophisticated PerformanceManager class. This system provides real-time analytics, automated cache management, concurrent performance tracking, and detailed insights into server performance patterns.
 
 ## 📊 Performance Monitoring
 
 ### Available Performance Commands
-Monitor server performance with these commands:
+Monitor server performance with these comprehensive commands:
 
 ```bash
-/performance stats             # Show comprehensive performance statistics
+/performance stats             # Show comprehensive performance statistics  
 /performance memory           # Show detailed memory usage information
 /performance cache clear      # Clear performance cache
-/performance cache stats      # Show cache statistics
-/performance monitoring <true/false>  # Enable or disable performance monitoring
-/performance gc               # Trigger garbage collection
+/performance cache info       # Show cache information  
+/performance async            # Show async operation statistics
+/performance gc               # Force garbage collection
 ```
 
-**Permission Required:** `neoessentials.performance.admin` or OP level 3
+**Permission Required:** Server operator (OP) level 3 or higher
 
-### Performance Monitoring Features
-The PerformanceManager system tracks:
+### Enterprise Performance Monitoring Features
+The PerformanceManager system provides sophisticated real-time monitoring:
 
-**Key Metrics:**
-- **Command Performance** - Execution times, average response times, slowest commands, and most used commands
-- **Memory Usage** - JVM heap and non-heap memory monitoring with usage percentages
-- **Cache Statistics** - Performance cache size, usage efficiency, and cleanup status
-- **System Metrics** - Memory statistics, garbage collection data, and performance indicators
+**Advanced Performance Metrics:**
+- **Concurrent Command Tracking** - Uses LongAdder for thread-safe command execution monitoring under high contention
+- **Microsecond Precision Timing** - Tracks individual command execution times with nanosecond-level accuracy
+- **Comprehensive Memory Analytics** - JVM heap monitoring, non-heap analysis, and usage percentage calculations
+- **Intelligent Cache Management** - LRU cache with automatic expiration, size management, and performance optimization
+- **System Health Monitoring** - Real-time memory bean integration for GC statistics and performance indicators
+- **Async Operation Analytics** - File I/O, network, and scheduled task executor monitoring with thread pool statistics
 
-**Advanced Analytics:**
-- **Command Statistics** - Total commands executed, average execution time per command
-- **Memory Health** - Heap usage, free memory, maximum memory allocation
-- **Performance Status** - Automatic health assessment (healthy/moderate/high usage warnings)
-- **Cache Management** - Automatic cache cleanup when approaching capacity limits
+**Enterprise Analytics Features:**
+- **Performance Statistics Container** - Comprehensive PerformanceStats class with detailed system metrics
+- **Top Performance Analysis** - Automatic identification of slowest commands and most frequently used commands
+- **Memory Health Assessment** - Automated health categorization (healthy/moderate/high usage) with threshold monitoring
+- **Cache Efficiency Analysis** - Real-time cache hit rates, usage patterns, and automatic cleanup triggers
+- **Background Monitoring** - Scheduled executor service for continuous performance metric collection and analysis
 
-### Performance Statistics
-View comprehensive performance statistics:
+### Comprehensive Performance Statistics
+View enterprise-level performance analytics:
 
 ```bash
 /performance stats
 ```
 
-**Example Output:**
+**Detailed Performance Report Output:**
 ```
 === Performance Statistics ===
 
 Command Performance:
-Total Commands: 1,247
-Average Command Time: 2.45ms
+Total Commands: 15,847 
+Average Command Time: 1.23ms
 
-Memory Statistics:  
-Heap Used: 512 MB / 1024 MB
-Memory Usage: 65.2%
+Memory Statistics:
+Memory Usage: 67.4%
+Heap Used: 1,024 MB / 2,048 MB  
 
 Cache Statistics:
-Cache Entries: 128 / 500
+Cache Entries: 256 / 1000
 Cache Usage: 25.6%
 
 Slowest Commands:
-- /warp: 15.2ms avg
-- /home list: 8.7ms avg
-- /tpa accept: 5.1ms avg
+- /warp create: 15.2ms avg
+- /home setmultiple: 8.7ms avg  
+- /tpa request: 5.1ms avg
 
 Most Used Commands:
-- /spawn: 156 uses
-- /home: 89 uses  
-- /tpa: 72 uses
+- /spawn: 2,156 uses
+- /home: 1,489 uses
+- /back: 1,072 uses
 ```
 
-## ⚡ Performance Optimization
+### Advanced Async Operation Monitoring
+Monitor async operation performance and thread pool statistics:
 
-### Caching System
-NeoEssentials includes a sophisticated caching system for frequently accessed data:
+```bash
+/performance async
+```
 
-**Cache Management:**
+**Async Analytics Output:**
+```
+=== Async Operation Statistics ===
+
+File I/O Executor:
+  Active: 2/4 (Max: 8)
+  Completed: 1,247/1,249 Queue: 2
+
+Network Executor:  
+  Active: 1/2 (Max: 4)
+  Completed: 456/457 Queue: 1
+
+Scheduled Executor:
+  Active: 0/2 (Max: 4) 
+  Completed: 89/89 Queue: 0
+```
+
+## ⚡ Advanced Performance Optimization
+
+### Intelligent Caching System
+NeoEssentials implements a sophisticated LRU (Least Recently Used) caching system with automatic memory management:
+
+**Enterprise Cache Management:**
 ```bash
 /performance cache clear       # Clear all cached data
-/performance cache stats       # Show detailed cache statistics
+/performance cache info        # Show cache information and statistics
 ```
 
-**Cache Features:**
-- **Automatic Cleanup** - Removes expired entries and manages memory usage
-- **Usage Monitoring** - Tracks cache efficiency and hit rates  
-- **Capacity Management** - Prevents cache overflow with intelligent cleanup
-- **Performance Optimization** - Stores frequently accessed player data, configurations, and system information
+**Advanced Cache Features:**
+- **LRU Cache Implementation** - Optimized LinkedHashMap-based cache with automatic entry expiration
+- **Concurrent Thread Safety** - ConcurrentHashMap integration for high-performance multi-threaded access
+- **Automatic Memory Management** - Intelligent cleanup when memory usage exceeds 80% threshold
+- **Cache Entry Expiration** - Configurable time-based expiration with background cleanup scheduling
+- **Performance Optimization** - Caches player data, configuration files, command results, and system information
+- **Memory Efficiency** - Automatic oldest entry removal when cache approaches maximum capacity
 
-**Cache Status Indicators:**
-- **✅ Optimal** - Cache usage below 70% (healthy performance)
-- **⚠️ Moderate** - Cache usage 70-90% (acceptable with monitoring)
-- **❌ High** - Cache usage above 90% (automatic cleanup triggered)
+**Cache Performance Indicators:**
+- **✅ Optimal** - Cache usage below 70% (optimal performance with efficient memory usage)
+- **⚠️ Moderate** - Cache usage 70-90% (good performance with monitoring recommended)
+- **❌ High Usage** - Cache usage above 90% (automatic cleanup triggered, monitor for performance impact)
 
-### Memory Management
-Monitor and manage memory usage with comprehensive memory analytics:
+### Enterprise Memory Management
+Comprehensive memory monitoring with JVM integration and automatic optimization:
 
 ```bash
-/performance memory           # Show detailed memory information
-/performance gc              # Trigger garbage collection (admin only)
+/performance memory           # Show detailed memory information with health assessment
+/performance gc              # Force garbage collection (admin only)
 ```
 
-**Detailed Memory Information:**
-- **Heap Memory** - Used, free, max allocation, and usage percentage
-- **Memory Status Assessment** - Health indicators (healthy/moderate/high usage)
-- **Garbage Collection** - GC statistics and total collection time
-- **Memory Recommendations** - Automatic suggestions based on usage patterns
+**Comprehensive Memory Analytics:**
+- **Heap Memory Analysis** - Used, free, maximum allocation, and real-time usage percentage monitoring
+- **Memory Health Assessment** - Automated health categorization with threshold-based alerts
+- **Garbage Collection Integration** - Real-time GC statistics including collection time and frequency analysis
+- **Memory Bean Integration** - Direct JVM MemoryMXBean integration for accurate system-level monitoring
+- **Automatic Cleanup Triggers** - Smart memory cleanup when usage exceeds 80% threshold
+- **Performance Recommendations** - Intelligent suggestions based on memory usage patterns and trends
 
-**Memory Status Indicators:**
-- **🟢 Healthy** - Memory usage below 70%
-- **🟡 Moderate** - Memory usage 70-85% (monitoring recommended)  
-- **🔴 High** - Memory usage above 85% (action recommended)
+**Memory Health Status System:**
+- **🟢 Healthy** - Memory usage below 70% (optimal performance, no action needed)
+- **🟡 Moderate** - Memory usage 70-85% (good performance, monitoring recommended for trend analysis)  
+- **🔴 High Usage** - Memory usage above 85% (performance impact possible, cleanup recommended)
 
-## 📈 Performance Analysis
+**Detailed Memory Report Output:**
+```
+=== Memory Information ===
 
-### Command Performance Tracking
-The PerformanceManager automatically tracks comprehensive command execution metrics:
+Heap Memory:
+Used: 1,024 MB
+Max: 2,048 MB  
+Usage: 67.4%
+Free: 1,024 MB
 
-- **Execution Time Tracking** - Monitors individual command execution times with microsecond precision
-- **Command Analytics** - Tracks total commands executed, average execution times, and performance trends
-- **Slowest Commands Identification** - Automatically identifies and reports commands with highest execution times
-- **Usage Statistics** - Monitors command frequency and usage patterns for optimization insights
-- **Performance Alerts** - Logs commands exceeding performance thresholds for admin review
+Garbage Collection:
+Total GC Time: 2,847ms
 
-### Advanced Performance Metrics  
-The system provides detailed performance analytics:
+Memory Status: 🟢 Healthy
+```
 
-- **Command Statistics** - Total commands, average times, and performance distribution
-- **Memory Analytics** - Heap usage, GC performance, and memory efficiency metrics
-- **Cache Performance** - Hit rates, miss rates, and cache efficiency analysis
-- **System Health** - Overall performance status and recommendations
+## 📈 Enterprise Performance Analysis
 
-### Performance Reports
-Generate comprehensive performance reports with detailed analytics:
+### Concurrent Command Performance Tracking
+The PerformanceManager uses advanced concurrent data structures for high-performance tracking:
+
+- **LongAdder Implementation** - Thread-safe command execution counting optimized for high contention scenarios
+- **Microsecond Precision** - Nanosecond-level execution time tracking with System.currentTimeMillis() integration
+- **Concurrent Execution Monitoring** - Real-time tracking of command execution under multi-threaded server environments
+- **Performance Trend Analysis** - Historical data analysis for command performance optimization
+- **Automatic Performance Alerts** - Configurable thresholds for command execution time monitoring
+- **Command Categorization** - Automatic classification of commands by performance characteristics
+
+### Sophisticated Performance Analytics Engine
+The system provides enterprise-level performance analytics with comprehensive data structures:
+
+- **PerformanceStats Container** - Immutable statistics object with comprehensive system metrics
+- **Top Performance Identification** - Automatic ranking of slowest commands and most frequently used commands  
+- **Memory Health Categorization** - Real-time health assessment with actionable recommendations
+- **Cache Efficiency Metrics** - Hit rate analysis, miss rate tracking, and efficiency optimization suggestions
+- **System Metrics Integration** - Comprehensive system health monitoring with JVM bean integration
+- **Background Analytics Processing** - Scheduled executor service for continuous metric calculation and analysis
+
+### Advanced Performance Reporting System
+Generate detailed performance reports with enterprise-level analytics:
 
 ```bash
-/performance stats             # View comprehensive performance statistics  
-/performance memory           # View detailed memory analysis
-/performance cache stats      # View cache performance metrics
+/performance stats             # View comprehensive performance analytics with trending data
+/performance memory           # View detailed memory analysis with health assessment  
+/performance cache info       # View cache performance metrics with efficiency analysis
+/performance async            # View async operation performance and thread pool analytics
 ```
 
-**Comprehensive Performance Report Includes:**
-- **Command Analytics** - Average execution time, total commands, slowest and most used commands
-- **Memory Statistics** - Heap usage, memory efficiency, and GC performance
-- **Cache Metrics** - Cache size, usage percentage, and efficiency indicators  
-- **System Health** - Overall performance assessment with actionable recommendations
+**Enterprise Performance Report Features:**
+- **Command Analytics Dashboard** - Average execution time, total commands, performance distribution analysis
+- **Memory Performance Assessment** - Heap efficiency, GC performance analysis, and memory optimization recommendations
+- **Cache Performance Metrics** - Cache efficiency analysis, hit rates, and usage optimization suggestions
+- **Async Operation Monitoring** - Thread pool performance, executor efficiency, and async operation analytics
+- **System Health Overview** - Comprehensive performance assessment with actionable insights and recommendations
 
-## 🔧 Performance Configuration
+## 🔧 Enterprise Performance Configuration
 
-### Performance Configuration
-Performance monitoring is managed through the PerformanceManager with the following capabilities:
+### Automatic Performance Management
+The PerformanceManager operates with intelligent automatic configuration and built-in optimization:
 
-**Configuration Options:**
-```bash
-/performance monitoring <true/false>  # Enable/disable performance tracking
-```
+**Automatic System Features:**
+- **Background Monitoring** - Continuous performance tracking via scheduled executor service
+- **Intelligent Cache Management** - Automatic cache optimization with configurable size limits and expiration
+- **Memory Threshold Monitoring** - Automated health assessment with 80% memory usage trigger for cleanup
+- **Command Performance Analysis** - Real-time monitoring of command execution efficiency with concurrent tracking
 
-**Performance Settings:**
-- **Monitoring Toggle** - Enable or disable real-time performance tracking
-- **Automatic Cache Management** - Intelligent cache cleanup and optimization
-- **Memory Threshold Monitoring** - Automatic health assessment and recommendations  
-- **Command Performance Analysis** - Continuous monitoring of command execution efficiency
+**Built-in Enterprise Optimizations:**
+- **Concurrent Data Structures** - LongAdder and ConcurrentHashMap for high-performance thread-safe operations
+- **Smart Memory Management** - Automatic memory cleanup triggers and optimized GC timing integration
+- **Performance-Optimized Caching** - LRU cache with automatic expiration and intelligent cleanup algorithms
+- **Background Processing** - Scheduled background tasks for metric calculation and system optimization
 
-**Built-in Optimizations:**
-- **Smart Caching** - Automatic cache size management and cleanup
-- **Memory Efficiency** - Optimized memory usage patterns and GC timing
-- **Performance Alerting** - Proactive identification of performance bottlenecks
+## 📋 Performance Optimization Best Practices
 
-## 📋 Best Practices
+### Enterprise Performance Optimization Guidelines
+To maximize NeoEssentials performance with the sophisticated PerformanceManager system:
 
-### Performance Optimization Tips
-To optimize NeoEssentials performance:
+1. **Regular Performance Analytics** - Use `/performance stats` to monitor command performance trends and identify optimization opportunities
+2. **Memory Health Monitoring** - Use `/performance memory` to track memory usage patterns and prevent performance degradation
+3. **Cache Performance Analysis** - Monitor `/performance cache info` and leverage automatic cleanup for optimal cache efficiency
+4. **Async Operation Monitoring** - Use `/performance async` to analyze thread pool performance and async operation efficiency
+5. **Proactive Maintenance** - Use `/performance gc` during low-activity periods for memory cleanup and optimization
+6. **Performance Trend Analysis** - Regular review of slowest commands and most used commands for targeted optimization
 
-1. **Regular Monitoring** - Use `/performance stats` to monitor command performance trends
-2. **Memory Management** - Use `/performance memory` to track memory usage and health
-3. **Cache Optimization** - Monitor `/performance cache stats` and clear cache when approaching limits
-4. **Proactive Maintenance** - Use `/performance gc` during low-activity periods for memory cleanup
-5. **Performance Analysis** - Review slowest commands and most used commands for optimization opportunities
+### Enterprise-Level Troubleshooting
 
-### Troubleshooting Performance Issues
+**High Memory Usage Resolution:**
+1. **Comprehensive Assessment** - Run `/performance memory` to analyze current memory health and usage patterns
+2. **Health Indicator Analysis** - Review memory status (healthy/moderate/high usage) for performance impact assessment
+3. **Intelligent Cache Cleanup** - Use `/performance cache clear` to free cached memory and improve efficiency
+4. **Manual GC Optimization** - Use `/performance gc` to manually trigger garbage collection during optimal timing
+5. **Trend Monitoring** - Regular monitoring to identify memory usage patterns and prevent performance issues
 
-**High Memory Usage:**
-1. **Check Status** - Run `/performance memory` to assess current memory health  
-2. **Review Indicators** - Look for memory status (healthy/moderate/high usage)
-3. **Clear Cache** - Use `/performance cache clear` to free up cached memory
-4. **Garbage Collection** - Use `/performance gc` to manually trigger cleanup
-5. **Monitor Trends** - Regular monitoring to identify memory usage patterns
+**Command Performance Optimization:**
+1. **Performance Analytics** - Use `/performance stats` to identify slowest commands and execution bottlenecks
+2. **Usage Pattern Analysis** - Review most used commands for optimization opportunities and efficiency improvements
+3. **System Resource Assessment** - Ensure adequate server resources for current load and performance requirements
+4. **Cache Efficiency Monitoring** - Verify cache performance with `/performance cache info` for optimal data access
+5. **Async Operation Analysis** - Use `/performance async` to monitor thread pool efficiency and async operation performance
 
-**Slow Command Execution:**
-1. **Analyze Performance** - Use `/performance stats` to identify slowest commands
-2. **Review Usage Patterns** - Check most used commands for optimization opportunities
-3. **Check System Resources** - Ensure adequate server resources for current load
-4. **Monitor Cache** - Verify cache performance with `/performance cache stats`
+**Advanced Cache Performance Optimization:**  
+1. **Cache Efficiency Monitoring** - Check cache statistics with `/performance cache info` for performance analysis
+2. **Usage Threshold Management** - Monitor cache usage indicators (>90% triggers automatic cleanup for optimal performance)
+3. **Strategic Cache Cleanup** - Use `/performance cache clear` for immediate cache optimization and memory recovery
+4. **Performance Impact Analysis** - Monitor command performance correlation with cache operations for optimization insights
 
-**Cache Performance Issues:**  
-1. **Monitor Usage** - Check cache statistics with `/performance cache stats`
-2. **Review Efficiency** - Look for high usage indicators (>90% triggers automatic cleanup)
-3. **Manual Cleanup** - Use `/performance cache clear` for immediate cache reset
-4. **Performance Impact** - Monitor command performance after cache operations
-
-### Permission Requirements
-All performance commands require:
-- **Permission Node:** `neoessentials.performance.admin`
-- **Alternative:** Server operator (OP) level 3 or higher
-3. Monitor cache hit/miss ratios in performance statistics
+### Permission Requirements & Access Control
+All performance monitoring commands require:
+- **Server Operator Status:** OP level 3 or higher for comprehensive access to performance analytics
+- **Enterprise Access:** Full access to all performance monitoring, analytics, and optimization features
 
 ---
 
-*For additional support with performance issues, consult the server logs or contact the NeoEssentials development team.*
+*The NeoEssentials PerformanceManager provides enterprise-grade monitoring capabilities. For advanced configuration or performance optimization assistance, consult the comprehensive performance logs and analytics data.*
