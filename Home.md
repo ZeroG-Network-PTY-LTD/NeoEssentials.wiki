@@ -132,7 +132,7 @@ NeoEssentials is open-source and welcomes contributions:
 
 ## 📄 License
 
-NeoEssentials is released under the MIT License. See the [LICENSE](../LICENSE) file for details.
+NeoEssentials is released under the MIT License. See the [LICENSE](https://github.com/ZeroG-Network-Org/NeoEssentials/blob/1.0.2.1_HOTFIX/LICENSE) file for details.
 
 ---
 
