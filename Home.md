@@ -12,7 +12,7 @@ Welcome to the comprehensive documentation for **NeoEssentials** - a modern Mine
 - [Permissions](Permissions) - Permission system documentation
 
 ### 🎮 Commands & Features
-- [Essential Commands](Essential-Commands) - Core utility commands
+- [Commands](Commands) - Core utility commands
 - [Teleportation System](Teleportation) - Home, warp, and teleport commands
 - [Player Management](Player-Management) - Moderation and player tools
 - [Server Administration](Server-Administration) - Admin utilities
@@ -37,7 +37,7 @@ Welcome to the comprehensive documentation for **NeoEssentials** - a modern Mine
 - [Themes and Styling](Themes) - Visual customization
 - [Hex Color Support](Hex-Colors) - Modern RGB color support
 - [Animation System](Animations) - Dynamic content animations
-- [Custom Commands](Custom-Commands) - Command system documentation
+- [Commands](Commands) - Command system documentation
 
 ## 📊 Current Implementation Status
 
@@ -101,7 +101,7 @@ Welcome to the comprehensive documentation for **NeoEssentials** - a modern Mine
 1. **[Install NeoEssentials](Installation)** - Download and install the mod
 2. **[Configure Settings](Configuration)** - Set up your server preferences
 3. **[Set Permissions](Permissions)** - Configure player access levels
-4. **[Learn Commands](Essential-Commands)** - Master the essential commands
+4. **[Learn Commands](Commands)** - Master the essential commands
 
 ## 🤝 Community & Support
 
