@@ -1,6 +1,9 @@
 # NeoEssentials Command Reference
 
-NeoEssentials provides a comprehensive command system with 50+ commands organized into logical categories. The system uses Minecraft's native brigadier command framework with advanced permission integration, error handling, and performance monitoring.
+NeoEssentials provides a comprehensive command system with 40+ commands organized into logical categories. The system uses Minecraft's native brigadier command framework with advanced permission integration, error handling, and performance monitoring.
+
+**Version**: NeoEssentials 2.1.0  
+**Last Updated**: September 7, 2025
 
 ## 🎯 Command System Overview
 
@@ -9,16 +12,16 @@ NeoEssentials provides a comprehensive command system with 50+ commands organize
 - **Centralized Registration** - Commands organized through `CommandRegistry` and `AdminCommandManager`
 - **Advanced Error Handling** - Comprehensive validation and user-friendly error messages
 - **Performance Monitoring** - Built-in command execution tracking and metrics
-- **Multi-language Support** - Localized command messages and descriptions
+- **Multi-language Support** - Localized command messages and descriptions (9 languages)
 - **Configuration Integration** - Commands configurable through JSON configs
 - **Alias Support** - Multiple aliases for common commands (e.g., `/gm`, `/bal`, `/r`, `/wb`)
 
 ### Architecture
 Commands are registered through a sophisticated system:
-- **CommandRegistry** - Central command registration hub (actual implementation)
-- **AdminCommandManager** - Centralized admin command management
-- **EssentialsCommandManager** - Organized command category management (through events)
-- **Dynamic Command Loading** - Hot-reloading support with graceful failure handling
+- **CommandRegistry** - Central command registration hub with actual command loading
+- **AdminCommandManager** - Centralized admin command management system
+- **EssentialsCommandManager** - Organized command category management via events
+- **CommandRegistryManager** - Enhanced command organization and error handling
 
 ---
 
@@ -43,7 +46,6 @@ Core utility commands for everyday server operations:
 |---------|---------|-------------|------------|
 | `/workbench` | `/wb`, `/craft`, `/crafting` | Open virtual crafting table interface | `neoessentials.workbench` |
 | `/anvil` | - | Open virtual anvil interface | `neoessentials.anvil` |
-| `/stonecutter` | - | Open virtual stonecutter interface | `neoessentials.stonecutter` |
 
 ---
 
@@ -54,9 +56,8 @@ Comprehensive teleportation and movement commands:
 ### Basic Teleportation
 | Command | Aliases | Description | Permission |
 |---------|---------|-------------|------------|
-| `/tp <player\|x y z>` | `/teleport` | Teleport to player or coordinates | `neoessentials.tp.self` |
-| `/tp <player1> <player2>` | - | Teleport player1 to player2 | `neoessentials.tp.others` |
-| `/tphere <player>` | - | Teleport a player to your location | `neoessentials.tphere` |
+| `/tp <player\|x y z>` | `/teleport` | Teleport to player or coordinates | `neoessentials.teleport` |
+| `/tp <player1> <player2>` | - | Teleport player1 to player2 | `neoessentials.teleport.others` |
 | `/back` | - | Return to previous location | `neoessentials.back` |
 
 ### TPA (Teleport Request) System
@@ -105,23 +106,11 @@ Advanced economy management with multiple currency support:
 ### Economy Administration
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/economy balance check <player> [currency]` | Check specific currency balance | `neoessentials.moderation.basic` |
-| `/economy balance set <player> <amount> [currency]` | Set player balance | `neoessentials.economy.admin` |
-| `/economy balance add <player> <amount> [currency]` | Add money to player | `neoessentials.economy.admin` |
-| `/economy balance remove <player> <amount> [currency]` | Remove money from player | `neoessentials.economy.admin` |
-| `/economy transactions history <player>` | View transaction history | `neoessentials.economy.admin` |
-| `/economy transactions stats <player>` | View transaction statistics | `neoessentials.economy.admin` |
-| `/economy analytics overview` | Economy analytics overview | `neoessentials.economy.admin` |
-| `/economy admin status` | Economy system status | `neoessentials.economy.admin` |
-| `/economy admin reload` | Reload economy configuration | `neoessentials.economy.admin` |
-
-### Banking System
-| Command | Description | Permission |
-|---------|-------------|------------|
-| `/economy banking accounts <player>` | List player accounts | `neoessentials.economy.admin` |
-| `/economy banking deposit <player> <amount> [account]` | Deposit to account | `neoessentials.economy.admin` |
-| `/economy banking withdraw <player> <amount> [account]` | Withdraw from account | `neoessentials.economy.admin` |
-| `/economy banking loans list <player>` | List active loans | `neoessentials.economy.admin` |
+| `/economy` | Main economy administration command | `neoessentials.economy.admin` |
+| `/economy balance <player>` | Check player balance | `neoessentials.economy.admin` |
+| `/economy balance set <player> <amount>` | Set player balance | `neoessentials.economy.admin` |
+| `/economy balance add <player> <amount>` | Add money to player | `neoessentials.economy.admin` |
+| `/economy balance remove <player> <amount>` | Remove money from player | `neoessentials.economy.admin` |
 
 ---
 
@@ -132,7 +121,7 @@ Social interaction and messaging commands:
 ### Direct Messaging
 | Command | Aliases | Description | Permission |
 |---------|---------|-------------|------------|
-| `/msg <player> <message>` | `/tell`, `/whisper` | Send private message | `neoessentials.msg` |
+| `/msg <player> <message>` | `/tell`, `/whisper`, `/message` | Send private message | `neoessentials.msg` |
 | `/reply <message>` | `/r` | Reply to last received message | `neoessentials.reply` |
 
 ### Mail System
@@ -147,7 +136,6 @@ Social interaction and messaging commands:
 |---------|-------------|------------|
 | `/motd` | Show message of the day | `neoessentials.motd` |
 | `/nick <nickname>` | Set display nickname | `neoessentials.nick` |
-| `/broadcast <message>` | Server-wide announcement | `neoessentials.broadcast` |
 
 ---
 
@@ -161,7 +149,6 @@ Comprehensive moderation and administrative tools:
 | `/ban <player> [reason]` | Ban a player from the server | `neoessentials.ban` |
 | `/kick <player> [reason]` | Kick a player from server | `neoessentials.kick` |
 | `/mute <player> [duration] [reason]` | Mute a player | `neoessentials.mute` |
-| `/unmute <player>` | Remove player mute | `neoessentials.unmute` |
 
 ### Player Information
 | Command | Description | Permission |
@@ -213,6 +200,7 @@ Multi-language support system:
 | Command | Aliases | Description | Permission |
 |---------|---------|-------------|------------|
 | `/language [lang]` | `/lang` | Change language or show current | `neoessentials.language` |
+| `/language reload` | - | Reload language files (admin) | `neoessentials.language.admin` |
 
 ---
 
@@ -231,35 +219,41 @@ Advanced system management and configuration:
 ### Configuration Management
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/config reload` | Reload all configuration files | `neoessentials.config.reload` |
-| `/config validate` | Validate configuration files | `neoessentials.config.validate` |
-| `/config status` | Show configuration status | `neoessentials.config.status` |
+| `/config reload` | Reload all configuration files | `neoessentials.admin.full` |
+| `/config save` | Save current configuration | `neoessentials.admin.full` |
+| `/config validate` | Validate configuration files | `neoessentials.admin.full` |
+| `/config status` | Show configuration status | `neoessentials.admin.full` |
 
 ### Performance Monitoring
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/performance` | Show server performance metrics | `neoessentials.performance` |
-| `/status` | System status monitoring | `neoessentials.status` |
+| `/performance` | Show server performance metrics | `neoessentials.performance.admin` |
+| `/status` | System status monitoring | `neoessentials.admin.basic` |
 
 ### Permission System
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/permissions <player>` | Check player permissions | `neoessentials.permissions.check` |
-| `/permtest <permission>` | Test permission node | `neoessentials.permissions.test` |
+| `/permissions info [player]` | Check player permissions | `neoessentials.permissions.info` |
+| `/permissions check <player> <permission>` | Test permission node | `neoessentials.permissions.check` |
+| `/permissiontest <permission>` | Test permission for yourself | `neoessentials.permissions.test` |
 | `/animatedprefix` | Manage animated prefixes | `neoessentials.permissions.animatedprefix` |
 
 ### Placeholder System
 | Command | Aliases | Description | Permission |
 |---------|---------|-------------|------------|
-| `/placeholder test <text> [player]` | `/placeholders` | Test placeholder processing | `neoessentials.moderation.basic` |
-| `/placeholder list` | `/papi list` | List all available placeholders | `neoessentials.moderation.basic` |
-| `/placeholder info <placeholder>` | `/papi info` | Get placeholder information | `neoessentials.moderation.basic` |
-| `/placeholder reload` | `/papi reload` | Reload custom placeholders | `neoessentials.moderation.basic` |
+| `/placeholder test <text> [player]` | `/placeholders test` | Test placeholder processing | `neoessentials.placeholder.test` |
+| `/placeholder list` | `/placeholders list` | List all available placeholders | `neoessentials.placeholder.list` |
+| `/placeholder reload` | `/placeholders reload` | Reload custom placeholders | `neoessentials.placeholder.reload` |
 
 ### Web Dashboard
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/webdashboard` | Web dashboard management commands | `neoessentials.webdashboard` |
+| `/dashboard` | Web dashboard management commands | `neoessentials.webdashboard.use` |
+
+### Animation System
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/animations` | Animation management commands | `neoessentials.animations.admin` |
 
 ### Debug & Testing
 | Command | Description | Permission |
@@ -365,12 +359,6 @@ Commands integrate with `commands.json` for:
 /balance               # Check your balance
 /bal Steve            # Check Steve's balance (requires permission)
 /pay Alex 100         # Pay Alex $100
-
-# Administrative economy commands
-/economy balance set Steve 1000      # Set Steve's balance to $1000
-/economy balance add Alex 500        # Add $500 to Alex's balance
-/economy transactions history Steve  # View Steve's transaction history
-/economy admin status               # Check economy system status
 ```
 
 ### Moderation Examples
@@ -439,7 +427,7 @@ Commands integrate with the permission system:
 
 ---
 
-**Related Documentation**: [Permissions](Permissions.md) | [Configuration](Configuration.md) | [Economy](Economy.md) | [API Documentation](API_DOCUMENTATION.md)
+**Related Documentation**: [Permissions](Permissions) | [Configuration](Configuration) | [Economy](Economy) | [API Documentation](API_DOCUMENTATION)
 
 *Last Updated: September 7, 2025 - NeoEssentials 2.1.0*
 
@@ -512,17 +500,12 @@ Commands use a hierarchical permission system:
 
 # Transfer money
 /pay Alex 100         # Pay Alex $100
-
-# Admin economy
-/eco give Steve 1000  # Give Steve $1000
-/eco set Alex 500     # Set Alex's balance to $500
-/baltop 10           # Show top 10 richest players
 ```
 
 #### Administrative Tasks
 ```bash
 # Server management
-/reload               # Reload config
+/config reload        # Reload config
 /performance         # Check performance
 /status              # System status
 
@@ -530,10 +513,6 @@ Commands use a hierarchical permission system:
 /whois Steve         # Player information
 /seen OfflinePlayer  # Last seen info
 /mute Spammer 1h Spam # Mute for 1 hour
-
-# World management
-/time set day        # Set to daytime
-/weather clear       # Clear weather
 ```
 
 ---
@@ -581,12 +560,10 @@ Commands are registered through a centralized system in `CommandRegistry.java`:
 
 ### 📚 Related Documentation
 
-- [Permissions](Permissions.md) - Permission system guide
-- [Configuration](Configuration.md) - Configuration management
-- [Teleportation](Teleportation.md) - Teleportation system details
-- [Economy](Economy.md) - Economy system documentation
-- [API Documentation](API_DOCUMENTATION.md) - Developer API reference
+- [Permissions](Permissions) - Permission system guide
+- [Configuration](Configuration) - Configuration management
+- [Teleportation](Teleportation) - Teleportation system details
+- [Economy](Economy) - Economy system documentation
+- [API Documentation](API_DOCUMENTATION) - Developer API reference
 
 ---
-
-*Last Updated: January 2025*
