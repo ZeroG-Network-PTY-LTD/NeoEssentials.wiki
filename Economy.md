@@ -224,10 +224,10 @@ The economy system provides essential commands for players and administrators:
 
 ## 📚 Related Documentation
 
-- [Commands Guide](Commands.md) - Complete command documentation
-- [Permissions Guide](Permissions.md) - Permission system setup
-- [Configuration Guide](Configuration.md) - Configuration management
-- [API Documentation](API_DOCUMENTATION.md) - Developer integration
+- [Commands Guide](Commands) - Complete command documentation
+- [Permissions Guide](Permissions) - Permission system setup
+- [Configuration Guide](Configuration) - Configuration management
+- [API Documentation](API_DOCUMENTATION) - Developer integration
 
 ---
 
@@ -388,7 +388,7 @@ NeoEssentials uses a sophisticated dual-manager architecture:
 ---
 
 **Related Documentation:**
-- [Configuration Guide](Configuration.md) - Main configuration settings
-- [Permissions System](Permissions.md) - Permission node details  
-- [API Documentation](API_DOCUMENTATION.md) - Developer integration
-- [Commands](Commands.md) - All available commands
+- [Configuration Guide](Configuration) - Main configuration settings
+- [Permissions System](Permissions) - Permission node details  
+- [API Documentation](API_DOCUMENTATION) - Developer integration
+- [Commands](Commands) - All available commands
