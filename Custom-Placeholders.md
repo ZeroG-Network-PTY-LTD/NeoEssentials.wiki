@@ -1,165 +1,282 @@
 
-# NeoEssentials Animation System
+# NeoEssentials Custom Placeholder System
 
-## Overview
-Create dynamic, animated placeholders for tablist displays using a streamlined custom placeholder system. The animation system has been simplified to focus on tablist functionality with better performance and stability.
+This guide covers the custom placeholder system in NeoEssentials 1.0.2 which allows you to create dynamic, animated, and conditional placeholders for use in tablist displays, messages, and other text content.
 
-## Features
-- Animated text cycling with customizable intervals
-- Conditional placeholders based on player/server state
-- Works in tablist headers, footers, and player formats
-- Fully configurable via `config/neoessentials/customPlaceholders.json`
-- Integrated with the main placeholder system for consistency
+---
 
-## Configuration
-**File:** `config/neoessentials/customPlaceholders.json` (auto-generated on first run)
+## 📋 System Overview
 
-Edit this file to define animated placeholders, then use `/neoanimations reload` to apply changes.
+### Key Features
+- **Static Placeholders** - Simple text replacement with nested placeholder support
+- **Animated Placeholders** - Cycling frames with configurable intervals 
+- **Conditional Placeholders** - Dynamic content based on conditions and logic
+- **Nested Processing** - Support for placeholders within placeholders
+- **Real-time Updates** - Animation system with efficient tick-based updates
+- **JSON Configuration** - Easy-to-edit configuration file structure
 
-### Example Animation Configuration
+### Architecture
+The custom placeholder system is managed by:
+- **PlaceholderManager** - Central processing and registration engine
+- **CustomPlaceholderConfig** - JSON configuration structure
+- **AnimatedPlaceholder** - Frame-based animation implementation
+- **CustomAnimatedPlaceholder** - Nested placeholder support for animations
+
+---
+
+## ⚙️ Configuration File
+
+Custom placeholders are defined in: `config/neoessentials/customPlaceholders.json`
+
+### Basic Structure
 ```json
 {
   "customPlaceholders": {
-    "server_status_animation": {
-      "type": "animated",
-      "frames": [
-        "&a● &fOnline",
-        "&e● &fOnline", 
-        "&6● &fOnline",
-        "&c● &fOnline"
-      ],
+    "placeholder_name": {
+      "type": "static|animated|conditional",
+      "value": "static_value",
+      "frames": ["frame1", "frame2", "frame3"],
+      "condition": "condition_expression", 
+      "trueValue": "true_result",
+      "falseValue": "false_result",
       "interval": 1.0
-    },
-    "welcome_animation": {
-      "type": "animated",
-      "frames": [
-        "&cWelcome &f${player_name}",
-        "&eWelcome &f${player_name}",
-        "&aWelcome &f${player_name}",
-        "&bWelcome &f${player_name}",
-        "&dWelcome &f${player_name}"
-      ],
-      "interval": 0.3
-    },
-    "tps_indicator": {
-      "type": "conditional",
-      "condition": "${server_tps} >= 18.0",
-      "trueValue": "&a⚡ &f${server_tps} TPS",
-      "falseValue": "&c⚡ &f${server_tps} TPS",
-      "interval": 0.0
     }
   }
 }
 ```
 
-### Animation Types
-- **animated**: Cycles through multiple frames with configurable intervals
-- **conditional**: Shows different content based on placeholder conditions  
-- **static**: Simple text replacement (interval 0.0)
+---
 
-## Usage in Tablist
-Reference animated placeholders in your tablist configuration using the `${placeholder_name}` format:
+## 🎯 Placeholder Types
+
+### Static Placeholders
+Simple text replacement with support for nested placeholders:
 
 ```json
 {
-  "tablist": {
-    "layouts": [
-      {
-        "priority": 1,
-        "conditionType": "default",
-        "header": [
-          "&6=== &e${welcome_animation} &6===",
-          "&7Status: ${server_status_animation}",
-          "&7TPS: ${tps_indicator}"
-        ],
-        "footer": [
-          "&7Performance: ${performance_bar}",
-          "&7Players: &a{server_players}&7/&a{server_max_players}",
-          "&7Time: &f{time}"
-        ]
-      }
-    ]
+  "welcome_message": {
+    "type": "static",
+    "value": "&6Welcome to &bNeoEssentials &6Server, ${player_name}!"
+  },
+  "server_info": {
+    "type": "static", 
+    "value": "&7Players: &e${server_players}&7/&e${server_max_players} &7| TPS: &a${server_tps}"
   }
 }
 ```
 
-## Built-in Placeholders
-Standard NeoEssentials placeholders can be used within animation frames:
-- `{player_name}` `{player_health}` `{player_max_health}` `{player_food}` `{player_level}` `{player_ping}`
-- `{server_players}` `{server_max_players}` `{server_tps}` `{time}` `{date}` `{server_name}`
-- `{player_world}` `{player_x}` `{player_y}` `{player_z}`
+### Animated Placeholders
+Cycling through multiple frames with configurable timing:
 
-## System Status
-The animation system has been streamlined for better performance:
-- ✅ **Tablist Animations**: Fully supported and active
-- ❌ **Scoreboard Animations**: Removed for performance optimization  
-- ❌ **Bossbar Animations**: Removed for performance optimization
-
-## Commands
-Animation management is simplified with basic control commands:
-
-| Command | Description | Permission |
-|---------|-------------|------------|
-| `/neoanimations reload` | Reload animation system (tablist only) | `neoessentials.admin` |
-| `/neoanimations stats` | Show animation system status | `neoessentials.admin` |
-| `/neoanimations help` | Show available commands | `neoessentials.admin` |
-
-Server operators (level 3+) have access by default.
-
-**Note**: Scoreboard and bossbar animation commands have been removed.
-
-## Troubleshooting
-**Animations not showing:**
-- Check that placeholders are defined in `customPlaceholders.json`
-- Verify JSON syntax is valid
-- Use `/neoanimations reload` after making changes
-- Ensure placeholders use the `${placeholder_name}` format in tablist configs
-
-**Performance issues:**
-- Reduce animation intervals (increase interval values)
-- Limit the number of frames in animated placeholders
-- Consider using conditional placeholders instead of animations
-
-**Config errors:**
-- Validate JSON syntax in `customPlaceholders.json`
-- Check console logs for specific error messages
-- Ensure interval values are positive numbers (0.0 for static content)
-
-## Current Limitations
-- Animations only work in tablist headers and footers
-- Scoreboard animations are no longer supported
-- Bossbar animations are no longer supported
-- Animation commands are limited to reload and status checking
-
-## Advanced Usage & Integration
-The animation system integrates directly with the placeholder system for seamless functionality.
-
-**Java Example (Plugin Integration):**
-```java
-// Access the placeholder manager
-PlaceholderManager placeholderManager = PlaceholderManager.getInstance();
-
-// Process text containing animated placeholders
-String processedText = placeholderManager.processPlaceholders(
-    "${welcome_animation} - Server: ${server_status_animation}", 
-    new PlaceholderManager.PlaceholderContext(serverPlayer)
-);
-
-// Get animation interval for timing
-double interval = placeholderManager.getAnimationInterval("welcome_animation");
+```json
+{
+  "server_status_animation": {
+    "type": "animated",
+    "frames": [
+      "&a● &fOnline",
+      "&e● &fOnline", 
+      "&6● &fOnline",
+      "&c● &fOnline"
+    ],
+    "interval": 1.0
+  },
+  "loading_dots": {
+    "type": "animated",
+    "frames": [
+      "&7Loading.",
+      "&7Loading..",
+      "&7Loading...",
+      "&7Loading"
+    ],
+    "interval": 0.5
+  }
+}
 ```
 
-**Custom Placeholder Integration:**
-- Animated placeholders can reference other placeholders in their frames
-- Use `${placeholder_name}` syntax within animation frames
-- Conditional placeholders can use comparison operators (`>=`, `==`, etc.)
+### Conditional Placeholders
+Dynamic content based on conditions:
 
-## Configuration Examples
-See the auto-generated `config/neoessentials/customPlaceholders.json` for comprehensive examples of:
-- Animated text cycling
-- Conditional status indicators  
-- Server performance displays
-- Player-specific animations
+```json
+{
+  "tps_indicator": {
+    "type": "conditional",
+    "condition": "${server_tps} >= 18.0",
+    "trueValue": "&a⚡ &f${server_tps} TPS",
+    "falseValue": "&c⚡ &f${server_tps} TPS"
+  },
+  "ping_colored": {
+    "type": "conditional", 
+    "condition": "${player_ping} < 100",
+    "trueValue": "&a${player_ping}ms",
+    "falseValue": "&c${player_ping}ms"
+  }
+}
+```
 
 ---
-The NeoEssentials animation system provides focused tablist animation support with streamlined configuration and optimal performance.
+
+## 📊 Advanced Examples
+
+### Performance Bar Animation
+```json
+{
+  "performance_bar": {
+    "type": "animated",
+    "frames": [
+      "&a▓▓▓▓▓▓▓▓▓▓ &f100%",
+      "&a▓▓▓▓▓▓▓▓▓&7▒ &f90%",
+      "&e▓▓▓▓▓▓▓▓&7▒▒ &f80%", 
+      "&6▓▓▓▓▓▓▓&7▒▒▒ &f70%",
+      "&c▓▓▓▓▓&7▒▒▒▒▒ &f50%"
+    ],
+    "interval": 2.0
+  }
+}
+```
+
+### Complex Conditional Logic
+```json
+{
+  "player_status_complex": {
+    "type": "conditional",
+    "condition": "${ftb_has_team} == true", 
+    "trueValue": "${ftb_rank_prefix}${player_name} &7[${ftb_team_display_name}]",
+    "falseValue": "${prefix}${player_name}"
+  },
+  "health_indicator": {
+    "type": "conditional",
+    "condition": "${player_health} > 15",
+    "trueValue": "&a❤ Healthy (${player_health}/20)",
+    "falseValue": "&c❤ Critical (${player_health}/20)"
+  }
+}
+```
+
+### Rainbow Animation
+```json
+{
+  "rainbow_star": {
+    "type": "animated", 
+    "frames": [
+      "&c★",
+      "&6★",
+      "&e★", 
+      "&a★",
+      "&b★",
+      "&9★",
+      "&5★"
+    ],
+    "interval": 0.3
+  }
+}
+```
+
+---
+
+## 🔄 Usage in Systems
+
+### Tablist Integration
+Custom placeholders work seamlessly in tablist configurations:
+
+```json
+{
+  "header": [
+    "&6${server_status_animation}",
+    "&7Welcome ${player_name}!",
+    "${tps_indicator}"
+  ],
+  "footer": [
+    "${performance_bar}",
+    "&7${rainbow_star} &eHave fun! &7${rainbow_star}"
+  ]
+}
+```
+
+### Message Integration
+Use custom placeholders in any message or text content:
+
+```
+/msg player Welcome! ${server_status_animation} - ${tps_indicator}
+```
+
+---
+
+## ⚡ Performance Features
+
+### Animation System
+- **Tick-Based Updates** - Animations update on server tick for smooth performance
+- **Interval Control** - Configurable timing intervals for each animated placeholder
+- **Efficient Processing** - Only active placeholders consume processing time
+- **Automatic Refresh** - TabList automatically refreshes when animated placeholders update
+
+### Nested Placeholder Support
+- **Deep Processing** - Placeholders within placeholder results are processed
+- **Recursive Resolution** - Complex nested structures are fully resolved
+- **Context Preservation** - Player and server context maintained through all levels
+
+---
+
+## 🔧 Configuration Commands
+
+### Reload Custom Placeholders
+```bash
+/config reload          # Reloads all configuration including custom placeholders
+/placeholder reload     # Reload custom placeholders specifically  
+```
+
+### Test Placeholders
+```bash
+/placeholder test "Testing: ${custom_placeholder_name}"
+/placeholder list       # List all available placeholders including custom ones
+```
+
+---
+
+## 📝 Best Practices
+
+### Performance Optimization
+1. **Reasonable Intervals** - Use intervals of 0.5s or higher for animations
+2. **Limit Complexity** - Avoid deeply nested conditional logic
+3. **Frame Count** - Keep animated placeholder frame counts reasonable (2-10 frames)
+4. **Condition Efficiency** - Use simple conditions for better performance
+
+### Content Design
+1. **Color Consistency** - Use consistent color schemes across related placeholders
+2. **Visual Hierarchy** - Design animations that don't distract from important information
+3. **Fallback Values** - Always provide meaningful fallback values for conditionals
+4. **Context Awareness** - Consider the context where placeholders will be displayed
+
+---
+
+## 🔍 Troubleshooting
+
+### Common Issues
+
+#### Placeholder Not Working
+- Verify JSON syntax is valid
+- Check placeholder name spelling and casing
+- Ensure placeholder type is correctly specified
+- Use `/config reload` after making changes
+
+#### Animation Not Updating
+- Check that interval value is greater than 0
+- Verify frames array contains multiple entries
+- Confirm TabList refresh is working properly
+- Check server logs for animation errors
+
+#### Conditional Logic Errors
+- Validate condition syntax matches supported operators
+- Ensure referenced placeholders exist and return valid values
+- Test with simple conditions first, then add complexity
+- Check falseValue is specified for all conditionals
+
+---
+
+## 📚 Related Documentation
+
+- [Placeholders Guide](Placeholders) - Complete placeholder system documentation
+- [Tablist Configuration](Tablist) - Using custom placeholders in tablist
+- [Configuration Guide](Configuration) - Overall configuration management
+- [API Documentation](API_DOCUMENTATION) - Developer integration
+
+---
