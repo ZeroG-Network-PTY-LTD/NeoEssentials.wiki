@@ -361,8 +361,8 @@ The economy system provides:
 
 ## 📖 Next Steps
 
-- Review the [Configuration Guide](Configuration.md) for detailed setup instructions
-- Check [Commands Reference](Commands.md) for complete command documentation  
-- Explore [Permissions](Permissions.md) for permission node details
-- Visit [API Documentation](API_DOCUMENTATION.md) for integration development
-- See [Events Documentation](Events.md) for custom event system details
+- Review the [Configuration Guide](Configuration) for detailed setup instructions
+- Check [Commands Reference](Commands) for complete command documentation  
+- Explore [Permissions](Permissions) for permission node details
+- Visit [API Documentation](API_DOCUMENTATION) for integration development
+- See [Events Documentation](Events) for custom event system details
