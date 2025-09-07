@@ -957,5 +957,3 @@ Use the built-in configuration validation:
 ---
 
 **Related Documentation**: [Installation](Installation) | [Commands](Commands) | [Permissions](Permissions)
-
-*Last Updated: August 3, 2025*
