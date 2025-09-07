@@ -1,225 +1,394 @@
-# Economy System
 
-NeoEssentials provides a basic economy system with player balances, secure transactions, and administrative tools. The system focuses on essential economy features with reliable money management.
+# NeoEssentials Economy System
 
-## 💰 Basic Economy Features
+The NeoEssentials 2.1.0 Economy System provides a robust virtual economy for your Minecraft server, featuring a streamlined architecture with balance management, player transactions, and administrative tools.
 
-### Player Commands
-The economy system provides essential commands for players to manage their money:
+---
 
-```bash
-/balance [player]             # Check balance (yours or another player's)
-/bal [player]                 # Shorthand for balance  
-/pay <player> <amount>        # Send money to another player
-/baltop [limit]               # View the richest players leaderboard
-/balancetop [limit]           # Alias for baltop
-```
+## 💰 Economy Features
 
-### Administrative Commands
-Administrators have full control over the economy system:
+NeoEssentials includes a unified economy system that provides:
 
-```bash
-/eco give <player> <amount>   # Give money to a player
-/eco take <player> <amount>   # Take money from a player  
-/eco set <player> <amount>    # Set a player's exact balance
-```
+### Core Features
+- **Player Balances** - BigDecimal precision for accurate calculations
+- **Player-to-Player Payments** - Secure money transfers with validation
+- **Balance Management** - Administrative commands for balance control
+- **Economy Leaderboard** - Rich formatting for top player balances
+- **Transaction Logging** - Comprehensive tracking of all economic activities
+- **Vault Integration** - Compatibility with other economy-dependent plugins
+- **Cache Optimization** - High-performance for busy servers
 
-**Core Features:**
-- **Personal Balance Management** - Check your current balance or another player's
-- **Player-to-Player Payments** - Secure money transfers between players with validation
-- **Economy Leaderboards** - View top players by balance (customizable 1-50 entries)
-- **Transaction Logging** - All transactions are logged with reasons for audit trails
-- **Administrative Controls** - Complete admin management of player balances
-- **Permission-Based Access** - Different permission levels for various commands
+### System Architecture
+- **EconomyManager** (`managers.EconomyManager`) - Main economy system with Vault compatibility
+- **EconomyCommands** (`commands.EconomyCommands`) - Basic commands (/bal, /pay, /eco)
+- **EconomyCommand** (`economy.EconomyCommand`) - Advanced economy command system (documentation only)
+
+---
 
 ## ⚙️ Configuration
 
-### Economy Configuration File
-The economy system is configured through `config/neoessentials/economy.json`:
+The economy system is configured through the main `config/neoessentials/config.json` file in the economy settings section:
 
 ```json
 {
-  "enabled": true,
-  "currencySymbol": "$",
-  "currencyName": "dollar",
-  "currencyNamePlural": "dollars",
-  "currencyFormat": "#,##0.00",
-  "startingBalance": 100.0,
-  "minimumBalance": 0.0,
-  "maxBalance": 10000000.0,
-  "minimumPayAmount": 0.01,
-  "maximumPayAmount": 10000.0,
-  "logTransactions": true,
-  "transferFeePercent": 0.0,
-  "commandCosts": {
-    "feed": 5.00,
-    "repair": 15.00,
-    "fly": 20.00,
-    "kit": 25.00,
-    "heal": 10.00,
-    "god": 50.00
-  },
-  "vault": {
+  "economySettings": {
     "enabled": true,
-    "economyName": "NeoEssentials Economy",
-    "requireServer": false,
-    "supportBanks": false
-  },
-  "shop": {
-    "enabled": true,
-    "allowSigns": true,
-    "allowChestShops": true,
-    "allowAdminShops": true,
-    "signShopCost": 100.00,
-    "chestShopCost": 250.00,
-    "transactionFeePercent": 0.05,
-    "minimumTransactionFee": 0.10,
-    "maximumTransactionFee": 50.00,
-    "maxShopsPerPlayer": 10,
-    "enableShopTax": false,
-    "dailyShopTaxPercent": 0.01
-  },
-  "bank": {
-    "enabled": false,
-    "allowLoans": false,
-    "allowSavings": true,
-    "interestRate": 0.02,
-    "loanInterestRate": 0.05,
-    "maximumLoanAmount": 10000.0,
-    "minimumBalance": 100.0,
-    "maxInterestPayout": 1000.0,
-    "interestCalculationHours": 24
-  },
-  "cleanupInactiveAccounts": false,
-  "messages": {
-    "insufficientFunds": "&cYou don't have enough money! You need {0} but only have {1}.",
-    "commandCostCharged": "&aYou were charged {0} for using /{1}.",
-    "balanceUpdated": "&aYour balance has been updated to {0}.",
-    "transactionComplete": "&aTransaction complete!",
-    "economyDisabled": "&cThe economy system is disabled."
+    "startingBalance": 100.0,
+    "currencySymbol": "$",
+    "maxBalance": 100000.0,
+    "cleanupInactiveAccounts": true,
+    "transactionFeePercent": 1.0,
+    "maxTransferAmount": 10000.0
   }
 }
 ```
 
-### Currency Settings
-- **Currency Symbol** - Display symbol for money (default: $)
-- **Currency Names** - Singular and plural names for currency
-- **Number Formatting** - How amounts are displayed (#,##0.00 for thousands separators)
-- **Balance Limits** - Starting balance, minimum/maximum balances
-- **Transaction Limits** - Minimum and maximum payment amounts
+### Configuration Options
 
-### Command Costs
-You can configure costs for certain commands. When enabled, players will be charged money for using these commands:
+- `enabled` - Enable/disable the entire economy system
+- `startingBalance` - Default balance for new players (BigDecimal precision)
+- `currencySymbol` - Symbol used for currency display (e.g., "$", "€", "¥")
+- `maxBalance` - Maximum balance a player can have
+- `cleanupInactiveAccounts` - Remove inactive player accounts automatically
+- `transactionFeePercent` - Percentage fee for transactions (1.0 = 1%)
+- `maxTransferAmount` - Maximum amount allowed in a single transfer
 
-```json
-"commandCosts": {
-  "feed": 5.00,      // Cost to use /feed
-  "repair": 15.00,   // Cost to use /repair
-  "fly": 20.00,      // Cost to use /fly
-  "kit": 25.00,      // Cost to use /kit
-  "heal": 10.00,     // Cost to use /heal
-  "god": 50.00       // Cost to use /god
-}
-```
+---
 
-### Vault Integration
-NeoEssentials includes Vault API compatibility for integration with other plugins:
+## 💵 Basic Commands
 
-```json
-"vault": {
-  "enabled": true,
-  "economyName": "NeoEssentials Economy",
-  "requireServer": false,
-  "supportBanks": false
-}
-```
+The economy system provides essential commands for players and administrators:
 
-## 🔒 Security Features
+### Player Commands
 
-### Transaction Validation
-The economy system includes built-in security measures:
-
-- **Balance Verification** - All transactions verify sufficient funds before processing
-- **Self-Payment Prevention** - Players cannot pay themselves
-- **Amount Limits** - Configurable minimum and maximum payment amounts
-- **Permission Checks** - All commands require appropriate permissions
-- **Audit Logging** - Complete transaction history with timestamps and reasons
-
-### Permission Nodes
-The economy system uses these permission nodes:
-
-```
-neoessentials.economy.balance       # Use /balance command
-neoessentials.economy.balance.others # Check others' balances
-neoessentials.economy.pay           # Use /pay command
-neoessentials.economy.top           # Use /baltop command
-neoessentials.economy.admin         # Admin economy commands
-neoessentials.economy.give          # Use /eco give
-neoessentials.economy.take          # Use /eco take
-neoessentials.economy.set           # Use /eco set
-```
-
-## 🛠️ Usage Examples
-
-### Checking Balances
+**Check Balance:**
 ```bash
-/balance                      # Check your own balance
-/bal                          # Shorthand version
-/balance PlayerName           # Check another player's balance (requires permission)
+/balance           # Check your own balance
+/bal              # Short form
+/balance <player>  # Check another player's balance (requires permission)
 ```
 
-### Making Payments
+**Send Money:**
 ```bash
-/pay Steve 100               # Pay Steve $100
-/pay Alice 50.75             # Pay Alice $50.75
+/pay <player> <amount>    # Send money to another player
 ```
 
-### Administrative Management
+**Economy Leaderboard:**
 ```bash
-/eco give Steve 1000         # Give Steve $1000
-/eco take Alice 500          # Take $500 from Alice
-/eco set Bob 250             # Set Bob's balance to exactly $250
+/baltop           # Show top 10 richest players
+/baltop <number>  # Show top X players (max 50)
 ```
 
-### Viewing Leaderboards
+### Administrative Commands
+
+**Give Money:**
 ```bash
-/baltop                      # Show top 10 richest players
-/baltop 20                   # Show top 20 richest players
-/balancetop 5                # Show top 5 richest players
+/eco give <player> <amount>    # Give money to a player
 ```
 
-## 🔧 Troubleshooting
+**Take Money:**
+```bash
+/eco take <player> <amount>    # Remove money from a player
+```
+
+**Set Balance:**
+```bash
+/eco set <player> <amount>     # Set a player's balance
+```
+
+---
+
+## � System Features
+
+### Balance Management
+- **BigDecimal Precision** - Accurate financial calculations without rounding errors
+- **Automatic Validation** - Prevents negative balances and overflow
+- **Transaction Logging** - All balance changes are logged with reasons
+- **Balance Limits** - Configurable maximum balances per player
+
+### Payment System
+- **Secure Transfers** - Validates sender has sufficient funds
+- **Anti-Self-Payment** - Prevents players from paying themselves
+- **Transaction Fees** - Optional percentage-based fees
+- **Transfer Limits** - Maximum transfer amounts to prevent abuse
+
+### Leaderboard System
+- **Top Balances** - Shows richest players on the server
+- **Rich Formatting** - Color-coded rankings and formatted amounts
+- **Game Profile Integration** - Shows player names even when offline
+- **Configurable Limits** - Customizable leaderboard size
+
+---
+
+## 📊 Economy Management
+
+### Administrative Features
+- **Balance Control** - Set, add, or remove player balances
+- **Transaction Monitoring** - Track all economic activities
+- **Inactive Account Cleanup** - Automatic removal of dormant accounts
+- **Performance Optimization** - Efficient caching and data management
+
+### Integration Features
+- **Vault Compatibility** - Works with other economy-dependent plugins
+- **Permission Integration** - Respects server permission systems
+- **Localization Support** - Multi-language message support
+- **Command Cooldowns** - Configurable cooldowns to prevent spam
+
+---
+
+## 🎯 Usage Examples
+
+### Basic Player Usage
+```bash
+# Check your balance
+/balance
+# Output: Your balance: $1,000.00
+
+# Pay another player
+/pay Steve 250
+# Output: Sent $250.00 to Steve
+
+# Check the leaderboard
+/baltop 5
+# Shows top 5 richest players
+```
+
+### Administrative Usage
+```bash
+# Give starting funds to a new player
+/eco give NewPlayer 500
+# Output: Gave $500.00 to NewPlayer
+
+# Remove money from a player (punishment)
+/eco take Griefer 1000
+# Output: Removed $1,000.00 from Griefer
+
+# Set exact balance for testing
+/eco set TestPlayer 5000
+# Output: Set TestPlayer's balance to $5,000.00
+```
+
+---
+
+## 🔒 Permissions
+
+### Player Permissions
+- `neoessentials.balance` - Check your own balance
+- `neoessentials.balance.others` - Check other players' balances
+- `neoessentials.pay` - Send money to other players
+- `neoessentials.baltop` - View economy leaderboard
+
+### Administrative Permissions
+- `neoessentials.economy.admin.give` - Give money to players
+- `neoessentials.economy.admin.take` - Remove money from players
+- `neoessentials.economy.admin.set` - Set player balances
+- `neoessentials.economy.admin.bypass` - Bypass transfer limits and fees
+
+---
+
+## ⚡ Performance Features
+
+### Optimization
+- **Efficient Caching** - Balance data cached for fast access
+- **Lazy Loading** - Player data loaded only when needed
+- **Background Processing** - Non-critical operations run asynchronously
+- **Memory Management** - Automatic cleanup of unused data
+
+### Scalability
+- **High Concurrency** - Thread-safe operations for busy servers
+- **Batch Operations** - Efficient bulk operations for administrative tasks
+- **Resource Monitoring** - Tracks memory and performance metrics
+
+---
+
+## 🔍 Troubleshooting
 
 ### Common Issues
 
-#### "You don't have enough money" errors
-- Check the player's balance with `/balance`
-- Verify the payment amount is within configured limits
-- Ensure the player has sufficient funds for the transaction
+#### Economy Not Working
+- Check that `economySettings.enabled` is `true` in config
+- Verify Vault is installed if using economy-dependent plugins
+- Check server logs for economy initialization errors
 
-#### Permission denied errors
-- Verify the player has the required permission nodes
-- Check that the economy system is enabled in the configuration
-- Ensure proper permission group setup
+#### Balance Issues
+- Ensure `startingBalance` is set appropriately
+- Check `maxBalance` limits aren't too restrictive
+- Verify player has necessary permissions
 
-#### Commands not working
-- Confirm the economy system is enabled in `economy.json`
-- Check that the server has properly loaded the configuration
-- Verify there are no configuration syntax errors
-
-### Administrative Commands for Debugging
-```bash
-/eco give <player> <amount>   # Test giving money
-/eco set <player> 1000        # Reset a player's balance for testing
-/baltop 1                     # Check if leaderboard system is working
-```
+#### Performance Problems
+- Reduce `maxTransferAmount` if needed
+- Enable `cleanupInactiveAccounts` for automatic cleanup
+- Monitor server logs for economy-related errors
 
 ---
 
 ## 📚 Related Documentation
 
-- **[Configuration](Configuration.md)** - General configuration setup
-- **[Permissions](Permissions.md)** - Permission system setup
-- **[Player Management](Player-Management.md)** - Managing player data
+- [Commands Guide](Commands.md) - Complete command documentation
+- [Permissions Guide](Permissions.md) - Permission system setup
+- [Configuration Guide](Configuration.md) - Configuration management
+- [API Documentation](API_DOCUMENTATION.md) - Developer integration
 
-*Last Updated: January 15, 2025*
+---
+
+*Last Updated: September 2025 - NeoEssentials 2.1.0*
+
+## 🔒 Permission Nodes
+
+### Player Economy Permissions
+```
+neoessentials.balance           # Use /balance and /bal commands
+neoessentials.balance.others    # Check other players' balances
+neoessentials.pay               # Send money to other players via /pay
+neoessentials.balancetop        # View economy leaderboard via /baltop
+```
+
+### Administrative Permissions
+```
+neoessentials.eco.*             # All basic economy admin permissions
+neoessentials.eco.give          # Use /eco give command
+neoessentials.eco.take          # Use /eco take command  
+neoessentials.eco.set           # Use /eco set command
+neoessentials.eco.reset         # Reset economy data (if implemented)
+```
+
+### Advanced Economy Features
+```
+neoessentials.economy.analytics    # Access economy analytics and reports
+neoessentials.economy.transactions # View detailed transaction history
+neoessentials.economy.history      # Access comprehensive economy history
+neoessentials.moderation.basic     # Required for /economy advanced commands
+```
+
+---
+
+## 🏗️ Technical Architecture
+
+### Dual Manager System
+NeoEssentials uses a sophisticated dual-manager architecture:
+
+#### Advanced Economy Manager (`economy.EconomyManager`)
+- **Purpose:** Advanced features with multi-currency support, banking, analytics
+- **Features:** 
+  - Multi-currency management with exchange rates
+  - Banking system with account operations
+  - Comprehensive transaction history and analytics
+  - Background cleanup and optimization tasks
+  - Currency management and exchange operations
+- **Integration:** Used for advanced administrative commands and multi-currency operations
+
+#### Memory-Optimized Manager (`managers.EconomyManager`)  
+- **Purpose:** High-performance Vault-compatible economy operations
+- **Features:**
+  - Streamlined balance operations with cache optimization
+  - Thread-safe singleton pattern for concurrent access
+  - BigDecimal precision for accurate financial calculations
+  - Transaction history with detailed logging
+  - Bank account support for advanced features
+  - Background cleanup tasks for inactive accounts
+- **Integration:** Used for player commands, Vault compatibility, and core operations
+
+### Data Precision
+- All monetary values use `BigDecimal` for precise decimal calculations
+- Prevents floating-point errors common in economy plugins  
+- Supports transaction amounts from 0.01 to configured maximums
+- Transaction history maintains full precision records
+
+### Performance Optimization
+- **Caching:** Balance and transaction data cached for high-performance access
+- **Background Tasks:** Automated cleanup and optimization processes
+- **Thread Safety:** All operations are thread-safe for concurrent server access
+- **Memory Management:** Efficient storage and cleanup of inactive player data
+
+---
+
+## 💡 Usage Examples
+
+### Player Balance Management
+```bash
+# Check your own balance
+/bal
+
+# Check another player's balance (requires permission)
+/balance Steve
+
+# View top 10 richest players
+/baltop
+
+# View top 25 richest players
+/baltop 25
+```
+
+### Player Payments
+```bash
+# Send $100 to player "Alex"
+/pay Alex 100
+
+# Send $50.75 to player "Steve" (supports decimals)
+/pay Steve 50.75
+```
+
+### Administrative Operations
+```bash
+# Give $500 to new player
+/eco give NewPlayer 500
+
+# Remove $25 from player who broke rules
+/eco take Griefer 25
+
+# Set player's balance to exactly $1000
+/eco set VIP 1000
+
+# Advanced: Set player's euro balance (multi-currency)
+/economy balance set Player euros 250
+```
+
+---
+
+## 🔧 Troubleshooting
+
+### Common Issues
+
+**"You don't have enough money" Errors:**
+- Check player's current balance with `/bal`
+- Verify the payment amount doesn't exceed `maxTransferAmount`
+- Ensure sender has sufficient funds plus any transaction fees
+- Check that economy system is enabled in configuration
+
+**Permission Denied Errors:**
+- Verify player has required permission nodes
+- Check that permissions plugin is properly configured
+- Ensure `neoessentials.balance.others` for checking other players' balances
+- Confirm admin permissions for `/eco` and `/economy` commands
+
+**Commands Not Working:**
+- Verify economy system is enabled in `config/config.json`
+- Check that configuration syntax is valid JSON
+- Ensure both economy managers are properly initialized
+- Look for startup errors in server console logs
+
+**Balance/Transaction Issues:**
+- Check maximum balance limits in configuration
+- Verify transaction amounts meet minimum requirements (0.01)
+- Ensure BigDecimal precision isn't causing overflow errors
+- Review transaction logs for detailed error information
+
+### Debug Information
+- Transaction history is automatically logged for troubleshooting
+- Administrative commands provide detailed success/failure feedback
+- Economy analytics can help identify system-wide issues
+- Background task logs show cleanup and optimization status
+
+### Performance Considerations
+- Large baltop requests may impact performance - use reasonable limits
+- Frequent balance checks are cached for optimal performance  
+- Background cleanup tasks run automatically to maintain system health
+- Consider `cleanupInactiveAccounts` for servers with many inactive players
+
+---
+
+**Related Documentation:**
+- [Configuration Guide](Configuration.md) - Main configuration settings
+- [Permissions System](Permissions.md) - Permission node details  
+- [API Documentation](API_DOCUMENTATION.md) - Developer integration
+- [Commands](Commands.md) - All available commands
