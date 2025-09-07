@@ -1,7 +1,7 @@
 
 # NeoEssentials Configuration Guide
 
-This guide documents the actual configuration files and structure present in NeoEssentials 2.1.0. All examples are based on the real implementation and generated configuration files.
+This guide documents the actual configuration files and structure present in NeoEssentials 1.0.2. All examples are based on the real implementation and generated configuration files.
 
 ---
 
@@ -148,7 +148,7 @@ Controls command-specific settings including costs, cooldowns, and warmups.
 
 ## 📄 Custom Placeholders (`customPlaceholders.json`)
 
-Define animated and conditional placeholders for use in tablist and other displays. This file is covered in detail in the [Animation System documentation](Animations).
+Define animated and conditional placeholders for use in tablist and other displays. This file is covered in detail in the [Animation System documentation](Animations.md).
 
 ```json
 {
@@ -248,7 +248,7 @@ Validate config syntax and settings:
 
 ## 🔄 Reloading & Validation
 
-NeoEssentials 2.1.0 provides comprehensive configuration management through the `ConfigManager` and dedicated commands.
+NeoEssentials 1.0.2 provides comprehensive configuration management through the `ConfigManager` and dedicated commands.
 
 ### Configuration Commands
 
@@ -376,15 +376,13 @@ The system tracks:
 
 ## 📚 Further Reading
 
-- [Installation Guide](Installation) - Initial setup and configuration
-- [Commands Reference](Commands) - Complete command documentation
-- [Permissions Guide](Permissions) - Permission system configuration  
-- [Placeholders Documentation](Placeholders) - Custom placeholder setup
-- [API Documentation](API_DOCUMENTATION) - Developer integration guide
+- [Installation Guide](Installation.md) - Initial setup and configuration
+- [Commands Reference](Commands.md) - Complete command documentation
+- [Permissions Guide](Permissions.md) - Permission system configuration  
+- [Placeholders Documentation](Placeholders.md) - Custom placeholder setup
+- [API Documentation](API_DOCUMENTATION.md) - Developer integration guide
 
 ---
-
-*Last Updated: September 2025 - NeoEssentials 2.1.0*
 vip = 5
 moderator = 10
 admin = 20
@@ -956,4 +954,4 @@ Use the built-in configuration validation:
 
 ---
 
-**Related Documentation**: [Installation](Installation) | [Commands](Commands) | [Permissions](Permissions)
+**Related Documentation**: [Installation](Installation) | [Essential Commands](Essential-Commands) | [Permissions](Permissions)
