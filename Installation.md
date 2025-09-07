@@ -55,20 +55,15 @@ your-server/
 ├── config/
 │   └── neoessentials/                   # JSON configuration files
 │       ├── config.json                  # Main configuration
-│       ├── commands.json                # Command settings
+│       ├── commands.json                # Command settings  
 │       ├── customPlaceholders.json      # Custom placeholders
 │       ├── tablist.json                 # Tablist configuration
 │       └── shops.json                   # Shop system
-├── neoessentials/                       # Runtime data storage directory
+├── neoessentials_data/                  # Runtime data storage directory (actual folder name)
 │   ├── players/                         # Player data files
 │   ├── cooldowns/                       # Command cooldown tracking
 │   ├── logs/                           # System logs
 │   ├── mail/                           # Player mail storage
-│   ├── homes/                          # Player home data
-│   ├── warps/                          # Server warp data
-│   ├── economy/                        # Economy system data
-│   ├── kits/                           # Kit usage tracking
-│   ├── backups/                        # Data backups
 │   └── animations_cache/               # Animation system cache
 └── logs/
     └── latest.log
@@ -79,54 +74,53 @@ your-server/
 ### Core Configuration Files
 NeoEssentials uses a unified JSON configuration system. The main configuration files are:
 
-1. **config.json** - Core system settings
-2. **commands.json** - Command-specific configuration
-3. **customPlaceholders.json** - Custom animated placeholders
-4. **tablist.json** - Tablist display configuration
-5. **shops.json** - Shop system configuration
+1. **config.json** - Core system settings (generated automatically)
+2. **commands.json** - Command-specific configuration (generated automatically)
+3. **customPlaceholders.json** - Custom animated placeholders (generated automatically)
+4. **tablist.json** - Tablist display configuration (generated automatically)
+5. **shops.json** - Shop system configuration (generated automatically)
+
+**Note**: Only `tablist.json` and `customPlaceholders.json` are currently generated. The full configuration system is in development.
 
 ### Basic Configuration Example
-The `config.json` file contains the main settings:
+The main configuration is currently handled internally. The primary user-configurable file is `tablist.json`:
 
 ```json
 {
-  "general": {
-    "serverName": "Your Server Name",
-    "language": "en_US",
-    "debugMode": false
-  },
-  "modules": {
-    "teleportation": true,
-    "economy": true,
-    "homes": true,
-    "warps": true,
-    "kits": true,
-    "shops": true
-  },
-  "limits": {
-    "maxHomesDefault": 5,
-    "maxHomesVIP": 10,
-    "maxHomesAdmin": 20
-  },
-  "teleportation": {
-    "teleportDelay": 3,
-    "teleportCooldown": 30,
-    "enableBack": true,
-    "requireSafeLocation": true
+  "tablist": {
+    "enabled": true,
+    "updateInterval": 20,
+    "format": "{ftb_combined_prefix}[{team_name}] {player_name}{ftb_combined_suffix}",
+    "layouts": [
+      {
+        "priority": 300,
+        "conditionType": "permission", 
+        "condition": "neoessentials.tablist.admin",
+        "header": [
+          "&c&l╔═══════════════════════════════════╗",
+          "&c&l║           &f&lADMIN PANEL          &c&l║"
+        ],
+        "footer": [
+          "&c&l║ &7Online: &e{server_players}&7/&e{server_max_players}              &c&l║",
+          "&c&l╚═══════════════════════════════════╝"
+        ]
+      }
+    ]
   }
 }
 ```
 
 ### Essential Settings to Configure
-1. **Server Name**: Update the server name in the general section
-2. **Module Toggles**: Enable/disable specific features as needed
-3. **Player Limits**: Set appropriate limits for homes, warps, etc.
-4. **Teleportation Settings**: Configure delays and safety checks
+Currently, most settings are managed internally:
+1. **Tablist Display**: Configure tablist layouts in `tablist.json`
+2. **Custom Placeholders**: Add animated placeholders in `customPlaceholders.json`
+3. **Module Control**: Features are enabled/disabled through the Java configuration system
+4. **Permission System**: Set up permissions using your preferred permission plugin (LuckPerms recommended)
 
 ## 🔑 Permissions Setup
 
 ### Built-in Permission System
-NeoEssentials includes a comprehensive permission system with 200+ permission nodes:
+NeoEssentials includes a comprehensive permission system with 200+ permission nodes organized by feature modules.
 
 #### Basic Permission Structure
 ```
@@ -135,19 +129,20 @@ neoessentials.<category>.<command>[.<option>]
 
 #### Essential Permissions for Players
 ```
-neoessentials.home.*           # Home system
-neoessentials.warp.use         # Use warps
-neoessentials.kit.starter      # Basic starter kit
-neoessentials.chat.*           # Chat features
-neoessentials.teleport.tpa     # Teleport requests
+neoessentials.home.*                # Home system access
+neoessentials.warp.use             # Use public warps
+neoessentials.teleport.tpa         # Send teleport requests
+neoessentials.kit.starter          # Access starter kit
+neoessentials.chat.*               # Chat features
 ```
 
 #### Admin Permissions
 ```
-neoessentials.admin.*          # Full administrative access
-neoessentials.moderation.*     # Moderation tools
-neoessentials.economy.admin    # Economy management
-neoessentials.shop.admin       # Shop administration
+neoessentials.admin.*              # Full administrative access
+neoessentials.moderation.*         # Moderation tools (kick, ban, mute)
+neoessentials.economy.admin        # Economy management
+neoessentials.shop.admin           # Shop administration
+neoessentials.warp.admin           # Warp creation/management
 ```
 
 ### Using External Permission Systems
@@ -162,15 +157,14 @@ Test these commands to ensure proper installation:
 
 ```bash
 # Basic functionality tests
-/home                    # Home system
-/warp                    # Warp system  
-/kit                     # Kit system
-/bal                     # Economy system
+/home                    # Home system (if homes exist)
+/warp                    # Warp system (lists available warps)  
+/kit                     # Kit system (framework present)
+/balance                 # Economy system (basic balance check)
 
-# GUI system tests
-/shop                    # Shop interface
-/kits                    # Kit browser
-/stats                   # Statistics display
+# Tablist system tests 
+/tablist theme           # Tablist theme commands
+/language list           # Language system test
 
 # Admin commands (requires permissions)
 /heal                    # Player healing
@@ -178,7 +172,7 @@ Test these commands to ensure proper installation:
 /gamemode creative       # Game mode changes
 
 # System information
-/neoessentials reload    # Reload configurations
+/neoessentials version   # Mod version information
 ```
 
 ### Expected Console Output
@@ -186,12 +180,13 @@ Look for these messages during startup:
 
 ```
 [INFO] NeoEssentials: Configuration system initialized
-[INFO] NeoEssentials: Economy system loaded with dual-manager architecture
-[INFO] NeoEssentials: Shop system initialized (Player/Admin/Sign shops)
-[INFO] NeoEssentials: Web dashboard manager started
-[INFO] NeoEssentials: Event system loaded with custom event hierarchy
-[INFO] NeoEssentials: Permission system initialized with 200+ nodes
-[INFO] NeoEssentials: All systems operational
+[INFO] NeoEssentials: Language system loaded (9 languages)
+[INFO] NeoEssentials: Tablist system initialized with FTB integration
+[INFO] NeoEssentials: Economy system loaded (basic implementation)
+[INFO] NeoEssentials: Shop system initialized (SignShop implementation)
+[INFO] NeoEssentials: Event system loaded
+[INFO] NeoEssentials: Permission system initialized (200+ nodes)
+[INFO] NeoEssentials: All core systems operational
 ```
 
 ## 🚨 Troubleshooting
@@ -211,7 +206,8 @@ Look for these messages during startup:
 **Solutions**:
 1. Ensure server has write permissions to config directory
 2. Check if the mod is loading properly in console
-3. Manually create the config directory if needed
+3. Note: Only `tablist.json` and `customPlaceholders.json` are currently auto-generated
+4. Other configuration files are managed internally (this is expected behavior)
 
 #### "Permission denied" errors
 **Problem**: Players can't use basic commands
@@ -223,9 +219,10 @@ Look for these messages during startup:
 #### "Economy not working"
 **Problem**: Balance commands don't work
 **Solutions**:
-1. Verify economy module is enabled in config.json
+1. Verify economy module is enabled internally
 2. Check for economy integration conflicts with other mods
 3. Review console for economy system initialization messages
+4. Note: Economy system is basic implementation, not full banking system
 
 ### Advanced Troubleshooting
 
@@ -311,17 +308,17 @@ chmod -R 755 neoessentials/
 ---
 
 **Next Steps**: 
-- [Configuration Guide](Configuration.md) - Detailed configuration options
-- [Quick Start Guide](Quick-Start.md) - Get started quickly
-- [Commands Reference](Commands.md) - Complete command documentation
+- [Configuration Guide](Configuration) - Detailed configuration options
+- [Quick Start Guide](Quick-Start) - Get started quickly
+- [Commands Reference](Commands) - Complete command documentation
 
 *Last Updated: September 7, 2025*
 
 ---
 
 **Next Steps**: 
-- [Configuration Guide](Configuration.md) - Detailed configuration options
-- [Quick Start Guide](Quick-Start.md) - Get started quickly
-- [Commands Reference](Commands.md) - Complete command documentation
+- [Configuration Guide](Configuration) - Detailed configuration options
+- [Quick Start Guide](Quick-Start) - Get started quickly
+- [Commands Reference](Commands) - Complete command documentation
 
 *Last Updated: September 7, 2025*
