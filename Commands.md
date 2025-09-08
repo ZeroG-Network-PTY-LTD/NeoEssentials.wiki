@@ -45,6 +45,8 @@ Core utility commands for everyday server operations:
 |---------|---------|-------------|------------|
 | `/workbench` | `/wb`, `/craft`, `/crafting` | Open virtual crafting table interface | `neoessentials.workbench` |
 | `/anvil` | - | Open virtual anvil interface | `neoessentials.anvil` |
+| `/stonecutter` | - | Open virtual anvil interface | `neoessentials.stonecutti` |
+| `/smithing` | - | Open virtual anvil interface | `neoessentials.smithing` |
 
 ---
 
