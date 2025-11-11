@@ -3,22 +3,22 @@
 Welcome to the official documentation hub for NeoEssentials!
 
 ## 📚 Quick Links
-- [Economy System](EconomySystem.md)
-- [Chat System](ChatSystem.md)
-- [Moderation System](ModerationSystem.md)
-- [Teleportation System](TeleportationSystem.md)
-- [Kit Management](KitManagement.md)
-- [Web Dashboard](WebDashboard.md)
-- [Permission System](PermissionSystem.md)
-- [Item Management](ItemManagement.md)
-- [Utility Systems](UtilitySystems.md)
-- [API & Placeholder System](APISystem.md)
+- [Economy System](EconomySystem)
+- [Chat System](ChatSystem)
+- [Moderation System](ModerationSystem)
+- [Teleportation System](TeleportationSystem)
+- [Kit Management](KitManagement)
+- [Web Dashboard](WebDashboard)
+- [Permission System](PermissionSystem)
+- [Item Management](ItemManagement)
+- [Utility Systems](UtilitySystems)
+- [API & Placeholder System](APISystem)
 
 ## 📝 About NeoEssentials
 NeoEssentials is a comprehensive Minecraft NeoForge mod providing essential commands, GUI tools, and advanced server management features. All documentation is standardized and config-driven for accuracy and ease of use.
 
 ## 🚀 Getting Started
-- See the [README.md](../README.md) for installation and setup instructions.
+- See the [README](../README.md) for installation and setup instructions.
 - Explore each system's documentation for config options, commands, and features.
 
 ## 💬 Need Help?
