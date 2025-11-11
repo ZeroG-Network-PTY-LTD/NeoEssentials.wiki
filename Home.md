@@ -18,12 +18,12 @@ Welcome to the official documentation hub for NeoEssentials!
 NeoEssentials is a comprehensive Minecraft NeoForge mod providing essential commands, GUI tools, and advanced server management features. All documentation is standardized and config-driven for accuracy and ease of use.
 
 ## 🚀 Getting Started
-- See the [README](../README.md) for installation and setup instructions.
+- See the [README](https://github.com/ZeroG-Network-Org/NeoEssentials/blob/Released/README.md) for installation and setup instructions.
 - Explore each system's documentation for config options, commands, and features.
 
 ## 💬 Need Help?
 - Join our [Discord](https://discord.gg/dUGAQF2Mga) for support and community discussion.
-- See the [docs/](../docs/) folder for detailed guides and examples.
+- See the [docs/](https://github.com/ZeroG-Network-Org/NeoEssentials/tree/Dev-Builds/docs) folder for detailed guides and examples.
 
 ---
 *Made with ❤️ for the Minecraft community*
