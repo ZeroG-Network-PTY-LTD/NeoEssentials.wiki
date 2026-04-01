@@ -1,68 +1,132 @@
-# NeoEssentials Wiki
+# Economy System
 
-Welcome to the official documentation hub for **NeoEssentials v1.0.2.6** — a comprehensive NeoForge server essentials mod for Minecraft 1.21.1.
+> **Version:** 1.0.2.6 · **Config files:** `economy.json`, `config.json` → `economy` section
 
 ---
 
-## 📚 Wiki Pages
+## Overview
 
-| Page | Description |
+NeoEssentials provides a full server economy with player balances, payments, admin tools, an async leaderboard, a sign-based ChestShop, and Vault API integration.
+
+---
+
+## Config (`economy.json`)
+
+| Key | Default | Description |
+|---|---|---|
+| `enabled` | `true` | Enable/disable the economy system |
+| `startingBalance` | `1000.0` | Balance given to new players |
+| `currencySymbol` | `"$"` | Symbol prepended to all amounts |
+| `currencyNameSingular` | `"Dollar"` | Full currency name (singular) |
+| `currencyNamePlural` | `"Dollars"` | Full currency name (plural) |
+| `maxBalance` | `1000000000.0` | Maximum balance a player can hold |
+| `allowNegativeBalances` | `false` | Allow balances below zero |
+| `taxPercentage` | `0.0` | Tax applied to `/pay` transfers (0.0–1.0) |
+| `maxTransferAmount` | `0` | Max single `/pay` amount (0 = unlimited) |
+| `paytoggleDefault` | `true` | Whether players accept payments by default |
+| `payConfirmThreshold` | `0` | Ask for confirmation above this amount (0 = off) |
+| `sellMultiplier` | `1.0` | Global multiplier applied to all `/sell` prices |
+| `allowSellNamedItems` | `false` | Allow selling renamed items |
+| `baltopCacheSeconds` | `60` | How often the `/baltop` leaderboard refreshes |
+| `baltopPageSize` | `10` | Entries per `/baltop` page |
+
+---
+
+## Commands
+
+### Player Commands
+
+| Command | Syntax | Permission | Description |
+|---|---|---|---|
+| `/balance` | `/balance [player]` | `neoessentials.economy.balance` | Check your balance |
+| `/bal` | alias | same | Alias |
+| `/pay` | `/pay <player> <amount>` | `neoessentials.economy.pay` | Send money to a player |
+| `/paytoggle` | `/paytoggle` | `neoessentials.economy.pay.toggle` | Toggle receiving payments |
+| `/baltop` | `/baltop [page]` | `neoessentials.economy.baltop` | View top balances (paginated, async) |
+| `/worth` | `/worth [item\|hand] [qty]` | `neoessentials.worth` | Check sell value of an item |
+| `/sell` | `/sell hand\|inventory\|all\|<item> [qty]` | `neoessentials.sell` | Sell items for money |
+| `/payconfirmtoggle` | `/payconfirmtoggle` | `neoessentials.economy.pay.toggle` | Toggle payment confirmation prompts |
+
+### Admin Commands
+
+| Command | Syntax | Permission | Description |
+|---|---|---|---|
+| `/eco give` | `/eco give <player> <amount[%]>` | `neoessentials.economy.eco` | Give money (supports `10%` of balance) |
+| `/eco take` | `/eco take <player> <amount[%]>` | `neoessentials.economy.eco` | Take money |
+| `/eco set` | `/eco set <player> <amount>` | `neoessentials.economy.eco` | Set balance |
+| `/eco reset` | `/eco reset <player>` | `neoessentials.economy.eco` | Reset to starting balance |
+| `/setworth` | `/setworth <item\|hand> <price\|remove>` | `neoessentials.setworth` | Set/remove an item's sell price |
+
+---
+
+## ChestShop
+
+Sign-based shops that connect a chest to a sign for automated buy/sell.
+
+### Setup
+
+1. Place a chest
+2. Place a sign on the chest (or adjacent block)
+3. Write the sign in this format:
+
+```
+Line 1: [leave blank or your name]   ← auto-assigns your name if blank
+Line 2: 5                            ← quantity per trade
+Line 3: B 10:S 5                     ← buy price : sell price  (B only, S only, or both)
+Line 4: diamond                      ← item name, or ? to assign by right-clicking with item
+```
+
+**Price shortcuts:** `B FREE` = free to buy · `S FREE` = free to sell · `1K` = 1000 · `1.5M` = 1500000
+
+### Admin Shops
+
+Use `Admin Shop` on line 1 — requires `neoessentials.shop.create.admin`. Admin shops have unlimited stock.
+
+### Commands
+
+| Command | Permission | Description |
+|---|---|---|
+| `/chestshop list [player]` | `neoessentials.shop.list` | List shops |
+| `/chestshop info` | `neoessentials.shop.use` | Show info about a looked-at shop |
+| `/chestshop remove <x y z>` | `neoessentials.shop.admin.remove` | Admin-remove a shop by coordinates |
+| `/chestshop reload` | `neoessentials.shop.admin.reload` | Reload shops from disk |
+
+### Permissions
+
+| Node | Description |
 |---|---|
-| [**Commands Reference**](CommandsReference) | Every command — syntax, permission, aliases |
-| [Economy System](EconomySystem) | Balances, pay, baltop, ChestShop, Vault API |
-| [Chat System](ChatSystem) | Formatting, channels, rich text, AFK broadcasts |
-| [AFK System](AFKSystem) | Auto-AFK, kick, tablist indicator, config |
-| [Moderation System](ModerationSystem) | Ban, mute, jail, freeze, vanish |
-| [Teleportation System](TeleportationSystem) | Home, warp, TPA, RTP, spawn, safe teleport |
-| [Kit Management](KitManagement) | Kits, cooldowns, give-to-others, kitreset |
-| [Item Management](ItemManagement) | Repair, enchant, powertool, clearinv, condense |
-| [Utility Systems](UtilitySystems) | Ptime, pweather, effects, spawnmob, unlimited, MOTD |
-
-| [Permission System](PermissionSystem) | All permission nodes, groups, wildcards, external mods |
-| [Web Dashboard](WebDashboard) | Setup, login, dashboard features, Discord auth |
-| [API & Placeholder System](APISystem) | PlaceholderAPI, Vault, custom placeholders |
-| [Chat Channels](ChatChannels) | Channel config, permissions, Discord relay |
-| [**Split Config System**](SplitConfigs) | Split config files, validation, repair, migration guide |
+| `neoessentials.shop.create` | Create player shops |
+| `neoessentials.shop.create.admin` | Create admin shops |
+| `neoessentials.shop.use` | Buy/sell at shops |
+| `neoessentials.shop.list.others` | View other players' shops |
+| `neoessentials.shop.admin.remove` | Remove any shop |
+| `neoessentials.shop.admin.reload` | Reload shop data |
 
 ---
 
-## 🚀 Getting Started
+## Vault API
 
-1. Drop `neoessentials-<version>.jar` into your server's `mods/` folder
-2. Start the server — config files are auto-generated in `config/neoessentials/`
-3. Key config files (split config mode — recommended):
-   - `main.json` — modules, logging, permissions, kits settings, economy settings
-   - `commands.json` — enable/disable individual commands
-   - `chat.json` — chat formatting, channels, anti-spam
-   - `teleportation.json` — homes, warps, spawn, TPA
-   - `moderation.json` — ban, jail, freeze, kick
-   - `tablist.json` — tablist header/footer/formatting
-   - `security.json` — input validation, `allowUnsafeCommands` (powertool filter), XSS protection
-   - `webdashboard.json` — web dashboard port and auth
-   - `economy.json` — player balances (runtime data)
-   - `permissions.json` — groups and permission nodes
-   - `kits.json` — kit definitions
-   - See [Split Config System](SplitConfigs) for the complete reference
-4. Assign permissions to players/groups via `/permissions` or LuckPerms/FTBRanks
+NeoEssentials registers itself as a Vault Economy, Chat, and Permission provider. Any mod/plugin using Vault will automatically use NeoEssentials.
+
+| Provider | Class | Notes |
+|---|---|---|
+| Economy | `NeoEssentialsEconomy` | Backed by `EconomyManager`; `format()` uses live `currencySymbol` |
+| Chat | `NeoEssentialsChat` | Prefix/suffix routed through LuckPerms → FTBRanks → internal |
+| Permission | `NeoEssentialsPermission` | `playerHas()` → `PermissionAPI.hasPermission()` |
+
+Use `/vault` to check provider status in-game.
 
 ---
 
-## ⚙️ Optional Dependencies
+## Data Files
 
-| Mod | Purpose |
+| File | Contents |
 |---|---|
-| **LuckPerms** | External permission management (auto-detected) |
-| **FTB Ranks** | Alternative external permission management |
-| **Simple Discord Link** | Discord ↔ Minecraft auth and chat relay |
-
-All optional — NeoEssentials runs fully standalone without any of them.
-
----
-
-## 💬 Support
-
-- [Discord](https://discord.gg/dUGAQF2Mga)
+| `neoessentials/balances.json` | Player UUID → balance |
+| `neoessentials/transactions.json` | Transaction history log |
+| `neoessentials/worth.json` | Item ID → sell price |
+| `neoessentials/shops.json` | ChestShop data |
 
 ---
 
-*NeoEssentials v1.0.2.6 · Minecraft 1.21.1 · NeoForge 21.1.179+*
+*Back to [Wiki Home](Home)*
