@@ -1,6 +1,6 @@
 # NeoEssentials — Permission System
 
-> **Last updated:** 2026-03-06 · [![Version](https://img.shields.io/github/v/release/ZeroG-Network-PTY-LTD/NeoEssentials?label=Version)](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/releases)  
+> **Last updated:** 2026-04-01 · **Version:** 1.0.2.6  
 > **Source of truth:** `PermissionRegistry.registerAllPermissions()` in the mod source.  
 > All nodes listed here are **actively registered** and recognised by the permission engine.  
 > Nodes marked `✅ default` are granted to every player automatically (including non-OP).  
@@ -11,9 +11,11 @@
 ## Table of Contents
 1. [Configuration](#configuration)
 2. [How Permissions Work](#how-permissions-work)
-3. [Wildcards & Inheritance](#wildcards--inheritance)
-4. [Dynamic Nodes](#dynamic-nodes)
-5. [Permission Nodes — Full Reference](#permission-nodes--full-reference)
+3. [Group Priorities](#group-priorities)
+4. [Temporary Permissions](#temporary-permissions)
+5. [Wildcards & Inheritance](#wildcards--inheritance)
+6. [Dynamic Nodes](#dynamic-nodes)
+7. [Permission Nodes — Full Reference](#permission-nodes--full-reference)
    - [Core](#core)
    - [Economy](#economy)
    - [Teleportation](#teleportation)
@@ -25,8 +27,8 @@
    - [Admin & Config](#admin--config)
    - [Permission System Commands](#permission-system-commands)
    - [Web Dashboard](#web-dashboard)
-6. [Example groups.json](#example-groupsjson)
-7. [External Permission Mods](#external-permission-mods)
+8. [Example groups.json](#example-groupsjson)
+9. [External Permission Mods](#external-permission-mods)
 
 ---
 
@@ -38,9 +40,20 @@
 |---|---|---|
 | `useExternalPermissions` | `false` | Use LuckPerms / FTB Ranks instead of built-in engine |
 | `defaultGroup` | `"default"` | Group assigned to new players |
-| `opsBypassPermissions` | `true` | OPs (level 2+) bypass all permission checks |
+| `opsBypassPermissions` | `true` | OPs (level 2+) bypass all permission checks **before** they are evaluated (fast path) |
+| `vanillaOpFallback` | `true` | OPs (level 2+) are granted access as a **last resort after** all permission systems have been consulted — prevents lockouts when configs are corrupted or external mods crash |
 | `cachePermissions` | `true` | Cache permission lookups for performance |
 | `permissionCacheExpiryMinutes` | `5` | How long cached results are valid |
+
+> **`opsBypassPermissions` vs `vanillaOpFallback`**
+>
+> | Setting | When it fires | Effect |
+> |---|---|---|
+> | `opsBypassPermissions: true` | **Before** any permission check | OPs always get in, permission system not consulted at all |
+> | `vanillaOpFallback: true` | **After** all checks return false | OP gets in only when every other system denied or failed — a safety net, not a bypass |
+>
+> Most servers should keep **both** `true` (the defaults).  
+> Set `opsBypassPermissions: false` + `vanillaOpFallback: true` if you want OPs to be subject to normal permission management in LuckPerms/FTB Ranks, while still having a lockout-prevention net for when those systems fail.
 
 **Permission data file:** `neoessentials/permissions.json`
 
@@ -50,12 +63,120 @@
 
 1. When a player runs a command, `PermissionValidator.validatePermission()` is called.
 2. It checks `PermissionAPI.hasPermission(uuid, node)`.
-3. `PermissionAPI` checks (in order):
-   - Player's explicit node grants/denials
-   - Player's group (and inherited groups, highest priority first)
-   - Wildcard nodes (`neoessentials.*`, `neoessentials.teleport.*`, etc.)
-   - `opsBypassPermissions` — OPs skip the check entirely if enabled
-4. If denied, the player sees: `§cYou don't have permission to use this command. §7Required: §f<node>`
+3. `PermissionAPI` checks in this order:
+   1. **Emergency mode** — if the permission system failed to initialise at startup, all checks immediately answer `true` for OPs and `false` for everyone else.  Run `/neoe reload` once the config is fixed to exit this mode.
+   2. **`opsBypassPermissions`** — if enabled and the player is OP (level 2+), `true` is returned immediately without consulting any permission system.
+   3. **External adapter** (LuckPerms / FTB Ranks) — if configured and healthy, its answer is used.  If it throws an exception or is marked unhealthy (5+ consecutive failures) execution falls through.
+   4. **Internal `permissions.json`** — the built-in group/user engine is consulted.  Checks explicit grants, group membership, wildcard nodes, and inheritance.
+   5. **`vanillaOpFallback`** — if enabled and the player is OP (level 2+), `true` is returned as a last resort regardless of what steps 3–4 said.  This fires only when *all* other systems returned `false` or failed.
+4. If denied, the player sees:
+   ```
+   You don't have permission to use this command.
+   §7Required: §f<node>
+   §8(<human-friendly description of the node, if registered>)
+   ```
+
+---
+
+## Group Priorities
+
+Every group has an integer `priority` field (default `0`). When a group inherits from multiple parent groups, the parents are checked in **descending priority order** — the highest-priority group in the inheritance chain is consulted first.
+
+**Why it matters:** Negative permissions (e.g. `-neoessentials.teleport.tpr`) and positive grants in a higher-priority parent win over lower-priority parents. Without explicit priorities the check order is unspecified.
+
+**Commands:**
+
+| Command | Description |
+|---|---|
+| `/permissions group <name> setpriority <value>` | Set priority (−999 to 999). Requires `neoessentials.permissions.group.modify` |
+| `/permissions group <name> getpriority` | Read current priority. Requires `neoessentials.permissions.info.group` |
+| `/permissions info group <name>` | Shows all group details including current priority |
+
+**Example:** Group `vip` (priority 10) and group `donor` (priority 5) both inherited by `vip-donor`:
+- Permissions are checked: `vip-donor` own → `vip` (priority 10) → `donor` (priority 5) → `default` (priority 0)
+
+**Typical priority scale:**
+
+| Priority | Typical role |
+|---|---|
+| 100+ | admin / owner |
+| 50 | moderator |
+| 10 | vip / donor |
+| 1 | trusted |
+| 0 | default (unset) |
+| −1 to −999 | restricted / muted helper groups |
+
+---
+
+## Temporary Permissions
+
+Temporary permissions are time-limited grants that **expire automatically** — no manual revocation needed. They work for both individual players and groups.
+
+### Duration format
+
+Combine `d` (days), `h` (hours), `m` (minutes), `s` (seconds) in any order:
+
+| Duration string | Meaning |
+|---|---|
+| `30m` | 30 minutes |
+| `12h` | 12 hours |
+| `1d` | 1 day |
+| `7d` | 7 days |
+| `1d12h30m` | 1 day, 12 hours, 30 minutes |
+| `2h30m15s` | 2 hours, 30 minutes, 15 seconds |
+
+### Commands — users
+
+| Command | Permission required | Description |
+|---|---|---|
+| `/permissions user <player> addtemp <node> <duration>` | `neoessentials.permissions.user.temp` | Grant a temporary permission |
+| `/permissions user <player> removetemp <node>` | `neoessentials.permissions.user.temp` | Revoke a temporary permission early |
+| `/permissions user <player> listtemp` | `neoessentials.permissions.info.user` | List all active temp permissions with time remaining |
+
+### Commands — groups
+
+| Command | Permission required | Description |
+|---|---|---|
+| `/permissions group <name> addtemp <node> <duration>` | `neoessentials.permissions.group.temp` | Grant a temporary permission to every member of the group |
+| `/permissions group <name> removetemp <node>` | `neoessentials.permissions.group.temp` | Revoke a temporary group permission early |
+| `/permissions group <name> listtemp` | `neoessentials.permissions.info.group` | List all active group temp permissions with time remaining |
+
+### How it works
+
+1. The expiry timestamp (UTC epoch-ms) is stored alongside the permission node.
+2. **Resolution order** — temp permissions are evaluated *after* negative-permission (`-node`) denials but *before* regular user and group permissions. An explicit `-node` deny still wins.
+3. **Auto-expiry** — a server-tick handler runs every 30 seconds. When an entry's timestamp has passed:
+   - The entry is removed from memory and from disk (`playerdata.json` / `permissions.json`).
+   - If the affected player is online they receive the chat message `§eYour temporary permission §f<node>§e has expired.`
+   - The expiry is written to the audit log with executor `SYSTEM` and action `USER_TEMP_PERM_EXPIRED` / `GROUP_TEMP_PERM_EXPIRED`.
+4. **Restart safety** — temp permissions are persisted on disk. On reload, only entries whose expiry is still in the future are loaded; expired entries are silently discarded.
+
+### Worked example
+
+```
+# Grant a player event-only creative permissions for 2 hours:
+/permissions user Steve addtemp neoessentials.fly 2h
+/permissions user Steve addtemp neoessentials.gamemode.creative 2h
+
+# Give the vip group a bonus ability for 24 hours:
+/permissions group vip addtemp neoessentials.fly 1d
+
+# Check what's active:
+/permissions user Steve listtemp
+# → neoessentials.fly          — expires in 1h 58m 32s
+# → neoessentials.gamemode.creative — expires in 1h 58m 32s
+```
+
+### Audit log events
+
+| Action constant | Trigger |
+|---|---|
+| `USER_TEMP_PERM_ADDED` | `/permissions user <p> addtemp` |
+| `USER_TEMP_PERM_REMOVED` | `/permissions user <p> removetemp` |
+| `USER_TEMP_PERM_EXPIRED` | Auto-expiry engine (executor = `SYSTEM`) |
+| `GROUP_TEMP_PERM_ADDED` | `/permissions group <g> addtemp` |
+| `GROUP_TEMP_PERM_REMOVED` | `/permissions group <g> removetemp` |
+| `GROUP_TEMP_PERM_EXPIRED` | Auto-expiry engine (executor = `SYSTEM`) |
 
 ---
 
@@ -76,9 +197,18 @@
 | `neoessentials.chat.*` | All chat nodes |
 | `neoessentials.moderation.*` | All moderation nodes |
 | `neoessentials.permissions.*` | All permissions-command nodes |
+| `neoessentials.spawner.*` | Change a spawner to **any** mob type |
+| `neoessentials.fireball.*` | Shoot **any** projectile type via `/fireball` |
+| `neoessentials.warps.*` | Access **all** server warps regardless of per-warp restrictions |
 
 > **Negative permissions** — prefix a node with `-` to explicitly deny it even if a wildcard grants it.  
 > Example: give `neoessentials.*` then add `-neoessentials.item.enchant.unsafe` to deny unsafe enchanting.
+
+> **Note on startup warnings (fixed in v1.0.2.6+build.7):**  
+> Older builds logged `WARN: Invalid permission format: neoessentials.spawner.*` (and `fireball.*`,
+> `warps.*`) at startup because the internal permission validator did not recognise the `.*` suffix.
+> The permissions themselves **worked at runtime** in all versions; only the registration log was
+> wrong.  The validator is now fixed and no warnings are logged for valid wildcard nodes.
 
 ---
 
@@ -634,6 +764,7 @@ These are **registered automatically** when a kit is created via `/createkit`.
       "name": "default",
       "prefix": "§7",
       "suffix": "",
+      "priority": 0,
       "permissions": [
         "neoessentials.use",
         "neoessentials.economy.balance",
@@ -701,6 +832,7 @@ These are **registered automatically** when a kit is created via `/createkit`.
       "name": "vip",
       "prefix": "§6[VIP] §f",
       "suffix": "",
+      "priority": 10,
       "permissions": [
         "neoessentials.home.10",
         "neoessentials.teleport.top",
@@ -721,6 +853,7 @@ These are **registered automatically** when a kit is created via `/createkit`.
       "name": "moderator",
       "prefix": "§2[Mod] §f",
       "suffix": "",
+      "priority": 50,
       "permissions": [
         "neoessentials.moderation.ban",
         "neoessentials.moderation.banip",
@@ -766,6 +899,7 @@ These are **registered automatically** when a kit is created via `/createkit`.
       "name": "admin",
       "prefix": "§c[Admin] §f",
       "suffix": "",
+      "priority": 100,
       "permissions": [
         "neoessentials.*"
       ],
@@ -779,14 +913,102 @@ These are **registered automatically** when a kit is created via `/createkit`.
 
 ## External Permission Mods
 
-NeoEssentials supports the following external permission systems when `useExternalPermissions: true`:
+### Overview — Three Permission Tiers
 
-| Mod | Notes |
+NeoEssentials supports three configurations:
+
+| Tier | Setup | What `permissions.json` controls |
+|---|---|---|
+| **Built-in + NeoForge bridge** *(default)* | No extra mods needed | All NeoEssentials commands **and** any mod that uses NeoForge's permission API (WorldEdit, FTB Chunks, etc.) |
+| **LuckPerms** | Install LuckPerms, set `useExternalPermissions: true` | Nothing — LuckPerms manages everything |
+| **FTB Ranks** | Install FTB Ranks, set `useExternalPermissions: true` | Nothing — FTB Ranks manages everything |
+
+---
+
+### Built-in Mode — NeoForge Permission Handler Bridge
+
+As of **v1.0.2.6**, when no competing permission mod is installed, NeoEssentials automatically
+registers itself as the active **NeoForge permission handler** (`neoessentials:handler`).
+
+This means that **any mod** that uses NeoForge's `PermissionAPI.getPermission(player, node)` API —
+including WorldEdit, FTB Chunks, WTHIT, and others — will have its Boolean permission nodes
+evaluated against `permissions.json`.
+
+#### Adding permissions for external mods
+
+Permissions are stored as **lowercase dot-separated strings**.
+
+```json
+{
+  "groups": [
+    {
+      "name": "admin",
+      "permissions": [
+        "neoessentials.*",
+        "worldedit.*",
+        "ftbchunks.*"
+      ]
+    },
+    {
+      "name": "builder",
+      "permissions": [
+        "neoessentials.player",
+        "worldedit.edit",
+        "worldedit.selection.*"
+      ]
+    }
+  ]
+}
+```
+
+> **Note:** Node names must be **lowercase**. `/permissions group add` converts input automatically.
+
+#### Finding a mod's permission node names
+
+1. Check the mod's documentation / GitHub for a list of permission nodes.
+2. The node name format is always `modid.path.to.node` (dots, not colons).
+3. Run `/permissions check user <player> <node>` to test a specific node.
+
+#### Manual handler selection
+
+The handler is selected in `config/neoforge-server.toml`:
+
+```toml
+# neoforge:default_handler  — vanilla OP-level only (no permissions.json for external mods)
+# neoessentials:handler      — NeoEssentials permissions.json for ALL mods (default when no LP/FTB Ranks)
+# luckperms:default          — LuckPerms (auto-selected by LuckPerms when installed)
+permissionHandler = "neoessentials:handler"
+```
+
+---
+
+### LuckPerms
+
+- Set `useExternalPermissions: true` in `config.json` and install LuckPerms.
+- All NeoEssentials permission nodes work normally — grant them in LuckPerms.
+- The built-in `permissions.json` is **not used** for permission checks.
+- Run `/permissions export luckperms` to generate a ready-to-import LuckPerms config.
+
+---
+
+### FTB Ranks
+
+- Set `useExternalPermissions: true` in `config.json` and install FTB Ranks.
+- All NeoEssentials permission nodes work normally — grant them via FTB Ranks commands.
+- The built-in `permissions.json` is **not used** for permission checks.
+
+---
+
+### Wildcard support for external mods
+
+The `.*` wildcard works for any mod prefix:
+
+| Wildcard | Effect |
 |---|---|
-| **FTB Ranks** | Full support — ranks map to groups, all nodes respected |
-| **LuckPerms** | Full support via the LuckPerms API adapter |
-| **YAWP** | Basic support |
+| `worldedit.*` | All WorldEdit permissions |
+| `worldedit.selection.*` | All WorldEdit selection permissions |
+| `ftbchunks.*` | All FTB Chunks permissions |
+| `neoessentials.*` | All NeoEssentials permissions |
 
-When an external system is active, the built-in `permissions.json` groups are **not used** for permission checks, but the registry still provides node metadata (descriptions, defaults) for export via `/permissions export`.
-
-> **Tip:** Run `/permissions export luckperms` or `/permissions export ftbranks` to generate a ready-to-import config file for your preferred permission mod.
+> **Tip:** Run `/permissions export luckperms` or `/permissions export yaml` to generate a
+> ready-to-import config for your preferred permission mod.
