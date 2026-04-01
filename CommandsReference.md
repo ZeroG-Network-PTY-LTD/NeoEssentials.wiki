@@ -1,6 +1,6 @@
 # NeoEssentials — Complete Commands Reference
 
-> **Last Updated:** 2026-03-06 · [![Version](https://img.shields.io/github/v/release/ZeroG-Network-PTY-LTD/NeoEssentials?label=Version)](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/releases)  
+> **Last Updated:** 2026-03-06 · **Version:** 1.0.2.6  
 > All commands are prefixed with `/`. Permission nodes follow `neoessentials.<node>` pattern.  
 > `🔒` = op-only by default · `✅` = available to all players by default  
 > Square brackets `[x]` = optional · Angle brackets `<x>` = required · `|` = or
@@ -25,7 +25,8 @@
 14. [AFK](#afk)
 15. [Web Dashboard](#web-dashboard)
 16. [Permissions Management](#permissions-management)
-17. [Miscellaneous](#miscellaneous)
+17. [Mod Root Commands](#mod-root-commands)
+18. [Miscellaneous](#miscellaneous)
 
 ---
 
@@ -262,6 +263,11 @@
 | `/clear` | alias for `/clearinventory` | same | 🔒 | Alias |
 | `/powertool` | `/powertool <command>` or `/powertool clear` | `neoessentials.item.powertool` | 🔒 | Bind a command to held item |
 | `/pt` | alias for `/powertool` | same | 🔒 | Alias (also alias for paytoggle — use with care) |
+
+> **⚠️ Powertool command filter** — by default, commands containing relative coordinates (`~`), `@` selectors, `{...}` NBT, or shell-like characters are blocked.  
+> Set `allowUnsafeCommands: true` in `security.json` (or `config.json → security`) and run `/neoe reload` to unlock all patterns.  
+> See [Security Configuration](SplitConfigs#security-configuration-securityjson) for the full list of blocked patterns and examples.
+
 | `/invsee` | `/invsee <player>` | `neoessentials.item.invsee` | 🔒 | View another player's inventory (read-only) |
 | `/inv` | alias for `/invsee` | same | 🔒 | Alias |
 | `/invseeedit` | `/invseeedit <player>` | `neoessentials.item.invsee.edit` | 🔒 | View and edit another player's inventory |
@@ -350,7 +356,19 @@
 | `/suicide` | `/suicide` | `neoessentials.suicide` | ✅ | Kill yourself. Broadcasts death message to all online players |
 | `/msgtoggle` | `/msgtoggle [on\|off] [player]` | `neoessentials.msgtoggle` / `.msgtoggle.others` | ✅ | Block or allow incoming private messages. Synced with `MsgToggleManager` |
 | `/rtoggle` | `/rtoggle [on\|off] [player]` | `neoessentials.rtoggle` / `.rtoggle.others` | ✅ | Toggle whether `/r` replies to the last sender (default on) |
-| `/motd` | `/motd` | `neoessentials.motd` | ✅ | Show the message of the day (configured in `config.json` → `general.motd`) |
+| `/motd` | `/motd` | `neoessentials.motd` | ✅ | Show the active message of the day |
+| `/motd set` | `/motd set <message>` | `neoessentials.motd.set` | 🔒 | Set the active profile's MOTD text |
+| `/motd clear` | `/motd clear` | `neoessentials.motd.set` | 🔒 | Clear the active profile's MOTD |
+| `/motd reload` | `/motd reload` | `neoessentials.motd.reload` | 🔒 | Reload all profiles from disk |
+| `/motd broadcast` | `/motd broadcast` | `neoessentials.motd.broadcast` | 🔒 | Broadcast active MOTD to all online players |
+| `/motd profile list` | `/motd profile list` | `neoessentials.motd.profile` | 🔒 | List all profiles |
+| `/motd profile create` | `/motd profile create <name> <message>` | `neoessentials.motd.profile` | 🔒 | Create or overwrite a profile |
+| `/motd profile delete` | `/motd profile delete <name>` | `neoessentials.motd.profile` | 🔒 | Delete a profile |
+| `/motd profile switch` | `/motd profile switch <name>` | `neoessentials.motd.profile` | 🔒 | Switch the active profile |
+| `/motd profile info` | `/motd profile info [name]` | `neoessentials.motd.profile` | 🔒 | Show profile details |
+| `/motd rotation enable` | `/motd rotation enable <minutes>` | `neoessentials.motd.rotation` | 🔒 | Enable auto-rotation |
+| `/motd rotation disable` | `/motd rotation disable` | `neoessentials.motd.rotation` | 🔒 | Disable auto-rotation |
+| `/motd rotation next` | `/motd rotation next` | `neoessentials.motd.rotation` | 🔒 | Rotate to next profile immediately |
 | `/rules` | `/rules` | `neoessentials.rules` | ✅ | Show server rules (configured in `config.json` → `general.rules`) |
 
 ---
@@ -395,6 +413,27 @@
 |---|---|---|---|---|
 | `/permissions` | `/permissions <user\|group> <action> [args]` | `neoessentials.permissions` | 🔒 | Manage user and group permissions |
 | `/pex` | alias for `/permissions` | same | 🔒 | Alias |
+| `/permissions debug` | `/permissions debug <player>` | `neoessentials.permissions.debug` | 🔒 | Full permission resolution trace for a player (see below) |
+| `/permissions group … setpriority` | `/permissions group <name> setpriority <value>` | `neoessentials.permissions.group.modify` | 🔒 | Set group priority (−999 to 999; higher = checked first in inheritance) |
+| `/permissions group … getpriority` | `/permissions group <name> getpriority` | `neoessentials.permissions.info.group` | 🔒 | Read the current priority of a group |
+| `/permissions user … addtemp` | `/permissions user <player> addtemp <node> <duration>` | `neoessentials.permissions.user.temp` | 🔒 | Grant a time-limited permission to a player (e.g. `1d`, `12h`, `30m`) |
+| `/permissions user … removetemp` | `/permissions user <player> removetemp <node>` | `neoessentials.permissions.user.temp` | 🔒 | Revoke a temporary permission before it expires |
+| `/permissions user … listtemp` | `/permissions user <player> listtemp` | `neoessentials.permissions.info.user` | 🔒 | List all active temporary permissions with time remaining |
+| `/permissions group … addtemp` | `/permissions group <name> addtemp <node> <duration>` | `neoessentials.permissions.group.temp` | 🔒 | Grant a time-limited permission to a group |
+| `/permissions group … removetemp` | `/permissions group <name> removetemp <node>` | `neoessentials.permissions.group.temp` | 🔒 | Revoke a temporary group permission early |
+| `/permissions group … listtemp` | `/permissions group <name> listtemp` | `neoessentials.permissions.info.group` | 🔒 | List all active group temp permissions with time remaining |
+
+> **`/permissions debug <player>`**  
+> Prints a complete in-game diagnostic for the named player without requiring debug logging:
+> - System mode (Internal · External adapter · EMERGENCY)
+> - Adapter health, detected version, consecutive failures
+> - `opsBypassPermissions` and `vanillaOpFallback` on/off
+> - OP status (works for offline players via profile cache)
+> - Assigned group, direct user permission nodes
+> - Group inheritance chain (recursive, indented)
+> - Numbered resolution summary — shows which step would **GRANT** or **continue** for this player based on current config
+>
+> Useful when players report "I have the group but still can't use the command" — diagnose everything from in-game chat.
 
 ---
 
@@ -420,7 +459,7 @@
 | `/compass` | `/compass` | `neoessentials.compass` | ✅ | Show your current facing direction |
 | `/direction` | alias for `/compass` | same | ✅ | Alias |
 | `/depth` | `/depth` | `neoessentials.depth` | ✅ | Show your current depth (Y level relative to sea level) |
-| `/motd` | `/motd` | `neoessentials.motd` | ✅ | View the server message of the day |
+| `/motd` | `/motd [set\|clear\|reload\|broadcast\|profile\|rotation]` | `neoessentials.motd` | ✅ | View / manage the server message of the day (see full table above) |
 | `/rules` | `/rules` | `neoessentials.rules` | ✅ | View the server rules |
 
 ### Player Actions
@@ -484,6 +523,24 @@ All commands can be individually enabled or disabled in `config.json` under the 
 Economy-related settings (currency symbol, sell multiplier, etc.) are under the `economy` section.  
 Teleportation settings (delays, safe teleport, random teleport) are under `teleportation`.  
 Web dashboard settings are under `webDashboard`.
+
+---
+
+## Mod Root Commands
+
+Commands for managing NeoEssentials itself — reload, split config management, and routing.
+
+| Command | Syntax | Permission | Default | Description |
+|---|---|---|---|---|
+| `/neoe` | `/neoe` | `neoessentials.use` | ✅ | Show list of available NeoEssentials commands |
+| `/neoe reload` | `/neoe reload` | `neoessentials.admin.reload` | 🔒 | Reload all configs and live systems (chat, kits, homes, tablist, etc.) |
+| `/neoe config split` | `/neoe config split` | `neoessentials.admin.reload` | 🔒 | Migrate monolithic config.json to split files |
+| `/neoe config status` | `/neoe config status` | `neoessentials.admin.reload` | 🔒 | Show ✔/✘ status of every split config file |
+| `/neoe config validate` | `/neoe config validate` | `neoessentials.admin.reload` | 🔒 | Check all split config files for problems |
+| `/neoe config repair` | `/neoe config repair` | `neoessentials.admin.reload` | 🔒 | Auto-regenerate missing/incomplete split config files |
+| `/neoessentials` | alias | same | ✅ | Alias for `/neoe` |
+
+> See [Split Config System](SplitConfigs.md) for the full split config documentation.
 
 ---
 
