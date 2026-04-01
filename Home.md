@@ -1,152 +1,68 @@
-# Teleportation System
+# NeoEssentials Wiki
 
-> **Version:** 1.0.2.6 · **Config:** `config.json` → `teleportation` section
-
----
-
-## Overview
-
-Full teleportation suite — homes, warps, player warps, spawn, TPA requests, random teleport, direct TP commands, and utility teleports. All with safe-location detection, delay/warmup, and `/back` support.
+Welcome to the official documentation hub for **NeoEssentials v1.0.2.6** — a comprehensive NeoForge server essentials mod for Minecraft 1.21.1.
 
 ---
 
-## Safe Location Detection
+## 📚 Wiki Pages
 
-All teleport destinations are checked for safety:
-- **Feet block** must have a solid collision shape (correctly handles slabs, stairs, glass, trapdoors)
-- **Head block** must be passable (air, non-solid)
-- **Dangerous blocks** are rejected: lava, fire, soul fire, magma, cactus, sweet berry bush, wither rose, nether portal, campfire, soul campfire, powder snow
-- A top-down column scan finds the surface first, then an expanding XZ radius search as fallback
-- Safety can be disabled per feature in config
-
----
-
-## Homes
-
-### Commands
-
-| Command | Syntax | Permission | Description |
-|---|---|---|---|
-| `/home` | `/home [name]` | `neoessentials.home` | Teleport to a home |
-| `/sethome` | `/sethome [name]` | `neoessentials.home.set` | Set home at current location |
-| `/delhome` | `/delhome [name]` | `neoessentials.home.delete` | Delete a home |
-| `/deletehome` | alias | same | Alias |
-| `/homes` | `/homes` | `neoessentials.home.list` | List all homes |
-| `/renamehome` | `/renamehome <old> <new>` | `neoessentials.renamehome` | Rename a home |
-
-### Config (`teleportation.homeSettings`)
-
-| Key | Default | Description |
-|---|---|---|
-| `maxHomes` | `5` | Max homes per player |
-| `allowCrossDimensionHomes` | `true` | Allow homes in other dimensions |
-| `enableHomeTeleportSafety` | `true` | Check safe location on home TP |
-| `teleportDelay` | `3` | Seconds before teleport completes |
-| `cancelOnMovement` | `true` | Cancel if player moves during delay |
-
----
-
-## Warps
-
-### Commands
-
-| Command | Syntax | Permission | Description |
-|---|---|---|---|
-| `/warp` | `/warp [name] [player]` | `neoessentials.teleport.warp` | Teleport to a warp (or warp another player) |
-| `/warp` | `/warp` or `/warp <page>` | same | List all warps (paginated) |
-| `/setwarp` | `/setwarp <name>` | `neoessentials.teleport.warp.create` | Create a warp |
-| `/delwarp` | `/delwarp <name>` | `neoessentials.teleport.warp.delete` | Delete a warp |
-| `/warps` | `/warps [page]` | `neoessentials.teleport.warp.list` | List warps (20 per page) |
-| `/warpinfo` | `/warpinfo <name>` | `neoessentials.warpinfo` | Show warp coordinates and world |
-| `/pwarp` | `/pwarp [name]` | `neoessentials.teleport.pwarp` | Teleport to your player warp |
-| `/setpwarp` | `/setpwarp <name>` | `neoessentials.teleport.pwarp.create` | Create a player warp |
-| `/delpwarp` | `/delpwarp <name>` | `neoessentials.teleport.pwarp.delete` | Delete a player warp |
-| `/pwarps` | `/pwarps` | `neoessentials.teleport.pwarp.list` | List your player warps |
-
-Set `perWarpPermission: true` in config to require `neoessentials.warps.<name>` per warp.
-
----
-
-## Spawn
-
-| Command | Syntax | Permission | Description |
-|---|---|---|---|
-| `/spawn` | `/spawn [player]` | `neoessentials.teleport.spawn` | Teleport to server spawn |
-| `/setspawn` | `/setspawn` | `neoessentials.teleport.spawn.set` | Set spawn at current location |
-
----
-
-## Teleport Requests (TPA)
-
-| Command | Syntax | Permission | Description |
-|---|---|---|---|
-| `/tpa` | `/tpa <player>` | `neoessentials.teleport.tpa` | Request to TP to a player |
-| `/tpahere` | `/tpahere <player>` | `neoessentials.teleport.tpahere` | Request player TP to you |
-| `/tpaccept` | `/tpaccept` | `neoessentials.teleport.tpaccept` | Accept incoming request |
-| `/tpdeny` | `/tpdeny` | `neoessentials.teleport.tpdeny` | Deny incoming request |
-| `/tpacancel` | `/tpacancel` | `neoessentials.teleport.tpacancel` | Cancel your outgoing request |
-| `/tptoggle` | `/tptoggle [on\|off]` | `neoessentials.tptoggle` | Toggle accepting TP requests |
-| `/tpauto` | `/tpauto [on\|off]` | `neoessentials.tpauto` | Auto-accept all incoming TPA requests |
-| `/tpaall` | `/tpaall [player]` | `neoessentials.tpaall` | Send TPA-here to all online players |
-
----
-
-## Random Teleport
-
-| Command | Syntax | Permission | Description |
-|---|---|---|---|
-| `/tpr` | `/tpr [location]` | `neoessentials.teleport.tpr` | Teleport to a random location |
-| `/rtp` | alias | same | Alias |
-| `/randomtp` | alias | same | Alias |
-| `/settpr` | `/settpr <name>` | `neoessentials.teleport.settpr` | Set a named RTP centre point |
-
-### Config (`teleportation.randomTeleportSettings`)
-
-| Key | Default | Description |
-|---|---|---|
-| `defaultMinRange` | `500` | Minimum distance from centre |
-| `defaultMaxRange` | `10000` | Maximum distance from centre |
-| `findAttempts` | `10` | Attempts to find a safe spot |
-| `cooldown` | `300` | Seconds between uses per player |
-| `cacheThreshold` | `10` | Pre-computed location cache size |
-| `excludedBiomes` | `[ocean, deep_ocean, void]` | Biomes to avoid |
-
----
-
-## Admin Teleport Commands
-
-| Command | Syntax | Permission | Description |
-|---|---|---|---|
-| `/tp` | `/tp <player>` or `/tp <x y z>` | `neoessentials.teleport.admin.tp` | Teleport to player or coords |
-| `/tphere` | `/tphere <player>` | `neoessentials.teleport.admin.tphere` | Bring player to you |
-| `/tpall` | `/tpall` | `neoessentials.teleport.admin.tpall` | Bring all players to you |
-| `/tppos` | `/tppos <x> <y> <z>` | `neoessentials.teleport.admin.tppos` | Teleport to exact coordinates |
-| `/tpo` | `/tpo <player>` | `neoessentials.teleport.tpo` | TP to player, bypasses tptoggle |
-| `/tpohere` | `/tpohere <player>` | `neoessentials.teleport.tpohere` | Bring player, bypasses tptoggle |
-| `/tpoffline` | `/tpoffline <player>` | `neoessentials.teleport.tpoffline` | TP to offline player's last position |
-| `/world` | `/world [dimension] [player]` | `neoessentials.world` | Teleport to a world/dimension |
-
----
-
-## Utility Teleports
-
-| Command | Syntax | Permission | Description |
-|---|---|---|---|
-| `/back` | `/back` | `neoessentials.teleport.back` | Return to previous location |
-| `/top` | `/top` | `neoessentials.teleport.top` | Teleport to highest block above you |
-| `/jump` | `/jump` | `neoessentials.teleport.jump` | Teleport to block you're looking at |
-| `/bottom` | `/bottom` | `neoessentials.bottom` | Teleport to bottom of world at your X/Z |
-
----
-
-## Data Files
-
-| File | Contents |
+| Page | Description |
 |---|---|
-| `neoessentials/homes.json` | Player UUID → named home locations |
-| `neoessentials/warps.json` | Server warp locations |
-| `neoessentials/player_warps.json` | Player-created warp locations |
+| [**Commands Reference**](CommandsReference) | Every command — syntax, permission, aliases |
+| [Economy System](EconomySystem) | Balances, pay, baltop, ChestShop, Vault API |
+| [Chat System](ChatSystem) | Formatting, channels, rich text, AFK broadcasts |
+| [AFK System](AFKSystem) | Auto-AFK, kick, tablist indicator, config |
+| [Moderation System](ModerationSystem) | Ban, mute, jail, freeze, vanish |
+| [Teleportation System](TeleportationSystem) | Home, warp, TPA, RTP, spawn, safe teleport |
+| [Kit Management](KitManagement) | Kits, cooldowns, give-to-others, kitreset |
+| [Item Management](ItemManagement) | Repair, enchant, powertool, clearinv, condense |
+| [Utility Systems](UtilitySystems) | Ptime, pweather, effects, spawnmob, unlimited, MOTD |
+
+| [Permission System](PermissionSystem) | All permission nodes, groups, wildcards, external mods |
+| [Web Dashboard](WebDashboard) | Setup, login, dashboard features, Discord auth |
+| [API & Placeholder System](APISystem) | PlaceholderAPI, Vault, custom placeholders |
+| [Chat Channels](ChatChannels) | Channel config, permissions, Discord relay |
+| [**Split Config System**](SplitConfigs) | Split config files, validation, repair, migration guide |
 
 ---
 
-*Back to [Wiki Home](Home)*
+## 🚀 Getting Started
+
+1. Drop `neoessentials-<version>.jar` into your server's `mods/` folder
+2. Start the server — config files are auto-generated in `config/neoessentials/`
+3. Key config files (split config mode — recommended):
+   - `main.json` — modules, logging, permissions, kits settings, economy settings
+   - `commands.json` — enable/disable individual commands
+   - `chat.json` — chat formatting, channels, anti-spam
+   - `teleportation.json` — homes, warps, spawn, TPA
+   - `moderation.json` — ban, jail, freeze, kick
+   - `tablist.json` — tablist header/footer/formatting
+   - `security.json` — input validation, `allowUnsafeCommands` (powertool filter), XSS protection
+   - `webdashboard.json` — web dashboard port and auth
+   - `economy.json` — player balances (runtime data)
+   - `permissions.json` — groups and permission nodes
+   - `kits.json` — kit definitions
+   - See [Split Config System](SplitConfigs) for the complete reference
+4. Assign permissions to players/groups via `/permissions` or LuckPerms/FTBRanks
+
+---
+
+## ⚙️ Optional Dependencies
+
+| Mod | Purpose |
+|---|---|
+| **LuckPerms** | External permission management (auto-detected) |
+| **FTB Ranks** | Alternative external permission management |
+| **Simple Discord Link** | Discord ↔ Minecraft auth and chat relay |
+
+All optional — NeoEssentials runs fully standalone without any of them.
+
+---
+
+## 💬 Support
+
+- [Discord](https://discord.gg/dUGAQF2Mga)
+
+---
+
+*NeoEssentials v1.0.2.6 · Minecraft 1.21.1 · NeoForge 21.1.179+*
