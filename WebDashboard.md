@@ -1,6 +1,6 @@
 # Web Dashboard
 
-> [![Version](https://img.shields.io/github/v/release/ZeroG-Network-PTY-LTD/NeoEssentials?label=Version)](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/releases) · **Config:** `config.json` → `webDashboard` section
+> **Version:** 1.0.2.6 · **Config:** `config.json` → `webDashboard` section
 
 ---
 
