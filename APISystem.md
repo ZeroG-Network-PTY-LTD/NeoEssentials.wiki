@@ -1,6 +1,6 @@
 # API & Placeholder System
 
-> [![Version](https://img.shields.io/github/v/release/ZeroG-Network-PTY-LTD/NeoEssentials?label=Version)](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/releases)
+> **Version:** 1.0.2.6
 
 ---
 
