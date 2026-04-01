@@ -1,6 +1,6 @@
 # Utility Systems
 
-> [![Version](https://img.shields.io/github/v/release/ZeroG-Network-PTY-LTD/NeoEssentials?label=Version)](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/releases)
+> **Version:** 1.0.2.6
 
 ---
 
@@ -22,8 +22,149 @@ Miscellaneous quality-of-life commands covering player info, server admin tools,
 | `/realname` | `/realname <nick>` | `neoessentials.realname` | Look up real username from nickname |
 | `/list` | `/list` | `neoessentials.list` | List online players with count |
 | `/who` | alias | same | Alias |
-| `/motd` | `/motd` | `neoessentials.motd` | Display server MOTD |
-| `/rules` | `/rules` | `neoessentials.rules` | Display server rules |
+| `/motd` | `/motd` | `neoessentials.motd` | Display the active server MOTD |
+
+---
+
+## MOTD System
+
+The MOTD (Message of the Day) system supports **multiple named profiles**, **auto-rotation**, and **web-dashboard management**.
+
+### Commands
+
+| Command | Permission | Description |
+|---|---|---|
+| `/motd` | `neoessentials.motd` | Show the active MOTD |
+| `/motd set <message>` | `neoessentials.motd.set` | Set the active profile's MOTD text |
+| `/motd clear` | `neoessentials.motd.set` | Clear the active profile's MOTD |
+| `/motd reload` | `neoessentials.motd.reload` | Reload all profiles from disk |
+| `/motd broadcast` | `neoessentials.motd.broadcast` | Broadcast active MOTD to all online players |
+| `/motd profile list` | `neoessentials.motd.profile` | List all profiles and the active one |
+| `/motd profile create <name> <message>` | `neoessentials.motd.profile` | Create or overwrite a named profile |
+| `/motd profile delete <name>` | `neoessentials.motd.profile` | Delete a profile (at least one must remain) |
+| `/motd profile switch <name>` | `neoessentials.motd.profile` | Switch the active profile |
+| `/motd profile info [name]` | `neoessentials.motd.profile` | Show details for a profile (defaults to active) |
+| `/motd rotation enable <minutes>` | `neoessentials.motd.rotation` | Enable auto-rotation every N minutes |
+| `/motd rotation disable` | `neoessentials.motd.rotation` | Disable auto-rotation |
+| `/motd rotation next` | `neoessentials.motd.rotation` | Rotate to the next profile immediately |
+
+### Color codes
+
+Use `&` color codes in MOTD messages (e.g. `&aGreen text &cRed text`). They are converted to `§` automatically.
+
+### Profiles
+
+Profiles are stored in `config/neoessentials/motd_data.json`. Example:
+
+```json
+{
+  "activeProfile": "default",
+  "rotation": { "enabled": false, "intervalMinutes": 60, "currentIndex": 0 },
+  "profiles": {
+    "default": { "motd": "§aWelcome to the server!", "author": "Admin", "timestamp": "01/01/2026 12:00" },
+    "event":   { "motd": "§6Special event is running!", "author": "Admin", "timestamp": "01/01/2026 12:00" }
+  }
+}
+```
+
+### Dashboard API
+
+The dashboard exposes `/api/motd` for full profile management:
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/api/motd` | Get all profiles + rotation settings |
+| `GET` | `/api/motd/active` | Get the active profile only |
+| `POST` | `/api/motd/profiles` | Create/update a profile `{name, motd, author?}` |
+| `DELETE` | `/api/motd/profiles/{name}` | Delete a profile |
+| `PUT` | `/api/motd/active` | Switch active profile `{name}` |
+| `PUT` | `/api/motd/rotation` | Update rotation `{enabled, intervalMinutes}` |
+| `POST` | `/api/motd/rotation/next` | Rotate to next profile immediately |
+| `POST` | `/api/motd/broadcast` | Broadcast active MOTD to online players |
+
+---
+
+## Rules System
+
+The Rules system stores server rules in `config/neoessentials/rules_data.json`.  
+Rules are **auto-generated with sensible defaults** on first startup if no file exists.
+
+### Commands
+
+| Command | Permission | Description |
+|---|---|---|
+| `/rules` | `neoessentials.rules` | Display rules (page 1) |
+| `/rules <page>` | `neoessentials.rules` | Show a specific page |
+| `/rules add <text>` | `neoessentials.rules.admin` | Append a new rule |
+| `/rules remove <n>` | `neoessentials.rules.admin` | Remove rule number *n* |
+| `/rules edit <n> <text>` | `neoessentials.rules.admin` | Replace rule number *n* |
+| `/rules insert <n> <text>` | `neoessentials.rules.admin` | Insert rule before position *n* |
+| `/rules clear` | `neoessentials.rules.admin` | Remove all rules |
+| `/rules reload` | `neoessentials.rules.admin` | Reload rules from disk without a server restart |
+
+### Color codes
+
+Use `&` color codes in rule text (e.g. `&cNo griefing`). They are converted to `§` automatically when displayed.
+
+### Data file
+
+Rules are stored in `config/neoessentials/rules_data.json`:
+
+```json
+{
+  "rules": [
+    "&6Be respectful to all players and staff members",
+    "&cNo griefing, stealing, or destroying other players' builds",
+    "&eNo spamming in chat or using excessive caps"
+  ]
+}
+```
+
+**Location:** `config/neoessentials/rules_data.json`  
+**Generated automatically:** Yes — 10 default rules are written on first start if the file is absent.  
+**Edit in-game:** Use `/rules add`, `/rules edit`, `/rules remove`.  
+**Edit on disk:** Modify `rules_data.json` directly, then run `/rules reload` in-game.
+
+> **Legacy migration:** Servers upgrading from NeoEssentials <1.0.2.6 may have `rules.json`.  
+> NeoEssentials automatically detects and migrates it to `rules_data.json` on first load — no manual action needed.
+
+### Console feedback
+
+NeoEssentials logs detailed guidance to the console when rules fail to load:
+
+```
+╔══════════════════════════════════════════════════════╗
+║  RULES LOAD ERROR: rules_data.json is corrupt JSON  ║
+║  File: config/neoessentials/rules_data.json         ║
+║  Error: Unexpected character ...                    ║
+║  Fix:  Delete the file and run /rules reload to     ║
+║        regenerate defaults, then re-add your rules. ║
+╚══════════════════════════════════════════════════════╝
+```
+
+If the file is simply missing, NeoEssentials creates it automatically and logs its absolute path along with quick-start edit instructions.
+
+### Dashboard API
+
+The dashboard exposes `/api/rules` for full rule management:
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/api/rules` | List all rules with 1-based index |
+| `POST` | `/api/rules` | Replace all rules `{"rules": ["...", ...]}` |
+| `POST` | `/api/rules/add` | Append a rule `{"rule": "..."}` |
+| `PUT` | `/api/rules/{n}` | Edit rule at position *n* `{"rule": "..."}` |
+| `DELETE` | `/api/rules/{n}` | Delete rule at position *n* |
+| `POST` | `/api/rules/reload` | Reload rules from disk |
+
+All `/api/rules` endpoints require Bearer-token authentication (same as every other dashboard endpoint).
+
+---
+
+## Other Utility Commands
+
+| Command | Syntax | Permission | Description |
+|---|---|---|---|
 | `/helpop` | `/helpop <message>` | `neoessentials.helpop` | Send message to online staff |
 | `/suicide` | `/suicide` | `neoessentials.suicide` | Kill yourself |
 
