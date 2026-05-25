@@ -1,6 +1,6 @@
 # Teleportation System
 
-> **Version:** 1.0.2.6 · **Config:** `config.json` → `teleportation` section
+> **Version:** 1.0.2.6+build.38 · **Config:** `config.json` → `teleportation` / `generalSettings` sections
 
 ---
 
@@ -18,6 +18,37 @@ All teleport destinations are checked for safety:
 - **Dangerous blocks** are rejected: lava, fire, soul fire, magma, cactus, sweet berry bush, wither rose, nether portal, campfire, soul campfire, powder snow
 - A top-down column scan finds the surface first, then an expanding XZ radius search as fallback
 - Safety can be disabled per feature in config
+
+---
+
+## Chunk Loading & Safety Interaction
+
+Before any teleport fires, NeoEssentials **force-loads the destination chunks** to ensure the target location is fully loaded in memory. This happens regardless of whether safety checks are enabled.
+
+### How it works
+
+1. A **3×3 grid of chunks** centred on the destination is loaded via `ServerLevel.getChunkSource().addRegionTicket()` using the `FORCED` ticket type.
+2. Safety validation (if enabled) runs **after** chunk loading, so the safety scanner always has valid block data to work with.
+3. Once the teleport completes the forced-load tickets are released; normal chunk unloading resumes.
+
+### Disabling safety checks
+
+Setting `enableHomeTeleportSafety`, `enableWarpSafety`, or `enableSpawnSafety` to `false` in `config.json` **completely bypasses** the block-level validation step. The chunks are still preloaded, but the player is teleported directly to the stored coordinates without any safe-location search.
+
+> **Warning:** Disabling safety can land players inside blocks or above the void if the destination has changed since the location was saved.
+
+### When teleport fails due to unloaded chunks
+
+If chunk loading itself fails (e.g., the target dimension is unavailable or the world is being unloaded), the teleport is cancelled with a descriptive error message that includes the **world name** and **coordinates** so the player knows exactly where the failed destination was.
+
+### Configuration quick-reference
+
+| Config key | Section | Effect on chunk loading |
+|---|---|---|
+| `enableHomeTeleportSafety` | `homeSettings` | Disables safety scan; chunks still preloaded |
+| `enableWarpSafety` | `warpSettings` | Disables safety scan; chunks still preloaded |
+| `enableSpawnSafety` | `spawnSettings` | Disables safety scan; chunks still preloaded |
+| `teleportDelay` (`generalSettings`) | `generalSettings` | Chunks are preloaded at warmup start, not at fire time |
 
 ---
 
@@ -41,8 +72,23 @@ All teleport destinations are checked for safety:
 | `maxHomes` | `5` | Max homes per player |
 | `allowCrossDimensionHomes` | `true` | Allow homes in other dimensions |
 | `enableHomeTeleportSafety` | `true` | Check safe location on home TP |
-| `teleportDelay` | `3` | Seconds before teleport completes |
-| `cancelOnMovement` | `true` | Cancel if player moves during delay |
+| `homeTeleportCooldown` | `0` | Seconds a player must wait between `/home` uses (0 = disabled) |
+| `cancelOnMovement` | `true` | Cancel if player moves during warm-up delay |
+
+> `teleportDelay` (warmup before the teleport fires) is a **global** setting in `generalSettings.teleportDelay`, not per-feature.
+
+---
+
+## Warmup & Cooldown Behaviour
+
+| Setting | Config key | Section | Description |
+|---|---|---|---|
+| Warmup delay | `generalSettings.teleportDelay` | `config.json` | Seconds to wait before any teleport completes. `0` = instant. |
+| Warmup countdown | `generalSettings.enableTeleportWarmup` | `config.json` | Show a countdown message to the player during the warmup. |
+| Cancel on move | `teleportation.homeSettings.cancelOnMovement` | same for warp/spawn | Cancel teleport if the player moves during warmup. |
+| Home cooldown | `teleportation.homeSettings.homeTeleportCooldown` | `config.json` | Seconds between successive `/home` uses. `0` = no cooldown. |
+| Warp cooldown | `teleportation.warpSettings.warpCooldown` | `config.json` | Seconds between successive `/warp` uses. `0` = no cooldown. |
+| Spawn cooldown | `teleportation.spawnSettings.spawnCooldown` | `config.json` | Seconds between successive `/spawn` uses. `0` = no cooldown. |
 
 ---
 
@@ -65,6 +111,8 @@ All teleport destinations are checked for safety:
 
 Set `perWarpPermission: true` in config to require `neoessentials.warps.<name>` per warp.
 
+> **Warp cooldown** is configured via `teleportation.warpSettings.warpCooldown` in `config.json` (seconds; `0` = no cooldown).
+
 ---
 
 ## Spawn
@@ -73,6 +121,9 @@ Set `perWarpPermission: true` in config to require `neoessentials.warps.<name>` 
 |---|---|---|---|
 | `/spawn` | `/spawn [player]` | `neoessentials.teleport.spawn` | Teleport to server spawn |
 | `/setspawn` | `/setspawn` | `neoessentials.teleport.spawn.set` | Set spawn at current location |
+
+> **Spawn cooldown** is configured via `teleportation.spawnSettings.spawnCooldown` in `config.json` (seconds; `0` = no cooldown).
+> **Warmup** is controlled globally by `generalSettings.teleportDelay` + `generalSettings.enableTeleportWarmup`.
 
 ---
 
@@ -146,6 +197,7 @@ Set `perWarpPermission: true` in config to require `neoessentials.warps.<name>` 
 | `neoessentials/homes.json` | Player UUID → named home locations |
 | `neoessentials/warps.json` | Server warp locations |
 | `neoessentials/player_warps.json` | Player-created warp locations |
+| `neoessentials/spawn.json` | Spawn location (coordinates & world) |
 
 ---
 
