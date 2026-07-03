@@ -820,7 +820,8 @@ These are **registered automatically** when a kit is created via `/createkit`.
 | `neoessentials.chat.mute` |  op-only | Mute a player | `/mute` |
 | `neoessentials.chat.unmute` |  op-only | Unmute a player | `/unmute` |
 | `neoessentials.chat.mutelist` |  op-only | View muted players | `/mutelist` |
-| `neoessentials.chat.exempt` |  op-only | Exempt from being muted | |
+| `neoessentials.chat.mute.exempt` |  op-only | Exempt from being muted | |
+| `neoessentials.chat.ignore.exempt` |  op-only | Exempt from being ignored | |
 
 #### Formatting & Colours
 | Node | Default | Description |
@@ -828,9 +829,10 @@ These are **registered automatically** when a kit is created via `/createkit`.
 | `neoessentials.chat.color` |  op-only | Use `&0-9`, `&a-f` colour codes in chat |
 | `neoessentials.chat.color.hex` |  op-only | Use `&#RRGGBB` hex colours in chat |
 | `neoessentials.chat.format` |  op-only | Use `&k-o`, `&r` formatting codes in chat |
-| `neoessentials.chat.richtext` |  op-only | Use gradient/rainbow rich text effects |
-| `neoessentials.chat.gradient` |  op-only | Use gradient text effects |
-| `neoessentials.chat.rainbow` |  op-only | Use rainbow text effects |
+| `neoessentials.chat.namedcolors` |  op-only | Use `<tag>`-style rich text (named colors, gradient, rainbow, hover, click) in chat messages — this is the node actually enforced by the chat pipeline |
+| `neoessentials.chat.richtext` |  op-only | Registered node — not currently checked anywhere |
+| `neoessentials.chat.gradient` |  op-only | Registered node — not currently checked anywhere |
+| `neoessentials.chat.rainbow` |  op-only | Registered node — not currently checked anywhere |
 
 #### Chat Channels
 | Node | Default | Description |
@@ -1001,14 +1003,19 @@ These are **registered automatically** when a kit is created via `/createkit`.
 
 ### Web Dashboard
 
-| Node | Default | Description |
-|---|---|---|
-| `neoessentials.admin.dashboard` |  op-only | Access the admin dashboard command |
-| `neoessentials.dashboard.access` |  op-only | Register an account and log in to the dashboard |
-| `neoessentials.dashboard.view` |  op-only | View-only dashboard access |
-| `neoessentials.dashboard.manage` |  op-only | Manage dashboard settings |
-| `neoessentials.dashboard.moderator` |  op-only | Moderator-level dashboard access |
-| `neoessentials.dashboard.admin` |  op-only | Full admin dashboard access |
+> Unlike the sections above, dashboard nodes are **not** pre-registered via
+> `PermissionRegistry.registerAllPermissions()` — they are checked ad hoc by the `/dashboard`
+> and `/dashboardregister` commands and the dashboard's own auth layer, so they won't appear in
+> `/permissions list` / `/permissions search`. Grant them explicitly per group.
+
+| Node | Default | Description | Command |
+|---|---|---|---|
+| `neoessentials.admin.dashboard` |  op-only | Start/stop/restart/update the dashboard server | `/dashboard` |
+| `neoessentials.dashboard.access` |  op-only | Register an account and log in to the dashboard | `/dashboardregister` |
+| `neoessentials.dashboard.view` |  op-only | View-only dashboard access | |
+| `neoessentials.dashboard.manage` |  op-only | Manage dashboard settings | |
+| `neoessentials.dashboard.moderator` |  op-only | Moderator-level dashboard access | |
+| `neoessentials.dashboard.admin` |  op-only | Full admin dashboard access | |
 
 ---
 
