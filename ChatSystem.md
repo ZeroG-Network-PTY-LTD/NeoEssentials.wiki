@@ -1,6 +1,6 @@
 # Chat System
 
-> **Version:** 1.0.2.7 · **Config:** `config.json` → `chat` section
+> **Version:** 1.0.5+build.54 · **Config:** `config.json` → `chat` section
 
 ---
 
@@ -14,14 +14,22 @@ Full-featured chat system with format templates, rich text (gradients/rainbow/ho
 
 | Key | Default | Description |
 |---|---|---|
-| `enabled` | `true` | Enable NeoEssentials chat handling |
-| `enable-chat-formatting` | `true` | Apply format templates to messages |
-| `chat-format` | `"<{prefix}{name}{suffix}> {message}"` | Default format. Supports placeholders, color codes, and rich text tags |
+| `modules.chatEnabled` | `true` | Master switch for chat handling (top-level `modules` section, not under `chat`) |
+| `chat-format` | *(object)* | Per-group/world/default format templates — see [Format Priority](#format-priority) below |
+| `enableChatEnhancements` | `true` | Clickable names, mentions, URL linking, `[item]` display |
+| `clickablePlayerNames` | `true` | Make player names clickable (hover for stats, click to message) |
+| `autoLinkUrls` | `true` | Automatically linkify URLs in chat |
+| `allowItemLinks` | `true` | Allow `[item]` placeholder to show the held item |
+| `mentions.enabled` | `true` | `@PlayerName` mention system (highlight color, sound, permission gate — see `mentions.*`) |
+| `badges.enabled` | `true` | Rank badges/status icons — see [Rank Badges & Status Icons](#rank-badges--status-icons) |
+| `richText.enabled` | **`false`** | Gradient/rainbow rich-text tags. **Off by default** — enable this to use `<gradient>`/`<rainbow>` (hover/click tags aren't gated by this flag) |
+| `conditionalFormatting.enabled` | `false` | `<if:time=...>`/`<if:health<50>`/`<if:afk>`-style conditional format tags — a separate feature from `richText`, not otherwise documented on this page yet |
+| `channels` | *(object)* | Per-channel definitions — see [Chat Channels](ChatChannels) |
+| `enable-chat-formatting` | `true` | Apply the `chat-format` templates at all — `false` falls back to vanilla chat formatting |
+| `enable-color-codes` | `true` | Allow `&`-color codes (including hex) to render in formatted chat at all — a prerequisite gate above the per-player [Colour Permissions](#player-message-colour-permissions) below |
 | `logChatToConsole` | `true` | Print formatted messages to server console |
 | `customJoinMessage` | `"none"` | Custom join broadcast (placeholders supported via PlaceholderAPI). `"none"` = use vanilla join message |
 | `customQuitMessage` | `"none"` | Custom quit broadcast. `"none"` = use vanilla quit message |
-| `channels` | *(object)* | Per-channel definitions — see [Chat Channels](#chat-channels) below |
-| `richText.enabled` | `true` | Enable gradient/rainbow/hover/click tags |
 
 > There is no global `localChatRadius`/`joinMessage`/`quitMessage` key — proximity-based chat is
 > configured per-channel (see below), and join/quit broadcasts are controlled by
@@ -86,7 +94,58 @@ A channel with neither `radius` nor `permission` behaves as global chat. `chat.c
 | `{neoessentials_suffix}` | Alias for `{suffix}` |
 | `{neoessentials_username}` | Alias for `{name}` |
 | `{neoessentials_displayname}` | Alias for `{displayname}` |
+| `{neoessentials_channel}` | The channel this message is being sent in — that channel's `displayName` if set (see [Chat Channels](ChatChannels)), else the raw channel key (`local`, `global`, `staff`, or any custom channel key from `chat.channels`) |
 | `{MESSAGE}` | Alias for `{message}` (case-insensitive) |
+
+> **`{displayname}`/`{neoessentials_displayname}` never includes the rank prefix/suffix** — it only
+> ever resolves to the player's `/nick` nickname (if set) or their real username, nothing else.
+> Use `{prefix}`/`{suffix}` explicitly in your template if you want the rank shown, as the shipped
+> default does (`<{neoessentials_prefix} {neoessentials_displayname} {neoessentials_suffix}>`).
+> Prior to build.45/build.46, `{displayname}` could fall back to the platform's raw
+> `getDisplayName()` value, which — under a permissions plugin that formats names via vanilla
+> scoreboard teams (LuckPerms does this on Forge/NeoForge) — already had the prefix baked in,
+> doubling it up when combined with an explicit `{prefix}` token (e.g. `[Owner] [Owner] Name`).
+> Fixed; no config changes needed.
+>
+> **A color code placed right before `{neoessentials_username}`/`{neoessentials_displayname}`
+> now actually colors the name** (fixed in build.60). With `chat.clickablePlayerNames` enabled
+> (the default), the name is built as its own component for its hover/click behavior — before
+> build.60 this component always started uncolored, so e.g. `"&c{neoessentials_username}"`
+> rendered the name in default white no matter what color preceded it, even though everything
+> else in the template colored correctly. An explicit color inside the name itself (e.g. a
+> colored `/nick`) still takes priority over a preceding template color, same as normal color
+> code precedence.
+
+### Tablist-Style Short Tokens
+
+These tokens have no `{neoessentials_*}` equivalent — they were previously tablist/hologram-only,
+but now also resolve in chat formats (per-player override, per-group format, or the global
+`chat-format` default). Values reflect the **sending player's own context** — e.g. `{ping}`
+(already available as `{neoessentials_ping}`) means the sender's own latency, since a broadcast
+chat message has one sender but many recipients, unlike the tablist where each viewer sees their
+own ping.
+
+| Placeholder | Value |
+|---|---|
+| `{tps}` | Server TPS — auto-coloured green (≥19) / yellow (≥15) / red (<15) |
+| `{online}` | Online player count (vanish-aware, from the sender's permission level) |
+| `{max}` | Server max player slots |
+| `{channel}` | Short alias for `{neoessentials_channel}` — the channel this message is being sent in |
+| `{rank_weight}` | Sender's numeric permission group weight/priority |
+| `{network_online}` | Total players on the proxy network (requires `tablist.proxy.enabled`; falls back to local `{online}` otherwise) |
+| `{current_server}` | Proxy server name the sender is on (falls back to `tablist.proxy.serverLabel` if proxy is off) |
+| `{server_label}` | This server's configured display label (`tablist.proxy.serverLabel`) |
+| `{session_minutes}` | Total minutes elapsed in the sender's current session (not capped to 0–59 — pair with `{session_hours}`, same semantics as tablist) |
+| `{session_hours}` | Full hours elapsed in the sender's current session |
+| `{newline}` | Line break `\n` |
+| `{bar}` | Decorative strikethrough separator (`&8&m──────────`) |
+
+### Animations
+
+`{animation:name}` tokens (defined in `animations.json`, the same ones usable in tablist
+headers/footers) also resolve in chat formats — e.g. `{animation:network_pulse}` in a
+per-group chat format. Animation frames advance on a global wall-clock timer independent of the
+tablist system, so this works even if the tablist feature itself is disabled.
 
 ---
 
@@ -313,6 +372,49 @@ Make text clickable in chat:
 
 ---
 
+## Rank Badges & Status Icons
+
+Config: `config.json` → `chat.badges`. Independent of `richText`/`enableChatEnhancements` — badges
+and status icons are inserted directly into the format template text, not the `<tag>` rich-text
+system.
+
+| Key | Default | Description |
+|---|---|---|
+| `enabled` | `true` | Master switch for both rank badges and status icons |
+| `badgePosition` | `"before_prefix"` | Where the rank badge is inserted: `before_prefix` \| `after_prefix` \| `before_name` \| `after_name` |
+| `rankBadges` | *(per-group emoji map)* | Emoji/text badge shown for each permission group (looked up by the player's primary group, lowercased). A group with no entry (or an empty string) gets no badge |
+| `useCustomImages` | `false` | Use a PNG badge image (`config/neoessentials/badges/<rank>.png`) instead of the emoji from `rankBadges`, delivered via a resource pack — see `customImageSize`/`customImagePath`/`autoSendResourcePack`/`requireResourcePack`/`resourcePackUrl`/`resourcePackPrompt` below it in config.json |
+| `statusIcons.enabled` | `true` | Show AFK/vanished/muted status icons in chat |
+| `statusIcons.iconPosition` | `"after_name"` | Where the status icon is inserted: `before_name` \| `after_name` \| `after_message` |
+| `statusIcons.afk` | *(empty)* | Icon/text shown when the sender is AFK |
+| `statusIcons.vanished` | *(empty)* | Icon/text shown when the sender is vanished (`/vanish`) |
+| `statusIcons.muted` | *(empty)* | Icon/text shown when the sender is muted |
+| `statusIcons.streaming` | *(empty)* | **Present in config but not currently checked by anything** — there's no "streaming" player status anywhere in the mod yet, so this key is a no-op regardless of value. Left as a placeholder for a future feature rather than removed. |
+
+> **Set the actual icon text yourself.** Every `rankBadges`/`statusIcons` entry ships empty by
+> default (except `rankBadges.admin`, which defaults to `⭐`) — pick your own emoji or `&`-coded
+> text, e.g. `"vanished": "&7[Vanished]"`.
+
+`badgePosition`/`iconPosition` work by inserting text next to the `{neoessentials_prefix}` /
+`{neoessentials_username}`/`{neoessentials_name}`/`{neoessentials_displayname}` tokens in your
+`chat-format` template — so a position that targets a token your template doesn't actually use
+(e.g. `after_name` when your format only has `{neoessentials_displayname}`, never
+`{neoessentials_username}`) won't show anything. `after_message` always works regardless of which
+name token your template uses, since it just appends to the very end of the formatted line.
+
+**Example — a visible vanished icon:**
+```json
+"badges": {
+  "statusIcons": {
+    "enabled": true,
+    "iconPosition": "after_name",
+    "vanished": "&7[Vanished]"
+  }
+}
+```
+
+---
+
 ## Player Message Colour Permissions
 
 Players must have the appropriate permissions to use color/formatting in their own chat *messages*:
@@ -340,10 +442,10 @@ Players must have the appropriate permissions to use color/formatting in their o
 | Command | Syntax | Permission | Description |
 |---|---|---|---|
 | `/msg` | `/msg <player> <message>` | `neoessentials.chat.msg` | Send a private message |
-| `/tell`, `/whisper`, `/w`, `/m` | aliases | same | Aliases |
+| `/message`, `/tell`, `/pm`, `/w` | aliases | same | Aliases (there is no `/whisper` or `/m` alias) |
 | `/reply` | `/reply <message>` | `neoessentials.chat.reply` | Reply to last private message |
 | `/r` | alias | same | Alias |
-| `/msgtoggle` | `/msgtoggle [on\|off]` | `neoessentials.msgtoggle` | Toggle receiving private messages |
+| `/msgtoggle` | `/msgtoggle [on\|off]` | `neoessentials.chat.msgtoggle` | Toggle receiving private messages |
 | `/rtoggle` | `/rtoggle [on\|off]` | `neoessentials.rtoggle` | Toggle receiving replies |
 | `/socialspy` | `/socialspy [on\|off]` | `neoessentials.chat.socialspy` | Spy on all private messages |
 
@@ -352,8 +454,13 @@ Players must have the appropriate permissions to use color/formatting in their o
 | Command | Syntax | Permission | Description |
 |---|---|---|---|
 | `/ignore` | `/ignore <player>` | `neoessentials.chat.ignore` | Ignore a player's messages |
+| `/block` | alias | same | Alias for `/ignore` |
 | `/unignore` | `/unignore <player>` | `neoessentials.chat.ignore` | Unignore a player |
-| `/ignorelist` | `/ignorelist` | `neoessentials.chat.ignore` | List ignored players |
+
+> **No `/ignorelist` command exists.** There is no registered command to list your currently
+> ignored players (`IgnoreManager.getIgnoreList()` exists internally but nothing in the command
+> layer exposes it). Treat any reference to `/ignorelist` as stale/unverified until such a command
+> is actually added.
 
 > A player holding `neoessentials.chat.ignore.exempt` cannot be ignored. A player holding
 > `neoessentials.chat.mute.exempt` cannot be muted with `/mute`.
@@ -390,15 +497,38 @@ Discord relay as well as in-game delivery.
 
 Works standalone (no relay) if Simple Discord Link is not installed.
 
+> **SDLink has its own native chat/join/leave/advancement broadcasters, independent of
+> NeoEssentials.** SDLink's own config (`config/simple-discord-link/simple-discord-link.toml`,
+> under `[chat]`) ships with `playerMessages`, `playerJoin`, `playerLeave`, and
+> `advancementMessages` all **enabled by default** — each of these can post to Discord natively,
+> completely separately from the equivalent event NeoEssentials also sends through the same
+> SDLink bot. **As of build.59, NeoEssentials detects this automatically at startup and skips its
+> own send for whichever event(s) SDLink's native config already handles** — a normal SDLink
+> install no longer double-posts join/leave/advancement/default-route chat messages, with nothing
+> to configure. A chat message routed to a specific per-channel Discord ID
+> (`chat.channels.<name>.discord.channelId`) always still sends through NeoEssentials regardless,
+> since that targets a channel SDLink's native relay never touches. NeoEssentials logs a startup
+> warning naming which SDLink key(s) it detected as active/suppressed — if you'd rather
+> NeoEssentials be the one formatting a given event instead of SDLink's native phrasing, set the
+> corresponding key under `[chat]` in SDLink's own config to `false` (`advancementMessages` to
+> `"NEVER"`) and restart.
+
 ---
 
 ## Data Files
 
-| File | Contents |
+Ignore lists and mutes are persisted through the pluggable **DataStore** backend (JSON by
+default — see [Storage Backend](Storage)), not dedicated bespoke files:
+
+| Collection / File | Contents |
 |---|---|
-| `neoessentials/ignore_data.json` | Per-player ignore lists |
-| `neoessentials/muted_players.json` | Active mutes |
-| `config/neoessentials/player_chat_formats.json` | Per-player format overrides |
+| `ignore_lists` | Per-player ignore lists |
+| `mutes` / `ip_mutes` | Active player mutes / IP mutes |
+| `config/neoessentials/player_chat_formats.json` | Per-player format overrides (still a bespoke file, not DataStore-backed) |
+
+> **Legacy files:** `neoessentials/ignore_data.json` and `neoessentials/muted_players.json` are
+> the pre-DataStore on-disk formats. They're only read once, automatically, to migrate their
+> contents into the collections above — never written to again afterward.
 
 ---
 
