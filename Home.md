@@ -1,6 +1,6 @@
 # NeoEssentials Wiki
 
-Welcome to the official documentation hub for **NeoEssentials v1.0.2.6** — a comprehensive NeoForge server essentials mod for Minecraft 1.21.1.
+Welcome to the official documentation hub for **NeoEssentials v1.0.5** — a comprehensive NeoForge server essentials mod for Minecraft 1.21.1–1.21.10 (this is the primary development branch — see [`26.1.x`](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/tree/26.1.x) for the pinned Minecraft 26.1-26.1.2 build, or [`26.2.x`](https://github.com/ZeroG-Network-PTY-LTD/NeoEssentials/tree/26.2.x) for the pinned Minecraft 26.2 build).
 
 ---
 
@@ -25,6 +25,9 @@ Welcome to the official documentation hub for **NeoEssentials v1.0.2.6** — a c
 | [Split Config System](SplitConfigs) | Split config files, validation, repair, migration guide |
 | [Tablist System](TablistSystem) | Animated header/footer, hex colors, gradients, per-group/per-player, PlaceholderAPI support |
 | [Localization System](LocalizationSystem) | Server language selection, custom translations, language override commands |
+| [Storage Backend](Storage) | Pluggable JSON/YAML/SQLite/MySQL storage covering the whole mod |
+| [Dashboard Connectivity](DashboardConnectivity) | Internal vs. external dashboard hosting, `webDashboard.mode`, connection troubleshooting |
+| [Logging System](Logging) | Per-subsystem `normal`/`debug` logging toggles, categories, `logs/debug.log` |
 
 ---
 
@@ -33,16 +36,16 @@ Welcome to the official documentation hub for **NeoEssentials v1.0.2.6** — a c
 1. Drop `neoessentials-<version>.jar` into your server's `mods/` folder
 2. Start the server — config files are auto-generated in `config/neoessentials/`
 3. Key config files (split config mode — recommended):
-   - `main.json` — modules, logging, localization, permissions, kits settings, economy settings
+   - `main.json` — modules, logging (see [Logging System](Logging)), localization, permissions, kits settings, economy settings
    - `commands.json` — enable/disable individual commands
    - `chat.json` — chat formatting, channels, anti-spam
    - `teleportation.json` — homes, warps, spawn, TPA
    - `moderation.json` — ban, jail, freeze, kick
    - `tablist.json` — tablist header/footer/formatting
-   - `security.json` — input validation, `allowUnsafeCommands` (powertool filter), XSS protection
-   - `economy.json` — player balances (runtime data)
-   - `permissions.json` — groups and permission nodes
-   - `kits.json` — kit definitions
+   - `security.json` — input validation, `allowUnsafeCommands` (command safety checks), command length limits
+   - Player balances, permission groups/users, and kit definitions are **not** flat config files —
+     they're persisted through the pluggable Storage Backend (JSON/YAML/SQLite/MySQL) instead;
+     see [Storage Backend](Storage)
    - `webDashboard` port/auth/UI settings currently live only in the monolithic `config.json` (not migrated to a split file — see [Split Config System](SplitConfigs))
    - See [Split Config System](SplitConfigs) for the complete reference
 4. Assign permissions to players/groups via `/permissions` or LuckPerms/FTBRanks
@@ -67,4 +70,4 @@ All optional — NeoEssentials runs fully standalone without any of them.
 
 ---
 
-*NeoEssentials v1.0.2.6 · Minecraft 1.21.1 · NeoForge 21.1.179+ · build.190*
+*NeoEssentials v1.0.5 · Minecraft 1.21.1–1.21.10 · NeoForge 21.1.179+ · build.54*
